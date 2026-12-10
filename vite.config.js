@@ -1,84 +1,74 @@
-import { defineConfig, build } from 'vite'
+// Copyright 2026 Félix De Gaudenzi — ZEDD (https://zedd.fr)
+// Licensed under the Apache License, Version 2.0
+// https://www.apache.org/licenses/LICENSE-2.0
+
+import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { resolve, dirname } from 'path'
-import { copyFileSync, cpSync, mkdirSync, existsSync, renameSync } from 'fs'
+import { readFileSync, writeFileSync, cpSync, mkdirSync, existsSync, renameSync, rmSync } from 'fs'
 import { fileURLToPath } from 'url'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
+const __dirname = dirname(fileURLToPath(import.meta.url))
+const TARGETS = ['chrome', 'firefox']
 
-function copyExtensionAssets(mode) {
+function readJson(path) {
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+// Assemble l'extension : manifest (version = package.json), popup, icônes.
+function extensionAssets(mode) {
   return {
-    name: 'copy-extension-assets',
-    async closeBundle() {
+    name: 'zeddherald-extension-assets',
+    closeBundle() {
       const outDir = resolve(__dirname, `dist/${mode}`)
-      mkdirSync(outDir, { recursive: true })
+      const pkg = readJson(resolve(__dirname, 'package.json'))
 
-      // Build séparé du content script en IIFE (pas d'import externe)
-      await build({
-        configFile: false,
-        build: {
-          outDir,
-          emptyOutDir: false,
-          target: 'es2020',
-          lib: {
-            entry: resolve(__dirname, 'src/content/content-script.js'),
-            name: 'PrivacyGuardContent',
-            formats: ['iife'],
-            fileName: () => 'content/content-script.js'
-          },
-          rollupOptions: {
-            // On exclut le polyfill et on réimplémente sans lui
-            external: ['webextension-polyfill']
-          }
-        }
-      })
-      console.log('✓ content-script.js → IIFE')
+      const manifest = readJson(resolve(__dirname, `manifest.${mode}.json`))
+      const ordered = { manifest_version: manifest.manifest_version, name: manifest.name, version: pkg.version, ...manifest }
+      writeFileSync(resolve(outDir, 'manifest.json'), JSON.stringify(ordered, null, 2) + '\n')
 
-      // Copie manifest
-      copyFileSync(
-        resolve(__dirname, `manifest.${mode}.json`),
-        resolve(outDir, 'manifest.json')
-      )
-      console.log(`✓ manifest.${mode}.json → dist/${mode}/manifest.json`)
-
-      // Déplace le HTML de popup
       const htmlSrc = resolve(outDir, 'src/popup/index.html')
-      const htmlDst = resolve(outDir, 'popup/index.html')
       if (existsSync(htmlSrc)) {
         mkdirSync(resolve(outDir, 'popup'), { recursive: true })
-        renameSync(htmlSrc, htmlDst)
+        renameSync(htmlSrc, resolve(outDir, 'popup/index.html'))
+        rmSync(resolve(outDir, 'src'), { recursive: true, force: true })
       }
 
-      // Icônes
-      const iconsDir = resolve(__dirname, 'icons')
-      if (existsSync(iconsDir)) {
-        cpSync(iconsDir, resolve(outDir, 'icons'), { recursive: true })
-        console.log(`✓ icons/`)
-      }
+      cpSync(resolve(__dirname, 'icons'), resolve(outDir, 'icons'), { recursive: true })
+      console.log(`✓ dist/${mode} (v${pkg.version})`)
     }
   }
 }
 
-export default defineConfig(({ mode }) => ({
-  plugins: [vue(), copyExtensionAssets(mode)],
+export default defineConfig(({ mode }) => {
+  // `vitest` charge aussi cette config (mode "test") : pas de contrôle de cible.
+  if (mode !== 'test' && !TARGETS.includes(mode)) {
+    throw new Error(`Cible inconnue "${mode}". Utiliser --mode chrome ou --mode firefox.`)
+  }
 
-  build: {
-    outDir: `dist/${mode}`,
-    emptyOutDir: true,
-    target: 'es2020',
-    rollupOptions: {
-      input: {
-        'background/service-worker': resolve(__dirname, 'src/background/service-worker.js'),
-        'popup/index': resolve(__dirname, 'src/popup/index.html')
-      },
-      output: {
-        entryFileNames: '[name].js',
-        chunkFileNames: 'chunks/[name]-[hash].js',
-        assetFileNames: (a) => a.name?.endsWith('.css') ? 'popup/[name][extname]' : '[name][extname]'
+  return {
+    plugins: [vue(), mode !== 'test' && extensionAssets(mode)].filter(Boolean),
+
+    build: {
+      outDir: `dist/${mode}`,
+      emptyOutDir: true,
+      target: 'es2022',
+      rollupOptions: {
+        input: {
+          'background/service-worker': resolve(__dirname, 'src/background/service-worker.js'),
+          'popup/index': resolve(__dirname, 'src/popup/index.html')
+        },
+        output: {
+          entryFileNames: '[name].js',
+          chunkFileNames: 'chunks/[name]-[hash].js',
+          assetFileNames: a => (a.names?.[0] ?? a.name ?? '').endsWith('.css') ? 'popup/[name][extname]' : '[name][extname]'
+        }
       }
-    }
-  },
+    },
 
-  define: { 'process.env.NODE_ENV': JSON.stringify('production') }
-}))
+    test: {
+      include: ['tests/**/*.test.js'],
+      environment: 'node'
+    }
+  }
+})

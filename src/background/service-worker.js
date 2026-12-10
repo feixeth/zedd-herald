@@ -4,272 +4,131 @@
 
 import browser from 'webextension-polyfill'
 import trackerList from '../lists/trackers.json'
+import { createPageState, recordRequest, recordResponseHeaders, STATE_VERSION } from '../core/analyzer.js'
+import { scoreColor } from '../core/rules.js'
+
+// ─── État par onglet ──────────────────────────────────────────────────────────
+// En MV3, le service worker (Chrome) ou l'event page (Firefox) est arrêté après
+// une période d'inactivité : tout ce qui est en mémoire disparaît. On garde une
+// copie dans storage.session (mémoire du navigateur, jamais écrite sur disque,
+// effacée à la fermeture du navigateur) et on la recharge au réveil.
 
 const tabStates = new Map()
+const KEY_PREFIX = 'tab:'
+const SAVE_DELAY_MS = 250
 
-function createFreshState(domain) {
-  return {
-    domain,
-    score: 100,
-    breakdown: {
-      reputation: 0, https: 0, cookies: 0, fingerprinting: 0,
-      tagManagers: 0, advMajor: 0, advertising: 0, social: 0,
-      analytics: 0, marketing: 0, other: 0
-    },
-    requests: {
-      total: 0,
-      thirdParty: 0,
-      trackers: [],
-      fingerprinters: [],
-      tagManagers: [],
-      cmps: [],
-      cdns: [],
-      unknown: []
-    },
-    flags: {
-      hasHTTPS: true,
-      hasThirdPartyCookies: false
-    },
-    reputation: null,
-    sstWarning: null
+const hydrated = browser.storage.session.get(null)
+  .then(all => {
+    for (const [key, state] of Object.entries(all ?? {})) {
+      if (!key.startsWith(KEY_PREFIX) || state?.v !== STATE_VERSION) continue
+      const tabId = Number(key.slice(KEY_PREFIX.length))
+      if (!tabStates.has(tabId)) tabStates.set(tabId, state)
+    }
+  })
+  .catch(err => console.warn('[ZH] Restauration impossible :', err))
+
+// Tous les événements passent par une file unique : elle attend la restauration
+// et garantit que les requêtes sont traitées dans l'ordre d'arrivée.
+let queue = hydrated
+function enqueue(task) {
+  queue = queue.then(task).catch(err => console.error('[ZH]', err))
+  return queue
+}
+
+const pendingSaves = new Set()
+let saveTimer = null
+function scheduleSave(tabId) {
+  pendingSaves.add(tabId)
+  if (saveTimer) return
+  saveTimer = setTimeout(flushSaves, SAVE_DELAY_MS)
+}
+function flushSaves() {
+  saveTimer = null
+  const toSet = {}
+  const toRemove = []
+  for (const tabId of pendingSaves) {
+    const state = tabStates.get(tabId)
+    if (state) toSet[KEY_PREFIX + tabId] = state
+    else toRemove.push(KEY_PREFIX + tabId)
   }
+  pendingSaves.clear()
+  if (Object.keys(toSet).length) browser.storage.session.set(toSet).catch(() => {})
+  if (toRemove.length) browser.storage.session.remove(toRemove).catch(() => {})
 }
 
-function getRootDomain(hostname) {
-  if (!hostname) return null
-  const parts = hostname.replace(/^www\./, '').split('.')
-  if (parts.length <= 2) return parts.join('.')
-  const twoPartTlds = ['co.uk', 'com.au', 'com.br', 'co.jp', 'org.uk', 'net.au']
-  if (twoPartTlds.includes(parts.slice(-2).join('.'))) return parts.slice(-3).join('.')
-  return parts.slice(-2).join('.')
-}
-
-function extractHostname(url) {
-  try { return new URL(url).hostname } catch { return null }
-}
-
-function classifyDomain(domain) {
-  const root = getRootDomain(domain)
-  for (const c of [domain, root]) {
-    if (!c) continue
-    if (trackerList.fingerprinters[c]) return { type: 'fingerprinter' }
-    if (trackerList.tag_managers[c])   return { type: 'tag_manager' }
-    if (trackerList.cmps?.[c])         return { type: 'cmp' }
-    if (trackerList.cdns[c])           return { type: 'cdn' }
-    if (trackerList.trackers[c])       return { type: 'tracker', category: trackerList.trackers[c] }
-  }
-  return { type: 'unknown' }
-}
-
-// ─── Scoring ──────────────────────────────────────────────────────────────────
-function calculateScore(state) {
-  let score = 100
-  const breakdown = {
-    reputation: 0, https: 0, cookies: 0, fingerprinting: 0,
-    tagManagers: 0, advMajor: 0, advertising: 0, social: 0,
-    analytics: 0, marketing: 0, other: 0
-  }
-
-  if (state.reputation) { breakdown.reputation = state.reputation.penalty; score -= breakdown.reputation }
-  if (!state.flags.hasHTTPS) { breakdown.https = 5; score -= 5 }
-  if (state.flags.hasThirdPartyCookies) { breakdown.cookies = 8; score -= 8 }
-  if (state.requests.fingerprinters.length > 0) { breakdown.fingerprinting = 25; score -= 25 }
-
-  breakdown.tagManagers = Math.min(state.requests.tagManagers.length * 3, 6)
-  score -= breakdown.tagManagers
-
-  const byCategory = { advertising_major: [], advertising: [], social: [], analytics: [], marketing: [], other: [] }
-  for (const t of state.requests.trackers) {
-    const cat = t.category
-    if (byCategory[cat]) byCategory[cat].push(t)
-    else byCategory.other.push(t)
-  }
-
-  breakdown.advMajor = Math.min((byCategory.advertising_major?.length ?? 0) * 20, 40)
-  score -= breakdown.advMajor
-
-  let advPen = 0
-  byCategory.advertising.forEach((_, i) => { advPen += [10, 8, 6][i] ?? 4 })
-  breakdown.advertising = Math.min(advPen, 30)
-  score -= breakdown.advertising
-
-  breakdown.social = Math.min(byCategory.social.length * 8, 16)
-  score -= breakdown.social
-
-  let anaPen = 0
-  byCategory.analytics.forEach((_, i) => { anaPen += [4, 3, 2][i] ?? 1 })
-  breakdown.analytics = Math.min(anaPen, 12)
-  score -= breakdown.analytics
-
-  let mktPen = 0
-  byCategory.marketing.forEach((_, i) => { mktPen += [4, 3][i] ?? 2 })
-  breakdown.marketing = Math.min(mktPen, 8)
-  score -= breakdown.marketing
-
-  breakdown.other = Math.min(byCategory.other.length * 3, 9)
-  score -= breakdown.other
-
-  return { score: Math.max(0, score), breakdown }
-}
-
-function getScoreLabel(score) {
-  if (score >= 80) return 'Clean'
-  if (score >= 60) return 'Moderate'
-  if (score >= 30) return 'Intrusive'
-  return 'Aggressive'
-}
-
-function getScoreColor(score) {
-  if (score >= 80) return '#22c55e'
-  if (score >= 60) return '#f59e0b'
-  if (score >= 30) return '#ef4444'
-  return '#991b1b'
-}
-
-async function updateBadge(tabId, score) {
+// ─── Sorties : badge et popup ─────────────────────────────────────────────────
+async function updateBadge(tabId, state) {
   try {
-    await browser.action.setBadgeText({ text: String(score), tabId })
-    await browser.action.setBadgeBackgroundColor({ color: getScoreColor(score), tabId })
-  } catch (e) { /* onglet fermé */ }
+    await browser.action.setBadgeText({ text: state ? String(state.score) : '', tabId })
+    if (state) await browser.action.setBadgeBackgroundColor({ color: scoreColor(state.score), tabId })
+  } catch { /* onglet fermé entre-temps */ }
 }
 
-function broadcastState(tabId, state) {
-  browser.runtime.sendMessage({
-    type: 'STATE_UPDATE',
-    tabId,
-    state: { ...state, label: getScoreLabel(state.score) }
-  }).catch(() => {})
+function publish(tabId, state) {
+  scheduleSave(tabId)
+  updateBadge(tabId, state)
+  browser.runtime.sendMessage({ type: 'STATE_UPDATE', tabId, state }).catch(() => {
+    // Aucune popup ouverte : normal.
+  })
 }
 
-function isSystemUrl(url) {
-  if (!url) return true
-  return ['chrome://', 'chrome-extension://', 'moz-extension://', 'about:', 'edge://'].some(p => url.startsWith(p))
-}
+// ─── Navigation ───────────────────────────────────────────────────────────────
+// Seul un chargement de document (onCommitted, cadre principal) remet l'analyse
+// à zéro. Les navigations internes d'une SPA (pushState) ne la réinitialisent
+// pas : les trackers déjà chargés restent actifs sur la page.
+browser.webNavigation.onCommitted.addListener(details => {
+  if (details.frameId !== 0) return
+  enqueue(() => {
+    const state = createPageState(details.url, trackerList)
+    if (state) tabStates.set(details.tabId, state)
+    else tabStates.delete(details.tabId)
+    publish(details.tabId, state)
+  })
+})
 
-function initTab(tabId, url) {
-  if (isSystemUrl(url)) { tabStates.delete(tabId); return false }
-  const hostname = extractHostname(url)
-  if (!hostname) return false
-  const domain = getRootDomain(hostname)
-  const state = createFreshState(domain)
-  state.flags.hasHTTPS = url.startsWith('https://')
-  // Vérifier réputation du domaine visité
-  const repData = trackerList.reputation?.[domain]
-  if (repData) {
-    state.reputation = { domain, penalty: repData.penalty, reason: repData.reason }
-  }
-  tabStates.set(tabId, state)
-  console.log(`[ZH] Init tab ${tabId} → ${domain}${repData ? ' [REPUTATION]' : ''}`)
-  updateBadge(tabId, 100)
-  broadcastState(tabId, state)
-  return true
-}
+browser.tabs.onRemoved.addListener(tabId => {
+  enqueue(() => {
+    tabStates.delete(tabId)
+    scheduleSave(tabId)
+  })
+})
 
 // ─── Requêtes ─────────────────────────────────────────────────────────────────
 browser.webRequest.onBeforeRequest.addListener(
-  (details) => {
-    const { tabId, url } = details
-    if (tabId < 0) return
-    const state = tabStates.get(tabId)
-    if (!state) return
-
-    const hostname = extractHostname(url)
-    if (!hostname) return
-    const requestRoot = getRootDomain(hostname)
-    state.requests.total++
-    if (requestRoot === state.domain) return
-
-    state.requests.thirdParty++
-
-    const allTracked = [
-      ...state.requests.trackers.map(t => t.domain),
-      ...state.requests.fingerprinters,
-      ...state.requests.tagManagers,
-      ...state.requests.cmps,
-      ...state.requests.cdns,
-      ...state.requests.unknown
-    ]
-    if (allTracked.includes(requestRoot)) return
-
-    // Détection server-side tagging sur sous-domaines first-party
-    if (!state.sstWarning) {
-      const fullHost = hostname.toLowerCase()
-      const SST_PATTERNS = {
-        'cdtm.': 'Commanders Act', 'tagcommander.': 'TagCommander',
-        'commandersact.': 'Commanders Act', 'sgtm.': 'GTM Server-Side',
-        'server-gtm.': 'GTM Server-Side', 'stape.': 'Stape/GTM SST',
-        'tealium.': 'Tealium', 'collect.tealiumiq.': 'Tealium',
-        'adobedtm.': 'Adobe Launch', 'segment.': 'Segment',
-        'eulerian.': 'Eulerian', 'ati-host.': 'AT Internet', 'piano.': 'Piano Analytics',
-        'gtm.': 'GTM Server-Side',
-      }
-      const SST_URL_KW = ['tagcommander','tc_nav','tc_privacy','/tag/xcare','/tag/xperf','server-side','sst.']
-      const urlLow = details.url.toLowerCase()
-      for (const [pat, label] of Object.entries(SST_PATTERNS)) {
-        if (fullHost.includes(pat) && requestRoot !== state.domain) {
-          state.sstWarning = label; break
-        }
-      }
-      if (!state.sstWarning) {
-        for (const kw of SST_URL_KW) {
-          if (urlLow.includes(kw)) { state.sstWarning = 'TMS server-side détecté'; break }
-        }
-      }
-    }
-
-    const c = classifyDomain(requestRoot)
-    switch (c.type) {
-      case 'tracker':      state.requests.trackers.push({ domain: requestRoot, category: c.category }); break
-      case 'fingerprinter': state.requests.fingerprinters.push(requestRoot); break
-      case 'tag_manager':  state.requests.tagManagers.push(requestRoot); break
-      case 'cmp':          state.requests.cmps.push(requestRoot); break
-      case 'cdn':          state.requests.cdns.push(requestRoot); break
-      default:             state.requests.unknown.push(requestRoot)
-    }
-
-    ;({ score: state.score, breakdown: state.breakdown } = calculateScore(state))
-    updateBadge(tabId, state.score)
-    broadcastState(tabId, state)
+  details => {
+    if (details.tabId < 0) return
+    enqueue(() => {
+      const state = tabStates.get(details.tabId)
+      if (!state) return
+      if (recordRequest(state, details.url, trackerList)) publish(details.tabId, state)
+      else scheduleSave(details.tabId) // compteurs seulement : pas de badge ni de message
+    })
   },
   { urls: ['<all_urls>'] }
 )
 
+// Chrome ne transmet pas l'en-tête Set-Cookie sans 'extraHeaders' (depuis
+// Chrome 72). Firefox le transmet toujours et refuse cette option.
+const headerOptions = import.meta.env.MODE === 'firefox'
+  ? ['responseHeaders']
+  : ['responseHeaders', 'extraHeaders']
+
 browser.webRequest.onHeadersReceived.addListener(
-  (details) => {
-    const { tabId, responseHeaders } = details
-    if (tabId < 0 || !responseHeaders) return
-    const state = tabStates.get(tabId)
-    if (!state) return
-    const reqRoot = getRootDomain(extractHostname(details.url))
-    if (reqRoot === state.domain) return
-    if (responseHeaders.some(h => h.name.toLowerCase() === 'set-cookie') && !state.flags.hasThirdPartyCookies) {
-      state.flags.hasThirdPartyCookies = true
-      ;({ score: state.score, breakdown: state.breakdown } = calculateScore(state))
-      updateBadge(tabId, state.score)
-      broadcastState(tabId, state)
-    }
+  details => {
+    if (details.tabId < 0 || !details.responseHeaders) return
+    enqueue(() => {
+      const state = tabStates.get(details.tabId)
+      if (state && recordResponseHeaders(state, details.url, details.responseHeaders)) publish(details.tabId, state)
+    })
   },
   { urls: ['<all_urls>'] },
-  ['responseHeaders']
+  headerOptions
 )
 
-// ─── Navigation ───────────────────────────────────────────────────────────────
-browser.webNavigation.onCommitted.addListener((details) => {
-  if (details.frameId !== 0) return
-  initTab(details.tabId, details.url)
-})
-
-browser.tabs.onRemoved.addListener((tabId) => { tabStates.delete(tabId) })
-
-// ─── Messages ─────────────────────────────────────────────────────────────────
+// ─── Messages de la popup ─────────────────────────────────────────────────────
 browser.runtime.onMessage.addListener((message, sender) => {
-  if (message.type === 'SPA_NAVIGATION' && sender.tab?.id) {
-    initTab(sender.tab.id, message.url)
-    return
-  }
-  if (message.type === 'GET_STATE') {
-    const state = tabStates.get(message.tabId)
-    if (!state) return Promise.resolve(null)
-    return Promise.resolve({ ...state, label: getScoreLabel(state.score) })
+  if (sender.id !== browser.runtime.id) return
+  if (message?.type === 'GET_STATE' && Number.isInteger(message.tabId)) {
+    return enqueue(() => tabStates.get(message.tabId) ?? null)
   }
 })

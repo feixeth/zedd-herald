@@ -461,10 +461,16 @@
   "import_json": {
     "message": "Importer un export JSON"
   },
-  "import_done": {
+  "import_done_one": {
+    "message": "$1 jour importé."
+  },
+  "import_done_other": {
     "message": "$1 jours importés."
   },
-  "import_skipped": {
+  "import_skipped_one": {
+    "message": "$1 jour plus ancien que la durée de conservation a été ignoré."
+  },
+  "import_skipped_other": {
     "message": "$1 jours plus anciens que la durée de conservation ont été ignorés."
   },
   "import_nothing": {

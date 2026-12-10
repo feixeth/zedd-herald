@@ -150,6 +150,9 @@ import {
 import { scoreColor } from '../core/rules.js'
 import { t, tn, formatDay, formatPercent } from '../i18n.js'
 
+// Firefox refuse d'écrire dans storage les objets réactifs de Vue (Proxy non clonable).
+const plain = value => JSON.parse(JSON.stringify(value))
+
 const PERIODS = [{ key: '7', days: 7 }, { key: '30', days: 30 }, { key: 'all', days: null }]
 
 const version = browser.runtime.getManifest().version
@@ -186,7 +189,7 @@ async function load() {
 
 async function setSetting(key, value) {
   settings.value = { ...settings.value, [key]: value }
-  await browser.storage.local.set({ settings: settings.value })
+  await browser.storage.local.set({ settings: plain(settings.value) })
   if (key === 'retentionDays') await prune()
 }
 
@@ -227,8 +230,8 @@ async function importFile(event) {
     }
     const changed = mergeImport(days.value, imported)
     const n = Object.keys(changed).length
-    if (n) await browser.storage.local.set(Object.fromEntries(Object.entries(changed).map(([d, v]) => [DAY_PREFIX + d, v])))
-    message.value = [n ? t('import_done', n) : t('import_nothing'), skipped ? t('import_skipped', skipped) : ''].filter(Boolean).join(' ')
+    if (n) await browser.storage.local.set(plain(Object.fromEntries(Object.entries(changed).map(([d, v]) => [DAY_PREFIX + d, v]))))
+    message.value = [n ? tn('import_done', n) : t('import_nothing'), skipped ? tn('import_skipped', skipped) : ''].filter(Boolean).join(' ')
   } catch {
     message.value = t('err_journal_invalid')
   }

@@ -1,0 +1,32 @@
+// Copyright 2026 Félix De Gaudenzi — ZEDD (https://zedd.fr)
+// Licensed under the Apache License, Version 2.0
+// https://www.apache.org/licenses/LICENSE-2.0
+
+// Traductions : _locales/<langue>/messages.json (les deux fichiers ont les mêmes clés : tests/i18n.test.js).
+// Le navigateur choisit la langue ; à défaut, l'anglais (default_locale).
+
+import browser from 'webextension-polyfill'
+
+export function t(key, ...subs) {
+  return browser.i18n.getMessage(key, subs.map(String)) || key
+}
+
+/** Langue effectivement servie par les fichiers de messages ('fr' ou 'en'). */
+export const lang = t('lang') === 'fr' ? 'fr' : 'en'
+
+const plural = new Intl.PluralRules(lang)
+
+/** Variante _one / _other selon n (règles de la langue), n en $1. */
+export function tn(key, n, ...subs) {
+  return t(`${key}_${plural.select(n) === 'one' ? 'one' : 'other'}`, n, ...subs)
+}
+
+/** Texte bilingue venant des données ({ fr, en }) ou chaîne simple. */
+export function pick(text) {
+  if (!text || typeof text === 'string') return text ?? ''
+  return text[lang] ?? text.fr ?? text.en ?? ''
+}
+
+export function formatDate(ms) {
+  return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeStyle: 'short' }).format(ms)
+}

@@ -4,5 +4,9 @@
 
 import { createApp } from 'vue'
 import ReportApp from './ReportApp.vue'
+import { lang } from '../i18n.js'
+import '../theme.css'
+
+document.documentElement.lang = lang
 
 createApp(ReportApp).mount('#app')

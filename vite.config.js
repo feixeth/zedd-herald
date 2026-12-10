@@ -16,7 +16,7 @@ function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))
 }
 
-// Assemble l'extension : manifest (version = package.json), popup, icônes.
+// Assemble l'extension : manifest (version = package.json), pages, icônes, traductions.
 function extensionAssets(mode) {
   return {
     name: 'zeddherald-extension-assets',
@@ -38,6 +38,7 @@ function extensionAssets(mode) {
       rmSync(resolve(outDir, 'src'), { recursive: true, force: true })
 
       cpSync(resolve(__dirname, 'icons'), resolve(outDir, 'icons'), { recursive: true })
+      cpSync(resolve(__dirname, '_locales'), resolve(outDir, '_locales'), { recursive: true })
       console.log(`✓ dist/${mode} (v${pkg.version})`)
     }
   }
@@ -59,6 +60,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           'background/service-worker': resolve(__dirname, 'src/background/service-worker.js'),
+          'content/interaction': resolve(__dirname, 'src/content/interaction.js'),
           'popup/index': resolve(__dirname, 'src/popup/index.html'),
           'report/index': resolve(__dirname, 'src/report/index.html')
         },

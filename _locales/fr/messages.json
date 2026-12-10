@@ -1,0 +1,344 @@
+{
+  "lang": {
+    "message": "fr"
+  },
+  "extName": {
+    "message": "ZeddHerald"
+  },
+  "extDescription": {
+    "message": "Un miroir de la confidentialité des sites que vous visitez : score explicable, calculé localement, sans blocage."
+  },
+  "popup_loading": {
+    "message": "Analyse en cours…"
+  },
+  "popup_reload": {
+    "message": "Cette page a été ouverte avant l’activation de ZeddHerald. Rechargez-la pour lancer l’analyse."
+  },
+  "popup_system": {
+    "message": "Page système non analysable"
+  },
+  "footer_version": {
+    "message": "ZeddHerald v$1"
+  },
+  "footer_list": {
+    "message": "liste du $1"
+  },
+  "footer_full_report": {
+    "message": "Rapport complet"
+  },
+  "footer_har": {
+    "message": "Analyser un fichier HAR"
+  },
+  "score_domains_one": {
+    "message": "$1 domaine tiers"
+  },
+  "score_domains_other": {
+    "message": "$1 domaines tiers"
+  },
+  "score_requests_one": {
+    "message": "$1 requête"
+  },
+  "score_requests_other": {
+    "message": "$1 requêtes"
+  },
+  "score_disclaimer": {
+    "message": "Un indicateur, pas une certitude."
+  },
+  "sst_badge": {
+    "message": "Collecte server-side détectée"
+  },
+  "sst_tooltip": {
+    "message": "$1 a été détecté sur ce site. Ce type d’outil peut déclencher des trackers côté serveur (Google Analytics, pixels pub, Criteo…), de façon invisible pour le navigateur. Le score affiché peut être sous-estimé."
+  },
+  "cname_badge": {
+    "message": "Collecte via un sous-domaine du site"
+  },
+  "cname_tooltip": {
+    "message": "Un sous-domaine du site pointe (CNAME) vers $1, un tracker connu : de la collecte tierce présentée comme first-party. Elle est comptée dans le score."
+  },
+  "reputation_badge": {
+    "message": "Réputation surveillée −$1 pts"
+  },
+  "interaction_before_one": {
+    "message": "$1 tracker chargé avant votre première interaction"
+  },
+  "interaction_before_other": {
+    "message": "$1 trackers chargés avant votre première interaction"
+  },
+  "interaction_tooltip": {
+    "message": "Chargés avant tout clic ou toute frappe de votre part sur la page. ZeddHerald ne lit pas votre choix de consentement : c’est un repère, pas un constat d’infraction."
+  },
+  "chip_advertising_major": {
+    "message": "$1 GAFAM"
+  },
+  "chip_advertising": {
+    "message": "$1 pub"
+  },
+  "chip_social": {
+    "message": "$1 social"
+  },
+  "chip_analytics": {
+    "message": "$1 analytics"
+  },
+  "chip_marketing": {
+    "message": "$1 CRM"
+  },
+  "section_score": {
+    "message": "Pourquoi ce score"
+  },
+  "section_score_hint": {
+    "message": "Dépliez une ligne pour voir les domaines en cause et la règle appliquée."
+  },
+  "line_reputation": {
+    "message": "Réputation (first-party)"
+  },
+  "line_https": {
+    "message": "HTTPS"
+  },
+  "line_fingerprinting": {
+    "message": "Fingerprinting"
+  },
+  "line_advMajor": {
+    "message": "GAFAM publicitaires"
+  },
+  "line_advertising": {
+    "message": "Trackers pub"
+  },
+  "line_social": {
+    "message": "Pixels sociaux"
+  },
+  "line_analytics": {
+    "message": "Analytics"
+  },
+  "line_marketing": {
+    "message": "Marketing / CRM"
+  },
+  "line_other": {
+    "message": "Autres trackers"
+  },
+  "line_tagManagers": {
+    "message": "Tag managers"
+  },
+  "line_cookies": {
+    "message": "Cookies tiers"
+  },
+  "line_cmp": {
+    "message": "Consentement (CMP)"
+  },
+  "status_none": {
+    "message": "Aucun"
+  },
+  "status_secure": {
+    "message": "Sécurisé"
+  },
+  "status_points": {
+    "message": "−$1 pts"
+  },
+  "status_points_count": {
+    "message": "−$1 pts ($2)"
+  },
+  "status_cmp_one": {
+    "message": "$1 détecté"
+  },
+  "status_cmp_other": {
+    "message": "$1 détectés"
+  },
+  "info_reputation": {
+    "message": "Pénalité attribuée au site visité lui-même, pour une collecte first-party massive que le navigateur ne voit pas."
+  },
+  "info_https": {
+    "message": "Le protocole HTTPS chiffre les échanges entre votre navigateur et le site. Sans HTTPS, vos données transitent en clair sur le réseau."
+  },
+  "info_fingerprinting": {
+    "message": "Le fingerprinting identifie votre navigateur sans cookie, via ses caractéristiques techniques (GPU, polices, résolution…). Il sert aussi à la lutte anti-fraude et anti-bot : l’empreinte est prise quand même."
+  },
+  "info_advMajor": {
+    "message": "Pixels publicitaires des grandes plateformes (Google, Meta, Amazon, Microsoft, TikTok). Pénalité forte : ces acteurs croisent vos données avec des milliards d’autres profils."
+  },
+  "info_advertising": {
+    "message": "Réseaux publicitaires programmatiques : ils suivent vos visites sur des milliers de sites pour vous cibler."
+  },
+  "info_social": {
+    "message": "Pixels des réseaux sociaux (LinkedIn, Pinterest, Snap, X…). Même sans compte, ils suivent votre navigation, et la rattachent à votre profil si vous êtes connecté."
+  },
+  "info_analytics": {
+    "message": "Mesure d’audience : pages vues, durée, clics. Moins intrusif que la pub, mais vos données partent chez un tiers."
+  },
+  "info_marketing": {
+    "message": "Marketing automation et CRM : vos interactions servent à déclencher des emails ciblés ou à construire un profil commercial."
+  },
+  "info_other": {
+    "message": "Domaines reconnus comme pisteurs, sans catégorie précise (régies peu connues, télémétrie de plateformes…). Pénalité faible et plafonnée."
+  },
+  "info_tagManagers": {
+    "message": "Les tag managers (GTM, Commanders Act…) peuvent charger n’importe quel tracker. Pénalité modérée : l’impact dépend de ce qu’ils déclenchent."
+  },
+  "info_cookies": {
+    "message": "Des domaines tiers (hors CDN et outils de consentement) ont tenté de déposer des cookies, qui peuvent servir à vous suivre d’un site à l’autre selon les réglages de votre navigateur."
+  },
+  "rule_fixed": {
+    "message": "Règle : −$1 pts une seule fois, quel que soit le nombre de domaines."
+  },
+  "rule_degressive": {
+    "message": "Règle : $1 pts pour les premiers domaines, puis −$2 pts chacun, plafond −$3 pts."
+  },
+  "rule_flat": {
+    "message": "Règle : −$1 pts par domaine, plafond −$2 pts."
+  },
+  "rule_https": {
+    "message": "Règle : −$1 pts si la page n’est pas en HTTPS."
+  },
+  "item_capped": {
+    "message": "plafond atteint"
+  },
+  "item_included": {
+    "message": "déjà compté"
+  },
+  "item_same_owner": {
+    "message": "même propriétaire que le site"
+  },
+  "item_via_cname": {
+    "message": "via un sous-domaine du site"
+  },
+  "item_before": {
+    "message": "avant interaction"
+  },
+  "item_after": {
+    "message": "après interaction"
+  },
+  "list_cmps": {
+    "message": "Outils de consentement"
+  },
+  "list_cdns": {
+    "message": "CDN et services neutres"
+  },
+  "list_cdns_hint": {
+    "message": "Hébergement, polices, paiement, contenus intégrés… Contactés par la page, mais sans pénalité."
+  },
+  "list_unknown": {
+    "message": "Autres domaines tiers"
+  },
+  "list_unknown_hint": {
+    "message": "Domaines absents de la liste : ni classés, ni pénalisés. Cela ne veut pas dire qu’ils ne collectent rien."
+  },
+  "badge_cmp": {
+    "message": "CMP"
+  },
+  "badge_neutral": {
+    "message": "Neutre"
+  },
+  "cat_advertising_major": {
+    "message": "GAFAM"
+  },
+  "cat_advertising": {
+    "message": "Pub"
+  },
+  "cat_social": {
+    "message": "Social"
+  },
+  "cat_analytics": {
+    "message": "Analytics"
+  },
+  "cat_marketing": {
+    "message": "CRM"
+  },
+  "cat_other": {
+    "message": "Autre"
+  },
+  "report_title_har": {
+    "message": "Analyser un fichier HAR"
+  },
+  "report_lead": {
+    "message": "Exportez l’onglet Réseau des outils de développement (clic droit → « Enregistrer tout au format HAR ») et déposez le fichier ici. L’analyse se fait entièrement dans votre navigateur : le fichier n’est envoyé nulle part."
+  },
+  "report_drop": {
+    "message": "Déposer un fichier .har ou cliquer pour choisir"
+  },
+  "report_drop_sub": {
+    "message": "Chrome, Edge ou Firefox · liste du $1"
+  },
+  "report_multi": {
+    "message": "Ce fichier contient $1 pages : seule la première est analysée."
+  },
+  "report_no_cookies": {
+    "message": "Aucun en-tête Set-Cookie dans ce fichier. Les exports HAR « assainis » (Chrome, par défaut) les retirent : le critère « cookies tiers » n’a pas pu être évalué."
+  },
+  "report_no_interaction": {
+    "message": "Un fichier HAR ne dit pas quand vous avez cliqué : la mention « avant interaction » n’est pas disponible."
+  },
+  "err_too_big": {
+    "message": "Fichier trop volumineux (200 Mo maximum)."
+  },
+  "err_json": {
+    "message": "Ce fichier n’est pas un JSON valide."
+  },
+  "err_har_invalid": {
+    "message": "Fichier HAR invalide ou vide."
+  },
+  "err_not_analyzable": {
+    "message": "La page de ce fichier n’est pas une page web analysable."
+  },
+  "report_title_live": {
+    "message": "Rapport de confidentialité"
+  },
+  "report_live_meta": {
+    "message": "Analysé le $1 · liste du $2"
+  },
+  "report_tab_gone": {
+    "message": "Cet onglet n’est plus analysé (fermé, ou rechargé sur une page non analysable)."
+  },
+  "report_live_note": {
+    "message": "Le rapport suit l’onglet en direct."
+  },
+  "export_copy": {
+    "message": "Copier en Markdown"
+  },
+  "export_copied": {
+    "message": "Copié"
+  },
+  "export_copy_failed": {
+    "message": "Copie impossible"
+  },
+  "export_print": {
+    "message": "Imprimer ou PDF"
+  },
+  "report_footer": {
+    "message": "ZeddHerald v$1 · un miroir, pas un bloqueur."
+  },
+  "attribution_before": {
+    "message": "Données de classement dérivées de la"
+  },
+  "attribution_link": {
+    "message": "DuckDuckGo Tracker Blocklist"
+  },
+  "attribution_after": {
+    "message": "(CC BY-NC-SA 4.0), avec des ajouts ZeddHerald."
+  },
+  "md_title": {
+    "message": "Rapport de confidentialité : $1"
+  },
+  "md_meta": {
+    "message": "Analyse locale ZeddHerald v$1, le $2, liste du $3."
+  },
+  "md_score": {
+    "message": "Score : $1/100 ($2)"
+  },
+  "md_col_criterion": {
+    "message": "Critère"
+  },
+  "md_col_points": {
+    "message": "Points"
+  },
+  "md_col_domains": {
+    "message": "Domaines en cause"
+  },
+  "md_warnings": {
+    "message": "Avertissements"
+  },
+  "md_neutral": {
+    "message": "Non pénalisés"
+  },
+  "md_footer": {
+    "message": "Un indicateur, pas une certitude. Rapport généré localement par ZeddHerald, sans envoi de données."
+  }
+}

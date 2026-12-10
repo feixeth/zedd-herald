@@ -4,5 +4,9 @@
 
 import { createApp } from 'vue'
 import App from './App.vue'
+import { lang } from '../i18n.js'
+import '../theme.css'
+
+document.documentElement.lang = lang
 
 createApp(App).mount('#app')

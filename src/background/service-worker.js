@@ -97,7 +97,9 @@ browser.tabs.onRemoved.addListener(tabId => {
 // ─── Requêtes ─────────────────────────────────────────────────────────────────
 browser.webRequest.onBeforeRequest.addListener(
   details => {
-    if (details.tabId < 0) return
+    // La requête du document principal précède le chargement de la nouvelle page :
+    // elle n'appartient pas à la page encore affichée (onCommitted repart de zéro).
+    if (details.tabId < 0 || details.type === 'main_frame') return
     enqueue(() => {
       const state = tabStates.get(details.tabId)
       if (!state) return

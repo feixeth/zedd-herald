@@ -10,7 +10,7 @@ import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const TARGETS = ['chrome', 'firefox']
-const PAGES = ['popup', 'report']
+const PAGES = ['popup', 'report', 'journal']
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))
@@ -62,7 +62,8 @@ export default defineConfig(({ mode }) => {
           'background/service-worker': resolve(__dirname, 'src/background/service-worker.js'),
           'content/interaction': resolve(__dirname, 'src/content/interaction.js'),
           'popup/index': resolve(__dirname, 'src/popup/index.html'),
-          'report/index': resolve(__dirname, 'src/report/index.html')
+          'report/index': resolve(__dirname, 'src/report/index.html'),
+          'journal/index': resolve(__dirname, 'src/journal/index.html')
         },
         output: {
           entryFileNames: '[name].js',

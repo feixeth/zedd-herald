@@ -6,6 +6,7 @@ import browser from 'webextension-polyfill'
 import trackerList from '../lists/trackers.json'
 import { createPageState, recordRequest, recordResponseHeaders, watchInteraction, recordInteraction, STATE_VERSION } from '../core/analyzer.js'
 import { extractHostname, getRootDomain } from '../core/domain.js'
+import { journalReady, noteVisit, dropPending } from './journal.js'
 import { scoreColor } from '../core/rules.js'
 
 // ─── État par onglet ──────────────────────────────────────────────────────────
@@ -30,7 +31,7 @@ const hydrated = browser.storage.session.get(null)
 
 // Tous les événements passent par une file unique : elle attend la restauration
 // et garantit que les requêtes sont traitées dans l'ordre d'arrivée.
-let queue = hydrated
+let queue = Promise.all([hydrated, journalReady])
 function enqueue(task) {
   queue = queue.then(task).catch(err => console.error('[ZH]', err))
   return queue
@@ -66,6 +67,7 @@ async function updateBadge(tabId, state) {
 }
 
 function publish(tabId, state) {
+  noteVisit(state) // journal local, si activé : avant la sauvegarde (state.journaled)
   scheduleSave(tabId)
   updateBadge(tabId, state)
   browser.runtime.sendMessage({ type: 'STATE_UPDATE', tabId, state }).catch(() => {
@@ -79,10 +81,18 @@ function publish(tabId, state) {
 // pas : les trackers déjà chargés restent actifs sur la page.
 browser.webNavigation.onCommitted.addListener(details => {
   if (details.frameId !== 0) return
-  enqueue(() => {
+  enqueue(async () => {
     const state = createPageState(details.url, trackerList)
-    if (state) tabStates.set(details.tabId, state)
-    else tabStates.delete(details.tabId)
+    if (state) {
+      state.startedAt = details.timeStamp
+      // Navigation privée : jamais de journal (le champ incognito ne demande pas la permission "tabs").
+      // Si l'onglet est introuvable (préchargement…), on ne journalise pas.
+      const tab = await browser.tabs.get(details.tabId).catch(() => null)
+      state.incognito = tab ? tab.incognito : true
+      tabStates.set(details.tabId, state)
+    } else {
+      tabStates.delete(details.tabId)
+    }
     publish(details.tabId, state)
   })
 })
@@ -135,6 +145,11 @@ browser.runtime.onMessage.addListener((message, sender) => {
   if (sender.id !== browser.runtime.id) return
   if (message?.type === 'GET_STATE' && Number.isInteger(message.tabId)) {
     return enqueue(() => tabStates.get(message.tabId) ?? null)
+  }
+  // Page « Mon journal » : le journal vient d'être vidé, ne pas réécrire l'attente.
+  if (message?.type === 'JOURNAL_DROP_PENDING' && sender.url?.startsWith(browser.runtime.getURL(''))) {
+    dropPending()
+    return Promise.resolve(true)
   }
   if (message?.type === 'WATCH_INTERACTION' || message?.type === 'FIRST_INTERACTION') {
     const tabId = sender.tab?.id

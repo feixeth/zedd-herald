@@ -340,5 +340,149 @@
   },
   "md_footer": {
     "message": "Un indicateur, pas une certitude. Rapport généré localement par ZeddHerald, sans envoi de données."
+  },
+  "footer_journal": {
+    "message": "Mon journal"
+  },
+  "journal_title": {
+    "message": "Mon journal"
+  },
+  "journal_lead": {
+    "message": "Les sites que vous visitez, vus dans la durée : qui vous suit le plus, quels sites respectent le moins votre vie privée. Tout reste dans ce navigateur."
+  },
+  "journal_off_title": {
+    "message": "Le journal est désactivé"
+  },
+  "journal_off_body": {
+    "message": "Activé, il note pour chaque site visité et chaque jour : le domaine (jamais l’adresse complète des pages), le nombre de visites, le score et les acteurs présents. Rien n’est noté en navigation privée, rien n’est envoyé."
+  },
+  "journal_enable": {
+    "message": "Activer le journal"
+  },
+  "journal_empty": {
+    "message": "Aucune visite enregistrée sur cette période. Les pages visitées à partir de maintenant y apparaîtront."
+  },
+  "period_label": {
+    "message": "Période"
+  },
+  "period_7": {
+    "message": "7 jours"
+  },
+  "period_30": {
+    "message": "30 jours"
+  },
+  "period_all": {
+    "message": "Tout"
+  },
+  "stat_sites": {
+    "message": "Sites visités"
+  },
+  "stat_visits": {
+    "message": "Visites"
+  },
+  "stat_average": {
+    "message": "Score moyen"
+  },
+  "stat_major": {
+    "message": "Sites avec un GAFAM publicitaire"
+  },
+  "stat_before": {
+    "message": "Sites qui pistent avant toute interaction"
+  },
+  "actors_title": {
+    "message": "Qui vous suit le plus"
+  },
+  "actors_hint": {
+    "message": "Part des sites visités où chaque acteur était présent (trackers, fingerprinting, tag managers)."
+  },
+  "actor_share": {
+    "message": "$1 : présent sur $2 des $3 sites visités"
+  },
+  "actors_none": {
+    "message": "Aucun pisteur rencontré sur cette période."
+  },
+  "worst_title": {
+    "message": "Les moins respectueux"
+  },
+  "best_title": {
+    "message": "Les plus respectueux"
+  },
+  "sites_title": {
+    "message": "Tous les sites"
+  },
+  "sites_filter": {
+    "message": "Filtrer les sites"
+  },
+  "site_detail_hint": {
+    "message": "Choisissez un site pour voir son évolution."
+  },
+  "site_visits_one": {
+    "message": "$1 visite"
+  },
+  "site_visits_other": {
+    "message": "$1 visites"
+  },
+  "site_worst": {
+    "message": "pire : $1"
+  },
+  "evolution_title": {
+    "message": "Évolution de $1"
+  },
+  "col_day": {
+    "message": "Jour"
+  },
+  "col_score": {
+    "message": "Score"
+  },
+  "settings_title": {
+    "message": "Réglages et données"
+  },
+  "settings_journal": {
+    "message": "Tenir le journal"
+  },
+  "settings_journal_hint": {
+    "message": "Le désactiver arrête l’enregistrement ; les données déjà notées restent jusqu’à leur suppression."
+  },
+  "settings_retention": {
+    "message": "Conserver"
+  },
+  "retention_days": {
+    "message": "$1 jours"
+  },
+  "settings_language": {
+    "message": "Langue : celle de votre navigateur (français ou anglais)."
+  },
+  "export_json": {
+    "message": "Exporter (JSON)"
+  },
+  "export_csv": {
+    "message": "Exporter (CSV)"
+  },
+  "import_json": {
+    "message": "Importer un export JSON"
+  },
+  "import_done": {
+    "message": "$1 jours importés."
+  },
+  "import_skipped": {
+    "message": "$1 jours plus anciens que la durée de conservation ont été ignorés."
+  },
+  "import_nothing": {
+    "message": "Rien de nouveau dans ce fichier."
+  },
+  "err_journal_invalid": {
+    "message": "Ce fichier n’est pas un export de journal ZeddHerald valide."
+  },
+  "purge": {
+    "message": "Tout supprimer"
+  },
+  "purge_confirm": {
+    "message": "Confirmer : supprimer tout le journal"
+  },
+  "purge_done": {
+    "message": "Journal supprimé."
+  },
+  "storage_note": {
+    "message": "Stocké uniquement dans ce navigateur. Jamais d’adresse complète de page. Rien en navigation privée. Rien n’est envoyé."
   }
 }

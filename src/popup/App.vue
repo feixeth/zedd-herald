@@ -34,6 +34,7 @@
     <footer class="footer">
       <nav class="links">
         <a v-if="state && tabId != null" href="#" @click.prevent="open(`report/index.html?tab=${tabId}`)">{{ t('footer_full_report') }}</a>
+        <a href="#" @click.prevent="open('journal/index.html')">{{ t('footer_journal') }}</a>
         <a href="#" @click.prevent="open('report/index.html')">{{ t('footer_har') }}</a>
       </nav>
       <div class="meta">
@@ -99,7 +100,7 @@ onMounted(async () => {
 .spinner { width: 24px; height: 24px; border: 2px solid var(--zh-panel); border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .footer { padding: 8px 16px; font-size: 11px; color: var(--zh-muted); display: flex; flex-direction: column; gap: 4px; }
-.links { display: flex; justify-content: space-between; gap: 8px; }
+.links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
 .links a { text-decoration: none; }
 .links a:hover, .links a:focus-visible { text-decoration: underline; }
 .meta { color: var(--zh-dim); }

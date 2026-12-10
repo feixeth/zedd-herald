@@ -340,5 +340,149 @@
   },
   "md_footer": {
     "message": "An indicator, not a certainty. Report generated locally by ZeddHerald, no data sent."
+  },
+  "footer_journal": {
+    "message": "My journal"
+  },
+  "journal_title": {
+    "message": "My journal"
+  },
+  "journal_lead": {
+    "message": "The sites you visit, over time: who follows you most, which sites respect your privacy least. Everything stays in this browser."
+  },
+  "journal_off_title": {
+    "message": "The journal is off"
+  },
+  "journal_off_body": {
+    "message": "When on, it records for each site and each day: the domain (never the full page address), the number of visits, the score and the players present. Nothing is recorded in private browsing, nothing is sent."
+  },
+  "journal_enable": {
+    "message": "Turn the journal on"
+  },
+  "journal_empty": {
+    "message": "No visit recorded for this period. Pages you visit from now on will appear here."
+  },
+  "period_label": {
+    "message": "Period"
+  },
+  "period_7": {
+    "message": "7 days"
+  },
+  "period_30": {
+    "message": "30 days"
+  },
+  "period_all": {
+    "message": "All"
+  },
+  "stat_sites": {
+    "message": "Sites visited"
+  },
+  "stat_visits": {
+    "message": "Visits"
+  },
+  "stat_average": {
+    "message": "Average score"
+  },
+  "stat_major": {
+    "message": "Sites with Big Tech advertising"
+  },
+  "stat_before": {
+    "message": "Sites tracking before any interaction"
+  },
+  "actors_title": {
+    "message": "Who follows you most"
+  },
+  "actors_hint": {
+    "message": "Share of visited sites where each player was present (trackers, fingerprinting, tag managers)."
+  },
+  "actor_share": {
+    "message": "$1: present on $2 of $3 sites visited"
+  },
+  "actors_none": {
+    "message": "No tracker met during this period."
+  },
+  "worst_title": {
+    "message": "Least respectful"
+  },
+  "best_title": {
+    "message": "Most respectful"
+  },
+  "sites_title": {
+    "message": "All sites"
+  },
+  "sites_filter": {
+    "message": "Filter sites"
+  },
+  "site_detail_hint": {
+    "message": "Pick a site to see how it changed."
+  },
+  "site_visits_one": {
+    "message": "$1 visit"
+  },
+  "site_visits_other": {
+    "message": "$1 visits"
+  },
+  "site_worst": {
+    "message": "worst: $1"
+  },
+  "evolution_title": {
+    "message": "How $1 changed"
+  },
+  "col_day": {
+    "message": "Day"
+  },
+  "col_score": {
+    "message": "Score"
+  },
+  "settings_title": {
+    "message": "Settings and data"
+  },
+  "settings_journal": {
+    "message": "Keep the journal"
+  },
+  "settings_journal_hint": {
+    "message": "Turning it off stops recording; data already recorded stays until you delete it."
+  },
+  "settings_retention": {
+    "message": "Keep for"
+  },
+  "retention_days": {
+    "message": "$1 days"
+  },
+  "settings_language": {
+    "message": "Language: your browser’s (French or English)."
+  },
+  "export_json": {
+    "message": "Export (JSON)"
+  },
+  "export_csv": {
+    "message": "Export (CSV)"
+  },
+  "import_json": {
+    "message": "Import a JSON export"
+  },
+  "import_done": {
+    "message": "$1 days imported."
+  },
+  "import_skipped": {
+    "message": "$1 days older than the retention period were skipped."
+  },
+  "import_nothing": {
+    "message": "Nothing new in this file."
+  },
+  "err_journal_invalid": {
+    "message": "This file is not a valid ZeddHerald journal export."
+  },
+  "purge": {
+    "message": "Delete everything"
+  },
+  "purge_confirm": {
+    "message": "Confirm: delete the whole journal"
+  },
+  "purge_done": {
+    "message": "Journal deleted."
+  },
+  "storage_note": {
+    "message": "Stored only in this browser. Never a full page address. Nothing in private browsing. Nothing is sent."
   }
 }

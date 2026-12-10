@@ -1,6 +1,6 @@
 {
   "name": "zeddherald",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Journal de confidentialité personnel : un miroir, pas un bloqueur.",
   "license": "Apache-2.0",
   "private": true,

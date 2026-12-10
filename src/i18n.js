@@ -30,3 +30,13 @@ export function pick(text) {
 export function formatDate(ms) {
   return new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeStyle: 'short' }).format(ms)
 }
+
+/** Jour AAAA-MM-JJ (local) en date courte lisible. */
+export function formatDay(day) {
+  const [y, m, d] = day.split('-').map(Number)
+  return new Intl.DateTimeFormat(lang, { dateStyle: 'medium' }).format(new Date(y, m - 1, d))
+}
+
+export function formatPercent(x) {
+  return new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 0 }).format(x)
+}

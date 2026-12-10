@@ -2,6 +2,23 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.5.0] — 2026-12
+
+Version « journal » : le miroir à l'échelle de votre navigation, sans rien envoyer.
+
+### Ajouté
+- **Journal local, désactivé par défaut.** Une fois activé, il note par site et par jour : visites, score, acteurs présents, quelques indicateurs. Jamais d'URL complète, rien en navigation privée, conservation réglable (30, 90 ou 365 jours) avec purge automatique, suppression en un clic.
+- **Page « Mon journal »** (lien dans la popup, et page d'options de l'extension) : sites visités, score moyen, part des sites avec un GAFAM publicitaire ou qui pistent avant toute interaction, **qui vous suit le plus** (« présent sur 71 % des sites visités »), sites les moins et les plus respectueux, évolution de chaque site jour par jour. Périodes 7 jours, 30 jours ou tout.
+- **Export JSON et CSV, import JSON** du journal. Le format JSON (`zeddherald-journal`, version 1) est celui que la synchronisation Nextcloud réutilisera. L'import valide le fichier, ne garde que les champs connus et ne double rien quand on réimporte le même fichier. Le CSV neutralise les formules de tableur.
+
+### Corrigé
+- La requête du document principal d'une nouvelle page était comptée dans la page précédente, comme un domaine tiers, juste avant le changement de page (présent depuis la v1.0, sans effet sur le score final mais visible un instant dans la popup). Elle est désormais ignorée : l'analyse de la nouvelle page démarre à son affichage.
+
+### Technique
+- `src/core/journal.js` (pur, testé), `src/background/journal.js` (écriture groupée toutes les 2 s), page `src/journal/`.
+- Politique de confidentialité mise à jour : première donnée écrite sur le disque, uniquement sur activation.
+- 83 tests.
+
 ## [1.4.0] — 2026-12
 
 Version « lisible » : chaque point perdu s'explique, en français ou en anglais.

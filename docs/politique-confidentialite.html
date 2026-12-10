@@ -143,11 +143,11 @@
 
   <h1>Politique de confidentialité</h1>
   <p class="subtitle">Audit de confidentialité des sites web que vous visitez.</p>
-  <p class="updated">Dernière mise à jour : décembre 2026 (v1.4) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
+  <p class="updated">Dernière mise à jour : décembre 2026 (v1.5) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
 
   <div class="highlight-box">
     <p>
-      <strong>En résumé :</strong> ZeddHerald n'envoie aucune donnée à aucun serveur. Aucune information sur votre navigation, vos habitudes ou votre identité n'est collectée, stockée ou partagée. L'extension fonctionne entièrement dans votre navigateur, en local.
+      <strong>En résumé :</strong> ZeddHerald n'envoie aucune donnée à aucun serveur. Aucune information sur votre navigation, vos habitudes ou votre identité n'est collectée ni partagée. L'extension fonctionne entièrement dans votre navigateur, en local. Seul le <strong>journal</strong>, désactivé par défaut, conserve dans votre navigateur un résumé des sites visités si vous l'activez (voir la section 5).
     </p>
   </div>
 
@@ -160,8 +160,8 @@
   <h2>2. Données collectées</h2>
   <p><strong>ZeddHerald ne collecte aucune donnée personnelle.</strong> Plus précisément :</p>
   <ul>
-    <li>Aucune URL visitée n'est enregistrée ou transmise</li>
-    <li>Aucun historique de navigation n'est conservé</li>
+    <li>Aucune URL visitée n'est enregistrée ou transmise. Le journal, s'il est activé, ne garde que le nom de domaine du site (par exemple <code>lemonde.fr</code>), jamais l'adresse des pages</li>
+    <li>Aucun historique de navigation n'est conservé, sauf le journal si vous l'activez (section 5)</li>
     <li>Aucune information d'identité (adresse IP, compte, appareil) n'est collectée</li>
     <li>Aucun cookie n'est créé par l'extension. Elle constate seulement qu'un domaine tiers tente d'en déposer un (présence d'un en-tête <code>Set-Cookie</code>), sans en lire ni en conserver le contenu</li>
     <li>Aucune donnée n'est envoyée à un serveur distant, ni à ZEDD ni à des tiers</li>
@@ -171,7 +171,7 @@
     <li>La copie d'un rapport (Markdown) ou son impression se font par le presse-papiers et la boîte d'impression de votre navigateur, à votre demande : rien n'est envoyé</li>
   </ul>
   <p>
-    Les données d'analyse (liste des trackers détectés, score, flags) sont uniquement conservées en mémoire le temps de votre navigation sur un onglet, et sont effacées dès que vous fermez l'onglet, rechargez la page ou fermez le navigateur.
+    Les données d'analyse (liste des trackers détectés, score, flags) sont conservées en mémoire le temps de votre navigation sur un onglet, et sont effacées dès que vous fermez l'onglet, rechargez la page ou fermez le navigateur. Seul le journal, s'il est activé, en garde un résumé (section 5).
   </p>
 
   <h2>3. Permissions utilisées</h2>
@@ -189,7 +189,7 @@
 
   <div class="permission-card">
     <div class="perm-name">storage</div>
-    <p>Utilisée uniquement pour l'espace « session » du navigateur : il garde le résultat d'analyse de chaque onglet ouvert pendant que l'extension est mise en veille par le navigateur. Cet espace reste en mémoire, n'est jamais écrit sur le disque et est vidé à la fermeture du navigateur.</p>
+    <p>Espace « session » du navigateur : il garde le résultat d'analyse de chaque onglet ouvert pendant que l'extension est mise en veille. Cet espace reste en mémoire, n'est jamais écrit sur le disque et est vidé à la fermeture du navigateur.<br>Espace « local » : vos réglages et, si vous l'activez, le journal (section 5). Il reste dans votre profil de navigateur.</p>
   </div>
 
   <div class="permission-card">
@@ -212,8 +212,19 @@
 
   <h2>5. Stockage local</h2>
   <p>
-    Les résultats d'analyse sont conservés uniquement en mémoire (espace de session du navigateur, <code>storage.session</code>) pendant la durée de la session de navigation sur chaque onglet. Ces données disparaissent automatiquement à la fermeture de l'onglet ou du navigateur. Aucune donnée n'est écrite sur le disque par l'extension.
+    Les résultats d'analyse sont conservés uniquement en mémoire (espace de session du navigateur, <code>storage.session</code>) pendant la durée de la session de navigation sur chaque onglet. Ces données disparaissent automatiquement à la fermeture de l'onglet ou du navigateur.
   </p>
+  <p>
+    <strong>Le journal (désactivé par défaut).</strong> Si vous l'activez depuis la page « Mon journal », l'extension enregistre dans votre navigateur (<code>storage.local</code>), pour chaque site et chaque jour : le nom de domaine du site, le nombre de visites, le score, les noms des acteurs présents (par exemple « Google », « Criteo ») et quelques indicateurs (fingerprinting, cookies tiers, collecte cachée, trackers chargés avant interaction).
+  </p>
+  <ul>
+    <li>Jamais d'adresse complète de page, de titre, de contenu ni de saisie</li>
+    <li>Rien n'est enregistré pour les fenêtres de navigation privée</li>
+    <li>Durée de conservation réglable (30, 90 ou 365 jours) ; les jours plus anciens sont supprimés automatiquement</li>
+    <li>Suppression complète en un clic depuis la page « Mon journal »</li>
+    <li>Export (JSON, CSV) et import (JSON) par fichier, à votre demande : rien n'est envoyé</li>
+    <li>Désactiver le journal arrête l'enregistrement ; les données déjà notées restent jusqu'à leur suppression</li>
+  </ul>
 
   <h2>6. Mineurs</h2>
   <p>

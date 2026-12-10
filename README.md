@@ -16,7 +16,7 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.4)
+## Ce que ça fait (v1.5)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
@@ -54,6 +54,10 @@ Le **rapport complet** d'un onglet s'ouvre depuis la popup : il se copie en Mark
 
 L'interface est en **français ou en anglais**, selon la langue du navigateur.
 
+### Le journal (désactivé par défaut)
+
+Activé depuis la page **« Mon journal »**, il garde dans le navigateur, par site et par jour, le nombre de visites, le score et les acteurs présents. Jamais d'adresse complète, rien en navigation privée, conservation de 30, 90 ou 365 jours, suppression en un clic. La page montre **qui vous suit le plus** (« Google présent sur 71 % des sites visités »), les sites les moins et les plus respectueux, et l'évolution de chacun. Le journal s'exporte en JSON ou CSV et se réimporte (JSON).
+
 Tout est calculé localement. Aucune donnée ne quitte ton navigateur. Aucun serveur distant, aucune télémétrie, aucun compte.
 
 ---
@@ -77,11 +81,9 @@ Avant consentement, la plupart des sites français chargent peu de trackers : c'
 
 ---
 
-## Ce qui arrive ensuite (v1.5 → v2.0)
+## Ce qui arrive ensuite (v2.0)
 
-La prochaine étape connectera l'extension à une instance **Nextcloud** auto-hébergée via App Password.
-
-Chaque visite sera envoyée vers un dashboard personnel : score moyen par site, évolution dans le temps, comparaisons, export CSV. Un journal de confidentialité réel, persistant, qui t'appartient entièrement.
+Le journal existe désormais en local (v1.5). La prochaine étape le synchronisera, si vous le souhaitez, avec une instance **Nextcloud** auto-hébergée via App Password, au même format JSON que l'export : un journal persistant d'un poste à l'autre, qui t'appartient entièrement.
 
 L'idée est de garder la philosophie du projet intacte : aucune dépendance à un service externe, aucune donnée chez un tiers. Nextcloud parce que c'est auto-hébergé par définition.
 
@@ -153,6 +155,7 @@ src/
     replay.js             # Rejeu d'une capture ou d'un fichier HAR
     explain.js            # « Pourquoi ce score » : chaque point rattaché à un domaine
     export.js             # Export Markdown
+    journal.js            # Journal : fusion par site et par jour, synthèse, export/import
     rules.js              # Seuils, couleurs, pénalités (source unique)
     sst.js                # Indices de server-side tagging
     domain.js
@@ -161,6 +164,7 @@ src/
   components/             # Rapport : ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
   report/                 # Rapport complet d'un onglet, analyse de fichier HAR
+  journal/                # Page « Mon journal » (aussi page d'options)
   i18n.js, theme.css
 _locales/                 # Traductions fr et en (mêmes clés, vérifié par les tests)
   lists/
@@ -204,7 +208,7 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1.2 — Fiabilité : cookies tiers sous Chrome, persistance MV3, SST first-party, permissions réduites, tests et CI
 - [x] v1.3 — Justesse : Public Suffix List, listes reconstruites et recalibrées, propriétaires, règles par URL, CNAME, banc de régression, analyse de fichiers HAR
 - [x] v1.4 — Lisibilité : « pourquoi ce score », chargé avant interaction, i18n FR/EN, export Markdown et PDF
-- [ ] v1.5 — Journal local (opt-in)
+- [x] v1.5 — Journal local (opt-in), « qui vous suit le plus », export JSON/CSV
 - [ ] v2.0 — Synchronisation Nextcloud
 
 ---
@@ -240,7 +244,7 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.4)
+## What it does (v1.5)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
@@ -278,6 +282,10 @@ A tab's **full report** opens from the popup: copy it as Markdown (ticket, email
 
 The interface is in **French or English**, following the browser language.
 
+### The journal (off by default)
+
+Turned on from the **"My journal"** page, it keeps in the browser, per site and per day, the number of visits, the score and the players present. Never a full address, nothing in private browsing, kept for 30, 90 or 365 days, deleted in one click. The page shows **who follows you most** ("Google present on 71% of sites visited"), the least and most respectful sites, and how each one changed. The journal exports to JSON or CSV and imports back (JSON).
+
 Everything is calculated locally. No data leaves your browser. No remote servers, no telemetry, no accounts.
 
 ---
@@ -301,11 +309,9 @@ Before consent, most French websites load few trackers: the score drops after cl
 
 ---
 
-## What's next (v1.5 → v2.0)
+## What's next (v2.0)
 
-The next step will connect the extension to a self-hosted **Nextcloud** instance using an App Password.
-
-Each visit will be sent to a personal dashboard: average score per website, historical evolution, comparisons, CSV exports, and more. A real privacy journal that remains entirely under your control.
+The journal now exists locally (v1.5). The next step will sync it, if you want, with a self-hosted **Nextcloud** instance using an App Password, in the same JSON format as the export: a persistent journal across devices that remains entirely under your control.
 
 The goal is to preserve the project's philosophy: no dependency on external services and no data stored by third parties. Nextcloud was chosen because self-hosting is part of its DNA.
 
@@ -377,6 +383,7 @@ src/
     replay.js             # Replay of a capture or HAR file
     explain.js            # "Why this score": every point tied to a domain
     export.js             # Markdown export
+    journal.js            # Journal: per site and day merge, summary, export/import
     rules.js              # Thresholds, colours, penalties (single source)
     sst.js                # Server-side tagging hints
     domain.js
@@ -385,6 +392,7 @@ src/
   components/             # Report: ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
   report/                 # Full tab report, HAR file analysis
+  journal/                # "My journal" page (also the options page)
   i18n.js, theme.css
 _locales/                 # fr and en translations (same keys, checked by tests)
   lists/
@@ -428,7 +436,7 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1.2 — Reliability: Chrome third-party cookies, MV3 persistence, first-party SST, fewer permissions, tests and CI
 - [x] v1.3 — Accuracy: Public Suffix List, rebuilt and recalibrated lists, owners, URL rules, CNAME, regression bench, HAR file analysis
 - [x] v1.4 — Readability: "why this score", loaded before interaction, FR/EN i18n, Markdown and PDF export
-- [ ] v1.5 — Local journal (opt-in)
+- [x] v1.5 — Local journal (opt-in), "who follows you most", JSON/CSV export
 - [ ] v2.0 — Nextcloud sync
 
 ---

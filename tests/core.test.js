@@ -3,17 +3,27 @@
 // https://www.apache.org/licenses/LICENSE-2.0
 
 import { describe, it, expect } from 'vitest'
-import { getRootDomain, extractHostname, isAnalyzableUrl } from '../src/core/domain.js'
-import { classifyDomain } from '../src/core/classify.js'
+import { getRootDomain, extractHostname, isAnalyzableUrl, hostnameSuffixes } from '../src/core/domain.js'
+import { classifyRequest } from '../src/core/classify.js'
 import { detectSst } from '../src/core/sst.js'
 import { scoreLabel, scoreColor, degressive, groupTrackers, NEUTRAL_COLOR } from '../src/core/rules.js'
 
 describe('domain', () => {
-  it('extrait le domaine racine', () => {
+  it('extrait le domaine enregistrable (Public Suffix List)', () => {
     expect(getRootDomain('www.exemple.fr')).toBe('exemple.fr')
     expect(getRootDomain('a.b.exemple.fr')).toBe('exemple.fr')
     expect(getRootDomain('shop.exemple.co.uk')).toBe('exemple.co.uk')
+    expect(getRootDomain('www.service-public.gouv.fr')).toBe('service-public.gouv.fr')
+    expect(getRootDomain('boutique.myshopify.com')).toBe('boutique.myshopify.com')
+    expect(getRootDomain('feixeth.github.io')).toBe('feixeth.github.io')
+    expect(getRootDomain('cdn.shopify.com')).toBe('shopify.com')
+    expect(getRootDomain('localhost')).toBe('localhost')
+    expect(getRootDomain('192.168.1.10')).toBe('192.168.1.10')
     expect(getRootDomain(null)).toBeNull()
+  })
+
+  it('liste les suffixes d’un hostname', () => {
+    expect(hostnameSuffixes('a.b.c.fr')).toEqual(['a.b.c.fr', 'b.c.fr', 'c.fr', 'fr'])
   })
 
   it('extrait le hostname en minuscules', () => {
@@ -28,25 +38,31 @@ describe('domain', () => {
   })
 })
 
-describe('classifyDomain', () => {
+describe('classifyRequest', () => {
   const list = {
-    fingerprinters: { 'both.com': true },
-    cdns: { 'both.com': true, 'cdn.com': true },
-    trackers: { 'ads.com': 'advertising' },
-    tag_managers: {}, cmps: { 'cmp.io': true }
+    entities: ['Ads Inc'],
+    domains: {
+      'ads.com': { k: 'tracker', c: 'advertising', o: 0, r: [['ads\\.com/widget', 'i']] },
+      'pixel.cdn.com': { k: 'tracker', c: 'analytics' },
+      'cdn.com': { k: 'cdn' },
+      'cmp.io': { k: 'cmp' }
+    }
   }
+  const cls = url => classifyRequest(new URL(url).hostname, url, list)
 
-  it('respecte l’ordre de priorité (fingerprinter avant CDN)', () => {
-    expect(classifyDomain('both.com', list).type).toBe('fingerprinter')
+  it('préfère l’entrée la plus spécifique', () => {
+    expect(cls('https://pixel.cdn.com/p.gif')).toEqual({ type: 'tracker', category: 'analytics', owner: null })
+    expect(cls('https://static.cdn.com/a.js').type).toBe('cdn')
   })
 
-  it('remonte au domaine racine', () => {
-    expect(classifyDomain('x.ads.com', list)).toEqual({ type: 'tracker', category: 'advertising' })
-    expect(classifyDomain('sdk.cmp.io', list).type).toBe('cmp')
+  it('remonte aux domaines parents et applique les règles neutres', () => {
+    expect(cls('https://x.ads.com/t.js')).toEqual({ type: 'tracker', category: 'advertising', owner: 'Ads Inc' })
+    expect(cls('https://x.ads.com/widget/embed.js').type).toBe('cdn')
+    expect(cls('https://sdk.cmp.io/x.js').type).toBe('cmp')
   })
 
   it('renvoie unknown sinon', () => {
-    expect(classifyDomain('rien.org', list).type).toBe('unknown')
+    expect(cls('https://rien.org/').type).toBe('unknown')
   })
 })
 

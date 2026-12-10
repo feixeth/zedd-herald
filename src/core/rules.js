@@ -57,3 +57,9 @@ export function groupTrackers(trackers) {
   }
   return out
 }
+
+/** Nombre de domaines tiers distincts vus sur la page. */
+export function thirdPartyDomainCount(state) {
+  const r = state.requests
+  return r.trackers.length + r.fingerprinters.length + r.tagManagers.length + r.cmps.length + r.cdns.length + r.unknown.length
+}

@@ -6,11 +6,15 @@
 // Le service worker ne fait que relier ces fonctions aux événements.
 
 import { getRootDomain, extractHostname, isAnalyzableUrl } from './domain.js'
-import { classifyDomain } from './classify.js'
+import { classifyRequest, cnameTarget, ownerOf } from './classify.js'
 import { detectSst } from './sst.js'
 import { PENALTIES, degressive, groupTrackers, scoreLabel } from './rules.js'
 
-export const STATE_VERSION = 2
+export { thirdPartyDomainCount } from './rules.js'
+
+export const STATE_VERSION = 3
+
+export const CNAME_WARNING = 'Collecte first-party camouflée (CNAME)'
 
 function emptyBreakdown() {
   return {
@@ -28,7 +32,9 @@ export function createPageState(url, list) {
   const domain = getRootDomain(hostname)
   const state = {
     v: STATE_VERSION,
+    listVersion: list.meta?.version ?? null,
     domain,
+    owner: ownerOf(domain, list),
     score: 100,
     label: scoreLabel(100),
     breakdown: emptyBreakdown(),
@@ -83,16 +89,27 @@ function rescore(state) {
   return state
 }
 
-function knownRoots(state) {
+const TRACKING_LISTS = { tracker: 'trackers', fingerprinter: 'fingerprinters', tag_manager: 'tagManagers', cmp: 'cmps' }
+
+function has(items, root) {
+  return items.some(i => (typeof i === 'string' ? i : i.domain) === root)
+}
+
+function isTracked(state, root) {
   const r = state.requests
-  return new Set([
-    ...r.trackers.map(t => t.domain),
-    ...r.fingerprinters, ...r.tagManagers, ...r.cmps, ...r.cdns, ...r.unknown
-  ])
+  return has(r.trackers, root) || has(r.fingerprinters, root) || has(r.tagManagers, root) || has(r.cmps, root)
+}
+
+function removeFrom(items, root) {
+  const i = items.findIndex(x => (typeof x === 'string' ? x : x.domain) === root)
+  if (i >= 0) items.splice(i, 1)
 }
 
 /**
  * Enregistre une requête émise par la page. Modifie `state`.
+ * Chaque domaine tiers n'est compté qu'une fois par catégorie de tracking ;
+ * un domaine d'abord vu comme neutre (ex. google.com pour reCAPTCHA) peut
+ * devenir un tracker si une requête ultérieure correspond à une règle.
  * @returns {boolean} true si l'affichage (score, listes, avertissements) a changé
  */
 export function recordRequest(state, url, list) {
@@ -102,25 +119,56 @@ export function recordRequest(state, url, list) {
   state.requests.total++
 
   let changed = false
-  if (!state.sstWarning) {
-    const sst = detectSst({ url, hostname, requestRoot, pageDomain: state.domain })
-    if (sst) { state.sstWarning = sst; changed = true }
+  let root = requestRoot
+  let classified = null
+
+  // Sous-domaine du site pointant (CNAME) vers un tracker connu : de la collecte
+  // tierce déguisée en first-party.
+  const target = cnameTarget(hostname, list)
+  if (target) {
+    const c = classifyRequest(target, url.replace(hostname, target), list)
+    if (c.type !== 'cdn' && c.type !== 'unknown') {
+      classified = c
+      root = getRootDomain(target)
+      if (!state.sstWarning) { state.sstWarning = CNAME_WARNING; changed = true }
+    }
   }
 
-  if (requestRoot === state.domain) return changed
+  if (!classified) {
+    if (!state.sstWarning) {
+      const sst = detectSst({ url, hostname, requestRoot, pageDomain: state.domain })
+      if (sst) { state.sstWarning = sst; changed = true }
+    }
+    if (requestRoot === state.domain) return changed
+  }
+
   state.requests.thirdParty++
-  if (knownRoots(state).has(requestRoot)) return changed
+  if (isTracked(state, root)) return changed
 
-  const c = classifyDomain(requestRoot, list)
+  const c = classified ?? classifyRequest(hostname, url, list)
   const r = state.requests
-  switch (c.type) {
-    case 'tracker':       r.trackers.push({ domain: requestRoot, category: c.category }); break
-    case 'fingerprinter': r.fingerprinters.push(requestRoot); break
-    case 'tag_manager':   r.tagManagers.push(requestRoot); break
-    case 'cmp':           r.cmps.push(requestRoot); break
-    case 'cdn':           r.cdns.push(requestRoot); break
-    default:              r.unknown.push(requestRoot)
+
+  if (c.type === 'unknown') {
+    if (has(r.cdns, root) || r.unknown.includes(root)) return changed
+    r.unknown.push(root)
+    return true
   }
+
+  const item = { domain: root, owner: c.owner ?? null }
+  if (item.owner && item.owner === state.owner) item.sameOwner = true
+  if (target && classified) item.via = 'cname'
+
+  if (c.type === 'cdn') {
+    if (has(r.cdns, root)) return changed
+    removeFrom(r.unknown, root)
+    r.cdns.push(item)
+    return true
+  }
+
+  removeFrom(r.cdns, root)
+  removeFrom(r.unknown, root)
+  if (c.type === 'tracker') item.category = c.category
+  r[TRACKING_LISTS[c.type]].push(item)
   rescore(state)
   return true
 }
@@ -134,7 +182,7 @@ export function recordResponseHeaders(state, url, headers) {
   if (!headers?.some(h => h.name?.toLowerCase() === 'set-cookie')) return false
   const root = getRootDomain(extractHostname(url))
   if (!root || root === state.domain) return false
-  if (state.requests.cdns.includes(root) || state.requests.cmps.includes(root)) return false
+  if (has(state.requests.cdns, root) || has(state.requests.cmps, root)) return false
   if (state.cookieDomains.includes(root)) return false
   state.cookieDomains.push(root)
   state.flags.hasThirdPartyCookies = true

@@ -1,0 +1,1238 @@
+{
+  "_doc": "Corrections et ajouts manuels appliqués par-dessus la liste DuckDuckGo (scripts/build-lists.mjs). Fichier maintenu à la main : chaque entrée peut porter une 'note'. k = tracker | fingerprinter | tag_manager | cmp | cdn ; c = advertising_major | advertising | social | analytics | marketing | other ; r = règles [regex sur l'URL, 'b' (tracking) | 'i' (neutre) | 'fp' (fingerprinting)] ; kTrack/c s'appliquent quand une règle 'b' correspond sur une entrée neutre.",
+  "policy": {
+    "majorEntities": [
+      "Google LLC",
+      "Youtube",
+      "Facebook, Inc.",
+      "Instagram",
+      "Amazon Technologies, Inc.",
+      "Microsoft Corporation",
+      "ByteDance Ltd."
+    ],
+    "socialEntities": [
+      "Pinterest, Inc.",
+      "Snap Inc.",
+      "Twitter, Inc.",
+      "Reddit Inc."
+    ],
+    "marketingEntities": [
+      "HubSpot, Inc.",
+      "Klaviyo",
+      "Intuit Inc.",
+      "Salesforce.com, Inc.",
+      "Dual Technologies Services",
+      "Braze, Inc.",
+      "Bounce Exchange",
+      "Iterable",
+      "Omnisend"
+    ],
+    "fingerprintRulePattern": "fingerprint|thumbmark|fpjs|fp\\\\.min"
+  },
+  "domains": {
+    "1dmp.io": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "2o7.net": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "abtasty.com": {
+      "note": "A/B testing + session replay"
+    },
+    "ad-m.asia": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "adhaven.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "admixer.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "adotmob.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Adotmob"
+    },
+    "adriver.ru": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "ads.linkedin.com": {
+      "k": "tracker",
+      "c": "social",
+      "owner": "LinkedIn (Microsoft)",
+      "note": "px.ads.linkedin.com : pixel de conversion LinkedIn"
+    },
+    "adsafety.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "adscale.de": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "adstanding.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "adswizz.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "adtdp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "advertising.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "affec.tv": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "affilae.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Affilae"
+    },
+    "alcmpn.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "alexametrics.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "amung.us": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "analytics-static.ugc.bazaarvoice.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "app.link": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "appnexus.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Xandr (Microsoft)"
+    },
+    "apps.bazaarvoice.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "assoc-amazon.com": {
+      "k": "tracker",
+      "c": "advertising_major",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "at-o.net": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "AT Internet (Piano)"
+    },
+    "ati-host.net": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "AT Internet (Piano)"
+    },
+    "atinternet.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "AT Internet (Piano)"
+    },
+    "awin1.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Awin"
+    },
+    "axept.io": {
+      "k": "cmp",
+      "owner": "Axeptio"
+    },
+    "axeptio.eu": {
+      "k": "cmp",
+      "owner": "Axeptio"
+    },
+    "bazaarvoice.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "betrad.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "beyable.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Beyable"
+    },
+    "bing.net": {
+      "k": "tracker",
+      "c": "advertising_major",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "bizographics.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "bkrtx.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "braze.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Braze"
+    },
+    "braze.eu": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Braze"
+    },
+    "brevo.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Brevo"
+    },
+    "browser-intake-datadoghq.eu": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "btstatic.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "buysellads.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "cdnwidget.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "clarity.ms": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "Microsoft Clarity : session replay (catégories absentes dans la source)"
+    },
+    "cloudflareinsights.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "owner": "Cloudflare",
+      "note": "Cloudflare Web Analytics"
+    },
+    "colossusssp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "commander1.com": {
+      "k": "tag_manager",
+      "owner": "Commanders Act"
+    },
+    "commandersact.com": {
+      "k": "tag_manager",
+      "owner": "Commanders Act"
+    },
+    "connexity.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "contentsquare.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Contentsquare"
+    },
+    "convertexperiences.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "crsspxl.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "cshield.io": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "datadoghq.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "datadoghq.eu": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "deliverimp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "deployads.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "didomi.io": {
+      "k": "cmp",
+      "owner": "Didomi"
+    },
+    "dmxleo.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "dyntrk.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "emarsys.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Emarsys (SAP)"
+    },
+    "emarsys.net": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Emarsys (SAP)"
+    },
+    "eulerian.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Eulerian"
+    },
+    "eum-appdynamics.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "exacttarget.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Salesforce"
+    },
+    "googleapis.com": {
+      "k": "cdn",
+      "owner": "Google",
+      "note": "Polices, bibliothèques, API"
+    },
+    "googletagmanager.com": {
+      "k": "tag_manager",
+      "note": "Orchestrateur : pénalité TMS, pas publicité"
+    },
+    "gssprt.jp": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "heap.io": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Heap"
+    },
+    "hellobar.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "hotmart.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "hs-analytics.net": {
+      "k": "tracker",
+      "c": "marketing",
+      "owner": "HubSpot"
+    },
+    "hs-scripts.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "owner": "HubSpot",
+      "note": "Script de suivi HubSpot"
+    },
+    "hsforms.net": {
+      "k": "tracker",
+      "c": "marketing",
+      "owner": "HubSpot"
+    },
+    "hubapi.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "HubSpot"
+    },
+    "iadvize.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "owner": "iAdvize",
+      "note": "Chat conversationnel avec suivi de visite"
+    },
+    "ib-ibi.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "innovid.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "kameleoon.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Kameleoon"
+    },
+    "krxd.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "leadplace.fr": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Leadplace"
+    },
+    "licdn.com": {
+      "k": "cdn",
+      "owner": "LinkedIn (Microsoft)",
+      "r": [
+        [
+          "snap\\.licdn\\.com/li\\.lms-analytics",
+          "b"
+        ]
+      ],
+      "kTrack": "tracker",
+      "c": "social",
+      "note": "Insight Tag LinkedIn = pixel social ; le reste de licdn.com sert des images"
+    },
+    "ligatus.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "linkedin.com": {
+      "owner": "LinkedIn (Microsoft)",
+      "c": "social",
+      "note": "LinkedIn compté en pixel social (comme en v1.1), pas en GAFAM"
+    },
+    "list-manage.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Mailchimp (Intuit)"
+    },
+    "listrak.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "liveramp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "LiveRamp"
+    },
+    "liveramp.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "LiveRamp"
+    },
+    "lkqd.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "lockerdome.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "logrocket.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "LogRocket"
+    },
+    "lyfnh.io": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "m6r.eu": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "marinsm.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "matomo.cloud": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Matomo Cloud"
+    },
+    "mediametrie.fr": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Médiamétrie"
+    },
+    "mediaplex.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "mediarithmics.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "mediarithmics"
+    },
+    "mediawallahscript.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "mixpanel.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Mixpanel"
+    },
+    "mmstat.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "moatads.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Moat (Oracle)"
+    },
+    "mrpdata.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "my-probance.one": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Probance"
+    },
+    "navdmp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "nielsen.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Nielsen"
+    },
+    "ninthdecimal.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "oath.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "onthe.io": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "owneriq.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "pa-cd.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "owner": "Piano Analytics"
+    },
+    "piano.io": {
+      "k": "tracker",
+      "c": "analytics",
+      "owner": "Piano"
+    },
+    "po.st": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "privacy-center.org": {
+      "k": "cmp",
+      "owner": "Didomi"
+    },
+    "pushcrew.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "pushwoosh.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "quantcast.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Quantcast"
+    },
+    "quora.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "recaptcha.net": {
+      "k": "cdn",
+      "owner": "Google",
+      "note": "reCAPTCHA : service de sécurité"
+    },
+    "reson8.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "revjet.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "rfihub.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "rtmark.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "rundsp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "rutarget.ru": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "ruxit.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "s-onetag.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "salesforce.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Salesforce"
+    },
+    "samplicio.us": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "sendinblue.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "owner": "Brevo"
+    },
+    "serving-sys.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "shareaholic.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "shopify.com": {
+      "k": "cdn",
+      "owner": "Shopify",
+      "note": "cdn.shopify.com sert les boutiques : neutre (pénalisé −25 en v1.1)"
+    },
+    "shopifycdn.com": {
+      "k": "cdn",
+      "owner": "Shopify"
+    },
+    "sibautomation.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "owner": "Brevo",
+      "note": "Brevo (ex-Sendinblue) automation"
+    },
+    "siteimproveanalytics.io": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "sizmek.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "sjv.io": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "smart-digital.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "spotxchange.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "steelhousemedia.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "stickyadstv.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "storygize.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "sumo.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "tagcommander.com": {
+      "k": "tag_manager",
+      "owner": "Commanders Act"
+    },
+    "teads.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Teads"
+    },
+    "tidaltv.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "tiktok.com": {
+      "c": "advertising_major",
+      "note": "TikTok Pixel (catégories absentes dans la source)"
+    },
+    "tns-counter.ru": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "trackcmp.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "tradetracker.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "TradeTracker"
+    },
+    "truefitcorp.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "truoptik.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "trustcommander.net": {
+      "k": "cmp",
+      "owner": "Commanders Act",
+      "note": "TrustCommander = CMP de Commanders Act"
+    },
+    "trustx.org": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "tubemogul.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "useinsider.com": {
+      "k": "tracker",
+      "c": "marketing",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Insider"
+    },
+    "valiuz.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Valiuz"
+    },
+    "viglink.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "vindicosuite.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "vwo.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "VWO"
+    },
+    "vzbl.eu": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "w55c.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "wbtrk.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "wcfbc.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "weborama.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Weborama"
+    },
+    "weborama.fr": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Weborama"
+    },
+    "wpncdn.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "xg4ken.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "xiti.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "AT Internet (Piano)"
+    },
+    "xplosion.de": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "y-track.com": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "yieldlab.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "yieldlove-ad-serving.net": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "yieldoptimizer.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "yottaa.net": {
+      "k": "tracker",
+      "c": "analytics",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)"
+    },
+    "zanox.com": {
+      "k": "tracker",
+      "c": "advertising",
+      "note": "v1.1 (ajout manuel ou Tracker Radar)",
+      "owner": "Awin"
+    }
+  },
+  "fingerprinters": {
+    "biocatch.com": "BioCatch",
+    "bluecava.com": "BlueCava",
+    "captcha-delivery.com": "DataDome",
+    "castle.io": "Castle",
+    "datadome.co": "DataDome",
+    "deviceinfo.me": "Device fingerprinting test",
+    "fingerprintjs.com": "FingerprintJS",
+    "forter.com": "Forter",
+    "fpcdn.io": "FingerprintJS",
+    "fpjs.io": "FingerprintJS",
+    "fpjscdn.net": "FingerprintJS",
+    "iesnare.com": "iovation (TransUnion)",
+    "iovation.com": "iovation (TransUnion)",
+    "kaxsdc.com": "Kount",
+    "nudatasecurity.com": "NuData (Mastercard)",
+    "online-metrix.net": "ThreatMetrix (LexisNexis)",
+    "openfpcdn.io": "FingerprintJS",
+    "perimeterx.net": "HUMAN (PerimeterX)",
+    "px-cdn.net": "HUMAN (PerimeterX)",
+    "px-cloud.net": "HUMAN (PerimeterX)",
+    "riskified.com": "Riskified",
+    "seon.io": "SEON",
+    "sift.com": "Sift",
+    "siftscience.com": "Sift",
+    "thumbmarkjs.com": "ThumbmarkJS"
+  },
+  "tagManagers": [
+    "adobedtm.com",
+    "commander1.com",
+    "commandersact.com",
+    "ensighten.com",
+    "googletagmanager.com",
+    "tagcommander.com",
+    "tealium.com",
+    "tealiumiq.com",
+    "tiqcdn.com"
+  ],
+  "cmps": [
+    "appconsent.io",
+    "axept.io",
+    "axeptio.eu",
+    "cdn-cookieyes.com",
+    "civiccomputing.com",
+    "consensu.org",
+    "consentframework.com",
+    "consentmanager.net",
+    "cookie-script.com",
+    "cookiebot.com",
+    "cookiebot.eu",
+    "cookiefirst.com",
+    "cookieinformation.com",
+    "cookielaw.org",
+    "cookiepro.com",
+    "didomi.io",
+    "evidon.com",
+    "fastcmp.com",
+    "iubenda.com",
+    "onetrust.eu",
+    "optanon.net",
+    "osano.com",
+    "privacy-center.org",
+    "privacymanager.io",
+    "termly.io",
+    "transcend-cdn.com",
+    "transcend.io",
+    "truendo.com",
+    "trustarc.com",
+    "trustcommander.net",
+    "truste.com",
+    "usercentrics.com",
+    "usercentrics.eu",
+    "usercentrics.io"
+  ],
+  "neutral": [
+    "addthis.com",
+    "afcdn.com",
+    "akamai.com",
+    "akamai.net",
+    "akamaized.net",
+    "algolia.net",
+    "algolianet.com",
+    "apigee.net",
+    "arcgis.com",
+    "archive.org",
+    "aspnetcdn.com",
+    "ausgezeichnet.org",
+    "azureedge.net",
+    "azurewebsites.net",
+    "bbb.org",
+    "bp.blogspot.com",
+    "brightcove.com",
+    "brightcovecdn.com",
+    "cachefly.net",
+    "cdninstagram.com",
+    "chimpstatic.com",
+    "ck.page",
+    "cloudflare.net",
+    "cloudflarestream.com",
+    "createjs.com",
+    "creativecommons.org",
+    "ctfassets.net",
+    "decathlon.net",
+    "disquscdn.com",
+    "dmca.com",
+    "drift.com",
+    "dropbox.com",
+    "duckduckgo.com",
+    "edgekey.net",
+    "facil-iti.app",
+    "fastly.net",
+    "fbcdn.net",
+    "fbsbx.com",
+    "force.com",
+    "freshdesk.com",
+    "futurecdn.net",
+    "gannett-cdn.com",
+    "ggpht.com",
+    "gitcdn.xyz",
+    "github.com",
+    "github.io",
+    "githubusercontent.com",
+    "googleapis.com",
+    "googleusercontent.com",
+    "googlevideo.com",
+    "gravatar.com",
+    "hcaptcha.com",
+    "helpscout.net",
+    "here.com",
+    "hsforms.com",
+    "hubspotusercontent-na1.net",
+    "hwcdn.net",
+    "imgix.net",
+    "imgur.com",
+    "ingest.sentry.io",
+    "intercom.io",
+    "intercomcdn.com",
+    "jquery.com",
+    "jwplatform.com",
+    "jwplayer.com",
+    "jwpsrv.com",
+    "licensebuttons.net",
+    "lithium.com",
+    "livechat.com",
+    "liveperson.com",
+    "llnwd.net",
+    "mapbox.com",
+    "media-amazon.com",
+    "mercadolibre.com",
+    "microsoft.com",
+    "msecnd.net",
+    "nsimg.net",
+    "onetrust.com",
+    "pardot.com",
+    "payments-amazon.com",
+    "rackcdn.com",
+    "ravenjs.com",
+    "rawgit.com",
+    "redd.it",
+    "scene7.com",
+    "securedataimages.com",
+    "sentry.io",
+    "shopify.com",
+    "sirv.com",
+    "sitescdn.net",
+    "snapengage.com",
+    "spotify.com",
+    "squarespace.com",
+    "ssl-images-amazon.com",
+    "stripe.network",
+    "surveymonkey.com",
+    "thechatbotfactory.com",
+    "tmdb.org",
+    "transcend-cdn.com",
+    "trustedshops.com",
+    "twimg.com",
+    "typekit.net",
+    "uplynk.com",
+    "website-files.com",
+    "widget.intercom.io",
+    "wikimedia.org",
+    "wikipedia.org",
+    "windows.net",
+    "wistia.com",
+    "wix.com",
+    "wlresources.com",
+    "wordpress.com",
+    "wsimg.com",
+    "xvideos-cdn.com",
+    "zdassets.com",
+    "zeronaught.com",
+    "zoho.com",
+    "zoho.eu",
+    "zohopublic.com",
+    "zohopublic.eu",
+    "ztat.net"
+  ],
+  "reputation": {
+    "amazon.fr": {
+      "penalty": 15,
+      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+    },
+    "amazon.com": {
+      "penalty": 15,
+      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+    },
+    "amazon.de": {
+      "penalty": 15,
+      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+    },
+    "amazon.co.uk": {
+      "penalty": 15,
+      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+    },
+    "amazon.es": {
+      "penalty": 15,
+      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+    },
+    "amazon.it": {
+      "penalty": 15,
+      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+    },
+    "google.fr": {
+      "penalty": 20,
+      "reason": "Google est la plus grande régie publicitaire mondiale. La totalité de votre navigation sur Google alimente son profil publicitaire."
+    },
+    "google.com": {
+      "penalty": 20,
+      "reason": "Google est la plus grande régie publicitaire mondiale. La totalité de votre navigation sur Google alimente son profil publicitaire."
+    },
+    "youtube.com": {
+      "penalty": 15,
+      "reason": "YouTube (Google) trace vos habitudes de visionnage et les croise avec votre profil publicitaire Google."
+    },
+    "facebook.com": {
+      "penalty": 20,
+      "reason": "Facebook collecte comportement, réseau social, centres d'intérêt et données démographiques pour la publicité ciblée."
+    },
+    "instagram.com": {
+      "penalty": 20,
+      "reason": "Instagram (Meta) partage toutes les données avec Facebook pour le ciblage publicitaire cross-plateforme."
+    },
+    "tiktok.com": {
+      "penalty": 20,
+      "reason": "TikTok collecte des données comportementales très granulaires et les transfère vers des serveurs en Chine selon plusieurs enquêtes."
+    },
+    "twitter.com": {
+      "penalty": 10,
+      "reason": "X/Twitter collecte comportement et interactions pour la publicité ciblée."
+    },
+    "x.com": {
+      "penalty": 10,
+      "reason": "X/Twitter collecte comportement et interactions pour la publicité ciblée."
+    },
+    "linkedin.com": {
+      "penalty": 10,
+      "reason": "LinkedIn (Microsoft) collecte données professionnelles et comportement pour le ciblage B2B."
+    },
+    "alibaba.com": {
+      "penalty": 15,
+      "reason": "Alibaba collecte massivement en first-party avec transferts de données vers la Chine."
+    },
+    "aliexpress.com": {
+      "penalty": 15,
+      "reason": "AliExpress (Alibaba) collecte massivement en first-party avec transferts de données vers la Chine."
+    },
+    "cdiscount.com": {
+      "penalty": 10,
+      "reason": "Cdiscount utilise TagCommander en server-side (cdtm.cdiscount.com) : tous les pixels tiers (analytics, pub, social) sont déclenchés côté serveur et invisibles à l'extension."
+    }
+  }
+}

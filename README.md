@@ -16,16 +16,16 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.2)
+## Ce que ça fait (v1.3)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
 Le score se calcule à partir de plusieurs critères, pondérés par **impact réel** plutôt que par catégorie technique :
 
 - Trackers publicitaires GAFAM (Google Ads, Amazon Ads, Meta, TikTok, Bing) — pénalité forte
-- Scripts de fingerprinting identifiés — pénalité fixe sévère
+- Fingerprinting : fournisseurs d'empreinte navigateur identifiés (FingerprintJS, ThreatMetrix, DataDome…) — pénalité fixe sévère
 - Pixels sociaux (Facebook, Instagram, Snap…)
-- Trackers pub programmatiques, analytics, marketing / CRM
+- Trackers pub programmatiques, analytics, marketing / CRM, autres pisteurs non catégorisés
 - Tag managers et leur risque indirect
 - Cookies tiers posés par des domaines externes (hors CDN et outils de consentement)
 - Absence de HTTPS
@@ -40,9 +40,13 @@ Le système de pénalités est dégressif par catégorie : le premier tracker pu
 | 30 — 59 | Intrusive |
 | 0 — 29 | Aggressive |
 
-Les CDN neutres (Cloudflare, jsDelivr, Fastly…) sont exclus des pénalités. Les outils de consentement RGPD (Didomi, OneTrust, Axeptio, Cookiebot…) sont identifiés et affichés en informatif, sans pénalité — ce sont des outils de conformité, pas des trackers.
+Les CDN et services neutres (Cloudflare, jsDelivr, Shopify, polices, paiement…) sont exclus des pénalités. Pour les domaines mixtes, seules certaines URL comptent : sur `google.com`, reCAPTCHA reste neutre mais `/pagead/` est un tracker publicitaire. Les outils de consentement RGPD (Didomi, OneTrust, Axeptio, Cookiebot…) sont identifiés et affichés en informatif, sans pénalité — ce sont des outils de conformité, pas des trackers.
 
-L'extension détecte également le **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium…) et affiche un avertissement lorsque le score pourrait être sous-estimé : certains sites déclenchent leurs trackers côté serveur, invisibles pour le navigateur.
+L'extension détecte également le **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium…) et les **sous-domaines du site qui pointent (CNAME) vers un tracker connu**, puis affiche un avertissement lorsque le score pourrait être sous-estimé : certains sites déclenchent leurs trackers côté serveur ou sous leur propre nom de domaine.
+
+Chaque tracker est affiché avec son **propriétaire** (Google, Meta, Criteo…), avec la mention « même propriétaire que le site » le cas échéant : la régie d'Amazon sur amazon.fr reste comptée, mais c'est dit.
+
+Une page **« Analyser un fichier HAR »** (lien en bas de la popup) produit le même rapport à partir d'un export de l'onglet Réseau, hors ligne.
 
 Tout est calculé localement. Aucune donnée ne quitte ton navigateur. Aucun serveur distant, aucune télémétrie, aucun compte.
 
@@ -50,23 +54,24 @@ Tout est calculé localement. Aucune donnée ne quitte ton navigateur. Aucun ser
 
 ## Scores terrain observés
 
-*Mesurés avec la v1.1 sous Chrome (mars 2026). La v1.2 corrige la détection des cookies tiers sous Chrome : ces scores peuvent baisser jusqu'à 8 points. Ils seront remesurés après le recalibrage des listes (v1.3).*
+*Mesurés le 10/12/2026 avec la v1.3 (liste du 2026-12-10), Chrome 143, **profil vierge, page d'accueil, sans interaction ni consentement**, 12 s après chargement. Ce sont les captures du banc de régression (`tests/fixtures/sites/`) : `npm test` les rejoue.*
 
-| Site | Score | Verdict |
-|------|-------|---------|
-| credit-agricole.fr | 93 | Clean |
-| decathlon.com | 85 | Clean |
-| carrefour.fr | 83 | Clean |
-| spartoo.com | 73 | Moderate |
-| cdiscount.com | 58 | Intrusive |
-| kiabi.com | 40 | Intrusive |
-| feu-vert.fr | 35 | Intrusive |
-| king-jouet.com | 16 | Aggressive |
-| amazon.com | 0 | Aggressive |
+| Site | Score | Verdict | Principales pénalités |
+|------|-------|---------|-----------------------|
+| wikipedia.org | 100 | Clean | — |
+| spartoo.com | 97 | Clean | tag manager |
+| service-public.fr | 96 | Clean | analytics |
+| credit-agricole.fr | 93 | Clean | analytics, tag manager |
+| lemonde.fr | 86 | Clean | 1 régie pub, analytics |
+| amazon.fr | 65 | Moderate | réputation first-party, régie du groupe |
+| allbirds.com (Shopify) | 26 | Aggressive | Google, Meta, pub, collecte via CNAME |
+| king-jouet.com | 2 | Aggressive | fingerprinting (DataDome), 5 GAFAM, cookies tiers |
+
+Avant consentement, la plupart des sites français chargent peu de trackers : c'est après le clic sur « Accepter » que le score se dégrade. Decathlon, Carrefour, Cdiscount, Kiabi, Feu Vert et Leboncoin bloquent les navigateurs automatisés : ils se mesurent à partir d'un HAR exporté à la main (`npm run capture:har`).
 
 ---
 
-## Ce qui arrive ensuite (v1.2 → v2.0)
+## Ce qui arrive ensuite (v1.4 → v2.0)
 
 La prochaine étape connectera l'extension à une instance **Nextcloud** auto-hébergée via App Password.
 
@@ -82,13 +87,15 @@ L'idée est de garder la philosophie du projet intacte : aucune dépendance à u
 - Manifest V3
 - Vue 3 (popup)
 - webextension-polyfill (compatibilité Chrome + Firefox)
+- tldts (Public Suffix List, embarquée)
 - Vite
 
-**Base de données**
-- Basée sur [DuckDuckGo Tracker Radar](https://github.com/duckduckgo/tracker-radar)
-- Enrichie manuellement d'acteurs français et européens (Valiuz, Beyable, Commanders Act, AT Internet, Brevo, iAdvize, Probance…)
-- Embarquée statiquement dans l'extension
-- 417 trackers · 2 587 fingerprinters · 14 TMS · 35 CMP · 1 202 CDN
+**Listes**
+- Construites par `npm run lists:build` à partir de la [DuckDuckGo Tracker Blocklist](https://github.com/duckduckgo/tracker-blocklists) (snapshot daté dans `lists/sources/`)
+- Corrigées et enrichies par `lists/overrides.json` : acteurs français et européens (Valiuz, Beyable, Commanders Act, AT Internet, Brevo, iAdvize, Probance…), fournisseurs de fingerprinting, réputation, corrections commentées
+- Embarquées statiquement dans l'extension, avec leur version affichée dans la popup : l'extension ne télécharge jamais rien
+- ~500 trackers, 25 fournisseurs de fingerprinting, 1 671 règles par URL, 745 domaines neutres, propriétaires de 5 000+ domaines
+- Données sous licence **CC BY-NC-SA 4.0** (voir `lists/LICENSE.md`), code sous Apache 2.0
 
 ---
 
@@ -110,6 +117,16 @@ npm run check          # lint + tests + build + web-ext lint
 npm run package        # zips Chrome et Firefox dans artifacts/
 ```
 
+Listes et banc de régression :
+
+```bash
+npm run lists:fetch    # rafraîchit le snapshot DuckDuckGo (outil de dev)
+npm run lists:build    # reconstruit src/lists/trackers.json
+npm run capture        # recapture les sites de référence (Chrome for Testing)
+npm run capture:har -- fichier.har site.fr   # ajoute un site depuis un HAR
+npx vitest -u          # accepte les nouveaux scores après relecture du diff
+```
+
 La version est définie uniquement dans `package.json` et injectée dans les manifests au build.
 
 Charge ensuite `dist/chrome/` dans `chrome://extensions` en mode développeur.
@@ -126,15 +143,22 @@ src/
     service-worker.js     # Événements navigateur, persistance de session, badge
   core/                   # Logique pure, testée
     analyzer.js           # État d'une page, enregistrement des requêtes, score
-    classify.js           # Classement d'un domaine (tracker, CDN, CMP…)
+    classify.js           # Classement d'une requête (règles, propriétaires, CNAME)
+    replay.js             # Rejeu d'une capture ou d'un fichier HAR
     rules.js              # Seuils, couleurs, pénalités (source unique)
     sst.js                # Indices de server-side tagging
     domain.js
-  popup/
-    App.vue               # Interface de la popup
+  components/
+    ScoreReport.vue       # Rapport (popup et page HAR)
+  popup/                  # Popup
+  report/                 # Page « Analyser un fichier HAR »
   lists/
-    trackers.json         # Trackers / fingerprinters / CDNs / CMP / réputation
-tests/                    # Vitest
+    trackers.json         # Liste générée (ne pas éditer à la main)
+lists/
+  overrides.json          # Corrections et ajouts manuels
+  sources/ddg-tds.json    # Snapshot DuckDuckGo
+scripts/                  # Construction des listes, captures
+tests/                    # Vitest + banc de régression (fixtures/sites)
 docs/
   politique-confidentialite.html
 manifest.chrome.json
@@ -146,13 +170,15 @@ vite.config.js
 
 ## Limites connues
 
-La détection du fingerprinting repose sur des listes de domaines connus, pas sur une analyse comportementale des scripts. Un site qui implémente son propre fingerprinting maison ne sera pas détecté. C'est documenté comme une limite, pas un oubli.
+La détection du fingerprinting repose sur une liste de fournisseurs connus et sur quelques règles d'URL, pas sur une analyse comportementale des scripts. Un site qui implémente son propre fingerprinting maison ne sera pas détecté. C'est documenté comme une limite, pas un oubli.
 
 Le server-side tagging est partiellement détectable — l'infrastructure TMS est visible, mais les tags effectivement déclenchés côté serveur restent invisibles. Le score peut donc être sous-estimé sur les sites qui utilisent cette architecture.
 
 Sur Firefox, Enhanced Tracking Protection bloque certaines requêtes avant que l'extension ne les voie. Les scores y sont généralement plus élevés qu'en réalité. Chrome est la référence de calibrage.
 
-Les listes de trackers sont statiques. Elles vieillissent. Une procédure de mise à jour est prévue pour les prochaines releases.
+Les listes sont statiques et datées (date visible dans la popup). Elles sont mises à jour à chaque version via `npm run lists:fetch && npm run lists:build`, et le banc de régression montre l'effet sur les scores.
+
+Les domaines absents de la liste sont affichés (« Autres domaines tiers ») mais pas pénalisés.
 
 Les navigations internes d'une application web (SPA) ne réinitialisent pas l'analyse : le score reflète tout ce que le site a chargé depuis l'ouverture de la page.
 
@@ -165,7 +191,7 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1 — Extension standalone, scoring de base, Chrome + Firefox
 - [x] v1.1 — Scoring intent-based, catégorie GAFAM, CMP, avertissement SST, système de réputation, infobulles explicatives
 - [x] v1.2 — Fiabilité : cookies tiers sous Chrome, persistance MV3, SST first-party, permissions réduites, tests et CI
-- [ ] v1.3 — Justesse : Public Suffix List, recalibrage des listes, banc de régression, analyse de fichiers HAR
+- [x] v1.3 — Justesse : Public Suffix List, listes reconstruites et recalibrées, propriétaires, règles par URL, CNAME, banc de régression, analyse de fichiers HAR
 - [ ] v1.4 — Lisibilité : « pourquoi ce score », i18n FR/EN, export de rapport
 - [ ] v1.5 — Journal local (opt-in)
 - [ ] v2.0 — Synchronisation Nextcloud
@@ -180,7 +206,7 @@ ZEDD est une agence de développement web basée à Grenoble, spécialisée en e
 
 ---
 
-*Ce projet est personnel. Il n'est pas affilié à Nextcloud, DuckDuckGo, ou aucun autre projet mentionné.*
+*Ce projet est personnel. Il n'est pas affilié à Nextcloud, DuckDuckGo, ou aucun autre projet mentionné. Les données de classement sont dérivées de la DuckDuckGo Tracker Blocklist (CC BY-NC-SA 4.0).*
 
 
 ------------------------------------------------------------------------------------------------------------------------
@@ -203,16 +229,16 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.2)
+## What it does (v1.3)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
 The score is calculated using several criteria weighted by **actual impact** rather than technical categories:
 
 - Big Tech advertising trackers (Google Ads, Amazon Ads, Meta, TikTok, Bing) — heavy penalty
-- Identified fingerprinting scripts — severe fixed penalty
+- Fingerprinting: identified browser-fingerprinting vendors (FingerprintJS, ThreatMetrix, DataDome, etc.) — severe fixed penalty
 - Social media pixels (Facebook, Instagram, Snapchat, etc.)
-- Programmatic advertising, analytics, marketing, and CRM trackers
+- Programmatic advertising, analytics, marketing / CRM, and other uncategorised trackers
 - Tag managers and their indirect privacy risk
 - Third-party cookies set by external domains (excluding CDNs and consent tools)
 - Missing HTTPS
@@ -227,9 +253,13 @@ The penalty system is progressive by category: the first advertising tracker cos
 | 30 — 59 | Intrusive |
 | 0 — 29 | Aggressive |
 
-Neutral CDNs (Cloudflare, jsDelivr, Fastly, etc.) are excluded from penalties. GDPR consent platforms (Didomi, OneTrust, Axeptio, Cookiebot, etc.) are identified and displayed for informational purposes only, without penalties — they are compliance tools, not trackers.
+Neutral CDNs and services (Cloudflare, jsDelivr, Shopify, fonts, payments, etc.) are excluded from penalties. For mixed domains only some URLs count: on `google.com`, reCAPTCHA stays neutral but `/pagead/` is an advertising tracker. GDPR consent platforms (Didomi, OneTrust, Axeptio, Cookiebot, etc.) are identified and displayed for informational purposes only, without penalties — they are compliance tools, not trackers.
 
-The extension also detects **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium, etc.) and displays a warning when the score may be underestimated. Some websites trigger trackers server-side, making them invisible to the browser.
+The extension also detects **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium, etc.) and **site subdomains that CNAME to a known tracker**, and displays a warning when the score may be underestimated: some websites fire their trackers server-side or under their own domain name.
+
+Each tracker is shown with its **owner** (Google, Meta, Criteo, etc.), flagged "same owner as the site" when relevant: Amazon's ad network on amazon.fr still counts, but it is said.
+
+An **"Analyse a HAR file"** page (link at the bottom of the popup) produces the same report from a Network tab export, offline.
 
 Everything is calculated locally. No data leaves your browser. No remote servers, no telemetry, no accounts.
 
@@ -237,23 +267,24 @@ Everything is calculated locally. No data leaves your browser. No remote servers
 
 ## Real-world scores observed
 
-*Measured with v1.1 on Chrome (March 2026). v1.2 fixes third-party cookie detection on Chrome, so these scores may drop by up to 8 points. They will be re-measured after the list recalibration (v1.3).*
+*Measured on 2026-12-10 with v1.3 (list dated 2026-12-10), Chrome 143, **fresh profile, home page, no interaction and no consent**, 12 s after load. These are the regression bench captures (`tests/fixtures/sites/`), replayed by `npm test`.*
 
-| Website | Score | Verdict |
-| ------- | ------- | ------- |
-| credit-agricole.fr | 93 | Clean |
-| decathlon.com | 85 | Clean |
-| carrefour.fr | 83 | Clean |
-| spartoo.com | 73 | Moderate |
-| cdiscount.com | 58 | Intrusive |
-| kiabi.com | 40 | Intrusive |
-| feu-vert.fr | 35 | Intrusive |
-| king-jouet.com | 16 | Aggressive |
-| amazon.com | 0 | Aggressive |
+| Website | Score | Verdict | Main penalties |
+|---------|-------|---------|----------------|
+| wikipedia.org | 100 | Clean | — |
+| spartoo.com | 97 | Clean | tag manager |
+| service-public.fr | 96 | Clean | analytics |
+| credit-agricole.fr | 93 | Clean | analytics, tag manager |
+| lemonde.fr | 86 | Clean | 1 ad network, analytics |
+| amazon.fr | 65 | Moderate | first-party reputation, own ad network |
+| allbirds.com (Shopify) | 26 | Aggressive | Google, Meta, ads, CNAME collection |
+| king-jouet.com | 2 | Aggressive | fingerprinting (DataDome), 5 Big Tech, third-party cookies |
+
+Before consent, most French websites load few trackers: the score drops after clicking "Accept". Decathlon, Carrefour, Cdiscount, Kiabi, Feu Vert and Leboncoin block automated browsers: they are measured from a manually exported HAR (`npm run capture:har`).
 
 ---
 
-## What's next (v1.2 → v2.0)
+## What's next (v1.4 → v2.0)
 
 The next step will connect the extension to a self-hosted **Nextcloud** instance using an App Password.
 
@@ -269,13 +300,15 @@ The goal is to preserve the project's philosophy: no dependency on external serv
 - Manifest V3
 - Vue 3 (popup)
 - webextension-polyfill (Chrome + Firefox compatibility)
+- tldts (Public Suffix List, embedded)
 - Vite
 
-**Database**
-- Based on DuckDuckGo Tracker Radar
-- Manually enriched with French and European actors (Valiuz, Beyable, Commanders Act, AT Internet, Brevo, iAdvize, Probance, etc.)
-- Embedded statically within the extension
-- 417 trackers · 2,587 fingerprinters · 14 TMS · 35 CMP · 1,202 CDNs
+**Lists**
+- Built by `npm run lists:build` from the [DuckDuckGo Tracker Blocklist](https://github.com/duckduckgo/tracker-blocklists) (dated snapshot in `lists/sources/`)
+- Corrected and enriched by `lists/overrides.json`: French and European actors (Valiuz, Beyable, Commanders Act, AT Internet, Brevo, iAdvize, Probance, etc.), fingerprinting vendors, reputation, commented corrections
+- Embedded statically in the extension, with their version shown in the popup: the extension never downloads anything
+- ~500 trackers, 25 fingerprinting vendors, 1,671 URL rules, 745 neutral domains, owners of 5,000+ domains
+- Data licensed **CC BY-NC-SA 4.0** (see `lists/LICENSE.md`), code under Apache 2.0
 
 ---
 
@@ -297,6 +330,16 @@ npm run check          # lint + tests + build + web-ext lint
 npm run package        # Chrome and Firefox zips in artifacts/
 ```
 
+Lists and regression bench:
+
+```bash
+npm run lists:fetch    # refresh the DuckDuckGo snapshot (dev tool)
+npm run lists:build    # rebuild src/lists/trackers.json
+npm run capture        # re-capture the reference sites (Chrome for Testing)
+npm run capture:har -- file.har site.com     # add a site from a HAR
+npx vitest -u          # accept new scores after reviewing the diff
+```
+
 The version lives only in `package.json` and is injected into the manifests at build time.
 
 Then load `dist/chrome/` in `chrome://extensions` using Developer Mode.
@@ -313,15 +356,22 @@ src/
     service-worker.js     # Browser events, session persistence, badge
   core/                   # Pure, tested logic
     analyzer.js           # Page state, request recording, score
-    classify.js           # Domain classification (tracker, CDN, CMP…)
+    classify.js           # Request classification (rules, owners, CNAME)
+    replay.js             # Replay of a capture or HAR file
     rules.js              # Thresholds, colours, penalties (single source)
     sst.js                # Server-side tagging hints
     domain.js
-  popup/
-    App.vue               # Popup interface
+  components/
+    ScoreReport.vue       # Report (popup and HAR page)
+  popup/                  # Popup
+  report/                 # "Analyse a HAR file" page
   lists/
-    trackers.json         # Trackers / fingerprinters / CDNs / CMP / reputation
-tests/                    # Vitest
+    trackers.json         # Generated list (do not edit by hand)
+lists/
+  overrides.json          # Manual corrections and additions
+  sources/ddg-tds.json    # DuckDuckGo snapshot
+scripts/                  # List building, captures
+tests/                    # Vitest + regression bench (fixtures/sites)
 docs/
   politique-confidentialite.html
 manifest.chrome.json
@@ -333,13 +383,15 @@ vite.config.js
 
 ## Known limitations
 
-Fingerprinting detection relies on known-domain lists rather than behavioral script analysis. A website implementing its own custom fingerprinting solution may not be detected. This is documented as a limitation, not an oversight.
+Fingerprinting detection relies on a list of known vendors and a few URL rules rather than behavioral script analysis. A website implementing its own custom fingerprinting solution may not be detected. This is documented as a limitation, not an oversight.
 
 Server-side tagging is only partially detectable. The TMS infrastructure can be identified, but the actual tags executed server-side remain invisible. Scores may therefore be underestimated on websites using this architecture.
 
 On Firefox, Enhanced Tracking Protection blocks certain requests before the extension can observe them. Scores are generally higher than reality. Chrome is used as the calibration reference.
 
-Tracker lists are static and age over time. An update procedure is planned for future releases.
+Lists are static and dated (date shown in the popup). They are refreshed with each release via `npm run lists:fetch && npm run lists:build`, and the regression bench shows the effect on scores.
+
+Domains missing from the list are shown ("Other third-party domains") but not penalised.
 
 In-app navigations (SPA) do not reset the analysis: the score reflects everything the site has loaded since the page was opened.
 
@@ -352,7 +404,7 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1 — Standalone extension, basic scoring, Chrome + Firefox
 - [x] v1.1 — Intent-based scoring, Big Tech category, CMP detection, SST warning, reputation system, explanatory tooltips
 - [x] v1.2 — Reliability: Chrome third-party cookies, MV3 persistence, first-party SST, fewer permissions, tests and CI
-- [ ] v1.3 — Accuracy: Public Suffix List, list recalibration, regression bench, HAR file analysis
+- [x] v1.3 — Accuracy: Public Suffix List, rebuilt and recalibrated lists, owners, URL rules, CNAME, regression bench, HAR file analysis
 - [ ] v1.4 — Readability: "why this score", FR/EN i18n, report export
 - [ ] v1.5 — Local journal (opt-in)
 - [ ] v2.0 — Nextcloud sync
@@ -367,4 +419,4 @@ ZEDD is a web development agency based in Grenoble, France, specializing in e-co
 
 ---
 
-*This project is personal. It is not affiliated with Nextcloud, DuckDuckGo, or any other project mentioned above.*
+*This project is personal. It is not affiliated with Nextcloud, DuckDuckGo, or any other project mentioned above. Tracker classification data is derived from the DuckDuckGo Tracker Blocklist (CC BY-NC-SA 4.0).*

@@ -2,6 +2,33 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.3.0] — 2026-12
+
+Version « juste » : le score s'appuie sur une liste reconstruite, vérifiée sur des sites réels.
+
+### Ajouté
+- **Analyse d'un fichier HAR** : page de l'extension (lien en bas de la popup) qui produit le même rapport à partir d'un export de l'onglet Réseau, entièrement hors ligne. Signale les exports « assainis » sans `Set-Cookie`.
+- **Propriétaire de chaque domaine** (Google, Meta, Criteo…) et mention « même propriétaire que le site ». Les trackers du groupe ne sont pas exemptés pour autant.
+- **Règles par URL** pour les domaines mixtes : sur `google.com`, reCAPTCHA reste neutre, `/pagead/` compte comme tracker ; FingerprintJS servi par jsDelivr est détecté.
+- **Démasquage CNAME** : un sous-domaine du site qui pointe vers un tracker connu est compté et signalé (« Collecte first-party camouflée »).
+- Ligne **« Autres trackers »** dans le détail du score : ces points perdus n'étaient expliqués nulle part.
+- Sections repliées **« CDN et services neutres »** et **« Autres domaines tiers »** (non classés, non pénalisés).
+- Version de la liste affichée dans la popup.
+
+### Modifié
+- **Liste reconstruite** par `npm run lists:build` depuis la DuckDuckGo Tracker Blocklist (snapshot daté) et `lists/overrides.json` (ajouts FR/UE de la v1.1, corrections commentées).
+- **Fingerprinting recalibré** : la pénalité ne vise plus que les vrais fournisseurs d'empreinte navigateur (FingerprintJS, ThreatMetrix, iovation, DataDome, HUMAN…). Cloudflare, Shopify, Hotjar, Taboola, HubSpot, Klaviyo… retrouvent leur vraie catégorie, ou deviennent neutres.
+- **Catégories** déduites des catégories et propriétaires DuckDuckGo : GAFAM = Google, Meta, Amazon, Microsoft, ByteDance ; LinkedIn, Pinterest, Snap, X, Reddit = pixels sociaux ; HubSpot, Klaviyo, Mailchimp, Brevo… = marketing.
+- **Public Suffix List** (`tldts`) : `*.gouv.fr`, `*.myshopify.com`, `*.github.io`, `*.cloudfront.net`… sont découpés correctement.
+- Recherche par **hostname complet puis domaines parents** (les entrées par sous-domaine sont enfin utilisées).
+- « X domaines tiers » compte bien des domaines distincts (c'était le nombre de requêtes).
+- Rapport extrait dans un composant partagé (`ScoreReport.vue`) par la popup et la page HAR.
+
+### Technique
+- Banc de régression : 8 sites réels capturés (`npm run capture`, Chrome for Testing + extension d'enregistrement), rejoués à chaque `npm test` avec instantané et garde-fous. Les sites protégés contre les navigateurs automatisés s'ajoutent depuis un HAR (`npm run capture:har`).
+- Licence des données documentée (`lists/LICENSE.md`, CC BY-NC-SA 4.0) et attribution dans le README et la page HAR.
+- 55 tests.
+
 ## [1.2.0] — 2026-12
 
 Version « fiable » : aucune nouvelle fonction de fond, mais l'extension fait enfin ce qu'elle annonce.

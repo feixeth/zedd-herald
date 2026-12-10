@@ -18,6 +18,7 @@ Version « journal » : le miroir à l'échelle de votre navigation, sans rien e
 - `src/core/journal.js` (pur, testé), `src/background/journal.js` (écriture groupée toutes les 2 s), page `src/journal/`.
 - Politique de confidentialité mise à jour : première donnée écrite sur le disque, uniquement sur activation.
 - 83 tests.
+- Vérifié de bout en bout dans Chrome et dans Firefox 162 (analyse, interaction, rapport, journal, import, suppression). Dans Firefox, les réglages et l'import du journal échouaient en silence (objets réactifs de Vue non clonables par `storage`) : corrigé avant publication.
 
 ## [1.4.0] — 2026-12
 

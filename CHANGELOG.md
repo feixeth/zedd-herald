@@ -2,6 +2,27 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.4.0] — 2026-12
+
+Version « lisible » : chaque point perdu s'explique, en français ou en anglais.
+
+### Ajouté
+- **« Pourquoi ce score »** : chaque ligne du détail se déplie et montre les domaines en cause, les points que chacun coûte, la règle appliquée (dégressivité, plafond, pénalité unique) et ce que le critère signifie. Les infobulles « ℹ » sont remplacées par ce dépliant, plus accessible.
+- **« Chargé avant votre première interaction »** : un script de page minimal note l'heure du premier clic ou de la première frappe ; les trackers chargés avant sont signalés. Aucune lecture du consentement : c'est un repère, pas un constat.
+- **Rapport complet** d'un onglet (lien dans la popup) : page large qui suit l'onglet en direct, avec **copie en Markdown** et **impression / PDF** (feuille de style claire dédiée).
+- **Interface en anglais** : la langue suit celle du navigateur (français ou anglais, anglais par défaut). Nom et description de l'extension traduits, raisons de « réputation » bilingues.
+- Avertissement CNAME distinct de l'avertissement server-side, avec le domaine du tracker.
+
+### Modifié
+- Rapport découpé en composants (`ScoreRing`, `PenaltyRow`, `DomainList`, `InfoTip`) et piloté par `src/core/explain.js`, qui rattache chaque point perdu à un domaine. Un test vérifie que la somme des explications redonne exactement le score de chaque site du banc.
+- Thème par variables CSS, partagé par la popup et la page de rapport.
+- Erreurs de l'analyse HAR traduites.
+
+### Technique
+- `src/core/export.js` (Markdown, testé), `src/i18n.js`, `_locales/fr` et `_locales/en` (tests de parité des clés et de couverture du code).
+- État d'onglet en version 4 (horodatage des trackers, champ `interaction`, champ `cname`).
+- 71 tests.
+
 ## [1.3.0] — 2026-12
 
 Version « juste » : le score s'appuie sur une liste reconstruite, vérifiée sur des sites réels.

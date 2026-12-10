@@ -16,7 +16,7 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.3)
+## Ce que ça fait (v1.4)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
@@ -46,7 +46,13 @@ L'extension détecte également le **server-side tagging** (TagCommander SST, GT
 
 Chaque tracker est affiché avec son **propriétaire** (Google, Meta, Criteo…), avec la mention « même propriétaire que le site » le cas échéant : la régie d'Amazon sur amazon.fr reste comptée, mais c'est dit.
 
-Une page **« Analyser un fichier HAR »** (lien en bas de la popup) produit le même rapport à partir d'un export de l'onglet Réseau, hors ligne.
+**Pourquoi ce score ?** Chaque ligne du détail se déplie : domaines en cause, points coûtés par chacun, règle appliquée (dégressivité, plafond, pénalité unique). Le score n'a pas de part cachée : la somme des lignes redonne exactement les points perdus.
+
+Les trackers **chargés avant votre première interaction** (premier clic ou première frappe sur la page) sont signalés. ZeddHerald ne lit pas votre choix de consentement : c'est un repère honnête, pas un constat d'infraction.
+
+Le **rapport complet** d'un onglet s'ouvre depuis la popup : il se copie en Markdown (ticket, mail, note) ou s'imprime en PDF. Une page **« Analyser un fichier HAR »** produit le même rapport à partir d'un export de l'onglet Réseau, hors ligne.
+
+L'interface est en **français ou en anglais**, selon la langue du navigateur.
 
 Tout est calculé localement. Aucune donnée ne quitte ton navigateur. Aucun serveur distant, aucune télémétrie, aucun compte.
 
@@ -71,7 +77,7 @@ Avant consentement, la plupart des sites français chargent peu de trackers : c'
 
 ---
 
-## Ce qui arrive ensuite (v1.4 → v2.0)
+## Ce qui arrive ensuite (v1.5 → v2.0)
 
 La prochaine étape connectera l'extension à une instance **Nextcloud** auto-hébergée via App Password.
 
@@ -94,7 +100,7 @@ L'idée est de garder la philosophie du projet intacte : aucune dépendance à u
 - Construites par `npm run lists:build` à partir de la [DuckDuckGo Tracker Blocklist](https://github.com/duckduckgo/tracker-blocklists) (snapshot daté dans `lists/sources/`)
 - Corrigées et enrichies par `lists/overrides.json` : acteurs français et européens (Valiuz, Beyable, Commanders Act, AT Internet, Brevo, iAdvize, Probance…), fournisseurs de fingerprinting, réputation, corrections commentées
 - Embarquées statiquement dans l'extension, avec leur version affichée dans la popup : l'extension ne télécharge jamais rien
-- ~500 trackers, 25 fournisseurs de fingerprinting, 1 671 règles par URL, 745 domaines neutres, propriétaires de 5 000+ domaines
+- ~500 trackers, 25 fournisseurs de fingerprinting, 1 611 règles par URL, 745 domaines neutres, propriétaires de 5 000+ domaines
 - Données sous licence **CC BY-NC-SA 4.0** (voir `lists/LICENSE.md`), code sous Apache 2.0
 
 ---
@@ -145,13 +151,18 @@ src/
     analyzer.js           # État d'une page, enregistrement des requêtes, score
     classify.js           # Classement d'une requête (règles, propriétaires, CNAME)
     replay.js             # Rejeu d'une capture ou d'un fichier HAR
+    explain.js            # « Pourquoi ce score » : chaque point rattaché à un domaine
+    export.js             # Export Markdown
     rules.js              # Seuils, couleurs, pénalités (source unique)
     sst.js                # Indices de server-side tagging
     domain.js
-  components/
-    ScoreReport.vue       # Rapport (popup et page HAR)
+  content/
+    interaction.js        # Heure du premier clic ou de la première frappe, rien d'autre
+  components/             # Rapport : ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
-  report/                 # Page « Analyser un fichier HAR »
+  report/                 # Rapport complet d'un onglet, analyse de fichier HAR
+  i18n.js, theme.css
+_locales/                 # Traductions fr et en (mêmes clés, vérifié par les tests)
   lists/
     trackers.json         # Liste générée (ne pas éditer à la main)
 lists/
@@ -192,7 +203,7 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1.1 — Scoring intent-based, catégorie GAFAM, CMP, avertissement SST, système de réputation, infobulles explicatives
 - [x] v1.2 — Fiabilité : cookies tiers sous Chrome, persistance MV3, SST first-party, permissions réduites, tests et CI
 - [x] v1.3 — Justesse : Public Suffix List, listes reconstruites et recalibrées, propriétaires, règles par URL, CNAME, banc de régression, analyse de fichiers HAR
-- [ ] v1.4 — Lisibilité : « pourquoi ce score », i18n FR/EN, export de rapport
+- [x] v1.4 — Lisibilité : « pourquoi ce score », chargé avant interaction, i18n FR/EN, export Markdown et PDF
 - [ ] v1.5 — Journal local (opt-in)
 - [ ] v2.0 — Synchronisation Nextcloud
 
@@ -229,7 +240,7 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.3)
+## What it does (v1.4)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
@@ -259,7 +270,13 @@ The extension also detects **server-side tagging** (TagCommander SST, GTM Server
 
 Each tracker is shown with its **owner** (Google, Meta, Criteo, etc.), flagged "same owner as the site" when relevant: Amazon's ad network on amazon.fr still counts, but it is said.
 
-An **"Analyse a HAR file"** page (link at the bottom of the popup) produces the same report from a Network tab export, offline.
+**Why this score?** Each line of the breakdown expands: domains involved, points each one costs, rule applied (degressive steps, cap, one-off penalty). The score has no hidden part: the lines add up exactly to the points lost.
+
+Trackers **loaded before your first interaction** (first click or keystroke on the page) are flagged. ZeddHerald does not read your consent choice: it is an honest pointer, not a finding of infringement.
+
+A tab's **full report** opens from the popup: copy it as Markdown (ticket, email, note) or print it to PDF. An **"Analyse a HAR file"** page produces the same report from a Network tab export, offline.
+
+The interface is in **French or English**, following the browser language.
 
 Everything is calculated locally. No data leaves your browser. No remote servers, no telemetry, no accounts.
 
@@ -284,7 +301,7 @@ Before consent, most French websites load few trackers: the score drops after cl
 
 ---
 
-## What's next (v1.4 → v2.0)
+## What's next (v1.5 → v2.0)
 
 The next step will connect the extension to a self-hosted **Nextcloud** instance using an App Password.
 
@@ -307,7 +324,7 @@ The goal is to preserve the project's philosophy: no dependency on external serv
 - Built by `npm run lists:build` from the [DuckDuckGo Tracker Blocklist](https://github.com/duckduckgo/tracker-blocklists) (dated snapshot in `lists/sources/`)
 - Corrected and enriched by `lists/overrides.json`: French and European actors (Valiuz, Beyable, Commanders Act, AT Internet, Brevo, iAdvize, Probance, etc.), fingerprinting vendors, reputation, commented corrections
 - Embedded statically in the extension, with their version shown in the popup: the extension never downloads anything
-- ~500 trackers, 25 fingerprinting vendors, 1,671 URL rules, 745 neutral domains, owners of 5,000+ domains
+- ~500 trackers, 25 fingerprinting vendors, 1,611 URL rules, 745 neutral domains, owners of 5,000+ domains
 - Data licensed **CC BY-NC-SA 4.0** (see `lists/LICENSE.md`), code under Apache 2.0
 
 ---
@@ -358,13 +375,18 @@ src/
     analyzer.js           # Page state, request recording, score
     classify.js           # Request classification (rules, owners, CNAME)
     replay.js             # Replay of a capture or HAR file
+    explain.js            # "Why this score": every point tied to a domain
+    export.js             # Markdown export
     rules.js              # Thresholds, colours, penalties (single source)
     sst.js                # Server-side tagging hints
     domain.js
-  components/
-    ScoreReport.vue       # Report (popup and HAR page)
+  content/
+    interaction.js        # Time of the first click or keystroke, nothing else
+  components/             # Report: ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
-  report/                 # "Analyse a HAR file" page
+  report/                 # Full tab report, HAR file analysis
+  i18n.js, theme.css
+_locales/                 # fr and en translations (same keys, checked by tests)
   lists/
     trackers.json         # Generated list (do not edit by hand)
 lists/
@@ -405,7 +427,7 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1.1 — Intent-based scoring, Big Tech category, CMP detection, SST warning, reputation system, explanatory tooltips
 - [x] v1.2 — Reliability: Chrome third-party cookies, MV3 persistence, first-party SST, fewer permissions, tests and CI
 - [x] v1.3 — Accuracy: Public Suffix List, rebuilt and recalibrated lists, owners, URL rules, CNAME, regression bench, HAR file analysis
-- [ ] v1.4 — Readability: "why this score", FR/EN i18n, report export
+- [x] v1.4 — Readability: "why this score", loaded before interaction, FR/EN i18n, Markdown and PDF export
 - [ ] v1.5 — Local journal (opt-in)
 - [ ] v2.0 — Nextcloud sync
 

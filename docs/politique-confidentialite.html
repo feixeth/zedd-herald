@@ -143,7 +143,7 @@
 
   <h1>Politique de confidentialité</h1>
   <p class="subtitle">Audit de confidentialité des sites web que vous visitez.</p>
-  <p class="updated">Dernière mise à jour : décembre 2026 (v1.3) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
+  <p class="updated">Dernière mise à jour : décembre 2026 (v1.4) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
 
   <div class="highlight-box">
     <p>
@@ -167,6 +167,8 @@
     <li>Aucune donnée n'est envoyée à un serveur distant, ni à ZEDD ni à des tiers</li>
     <li>Aucun service d'analyse ou de télémétrie n'est intégré dans l'extension</li>
     <li>Un fichier HAR déposé dans la page « Analyser un fichier HAR » est lu et analysé localement, dans le navigateur : il n'est ni envoyé, ni conservé</li>
+    <li>Un petit script ajouté aux pages web note uniquement <strong>l'heure</strong> de votre premier clic ou de votre première frappe sur la page, pour distinguer les trackers chargés avant. Il ne lit ni le contenu de la page, ni ce que vous tapez, ni l'endroit où vous cliquez, et se désactive aussitôt après</li>
+    <li>La copie d'un rapport (Markdown) ou son impression se font par le presse-papiers et la boîte d'impression de votre navigateur, à votre demande : rien n'est envoyé</li>
   </ul>
   <p>
     Les données d'analyse (liste des trackers détectés, score, flags) sont uniquement conservées en mémoire le temps de votre navigation sur un onglet, et sont effacées dès que vous fermez l'onglet, rechargez la page ou fermez le navigateur.
@@ -192,7 +194,12 @@
 
   <div class="permission-card">
     <div class="perm-name">&lt;all_urls&gt;</div>
-    <p>Nécessaire pour que l'extension puisse analyser les requêtes réseau sur tous les sites visités, quel que soit leur domaine. Sans cette permission, l'extension ne pourrait fonctionner que sur une liste prédéfinie de sites.</p>
+    <p>Nécessaire pour que l'extension puisse analyser les requêtes réseau sur tous les sites visités, quel que soit leur domaine. Sans cette permission, l'extension ne pourrait fonctionner que sur une liste prédéfinie de sites. Elle permet aussi d'ajouter aux pages le script décrit ci-dessous.</p>
+  </div>
+
+  <div class="permission-card">
+    <div class="perm-name">Script de page (content script)</div>
+    <p>Écoute le premier clic ou la première frappe sur la page et transmet seulement l'heure de cet événement à l'extension, dans le navigateur. Aucune autre information n'est lue. Il sert à signaler les trackers « chargés avant votre première interaction ».</p>
   </div>
 
   <h2>4. Partage de données avec des tiers</h2>

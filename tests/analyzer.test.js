@@ -206,7 +206,8 @@ describe('règles par URL, propriétaires et CNAME', () => {
     const s = page()
     expect(recordRequest(s, 'https://metrics.exemple.fr/b/ss/x', LIST)).toBe(true)
     expect(s.requests.trackers).toEqual([{ domain: 'criteo.com', category: 'advertising', owner: 'Criteo', via: 'cname' }])
-    expect(s.sstWarning).toBe('Collecte first-party camouflée (CNAME)')
+    expect(s.cname).toBe('criteo.com')
+    expect(s.sstWarning).toBeNull()
     expect(s.score).toBe(90)
   })
 

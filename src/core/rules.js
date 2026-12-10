@@ -63,3 +63,10 @@ export function thirdPartyDomainCount(state) {
   const r = state.requests
   return r.trackers.length + r.fingerprinters.length + r.tagManagers.length + r.cmps.length + r.cdns.length + r.unknown.length
 }
+
+/** Un élément (tracker…) a-t-il été chargé avant la première interaction ? null si inconnu. */
+export function loadedBeforeInteraction(state, item) {
+  // Les domaines de cookies sont de simples chaînes : pas d'horodatage.
+  if (!state.interaction || typeof item !== 'object' || item?.at == null) return null
+  return state.interaction.at == null || item.at < state.interaction.at
+}

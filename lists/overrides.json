@@ -1164,75 +1164,129 @@
   "reputation": {
     "amazon.fr": {
       "penalty": 15,
-      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+      "reason": {
+        "fr": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking.",
+        "en": "Amazon collects heavily first-party: behaviour, purchases, advertising profile. No visible third party does not mean no tracking."
+      }
     },
     "amazon.com": {
       "penalty": 15,
-      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+      "reason": {
+        "fr": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking.",
+        "en": "Amazon collects heavily first-party: behaviour, purchases, advertising profile. No visible third party does not mean no tracking."
+      }
     },
     "amazon.de": {
       "penalty": 15,
-      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+      "reason": {
+        "fr": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking.",
+        "en": "Amazon collects heavily first-party: behaviour, purchases, advertising profile. No visible third party does not mean no tracking."
+      }
     },
     "amazon.co.uk": {
       "penalty": 15,
-      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+      "reason": {
+        "fr": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking.",
+        "en": "Amazon collects heavily first-party: behaviour, purchases, advertising profile. No visible third party does not mean no tracking."
+      }
     },
     "amazon.es": {
       "penalty": 15,
-      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+      "reason": {
+        "fr": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking.",
+        "en": "Amazon collects heavily first-party: behaviour, purchases, advertising profile. No visible third party does not mean no tracking."
+      }
     },
     "amazon.it": {
       "penalty": 15,
-      "reason": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking."
+      "reason": {
+        "fr": "Amazon collecte massivement en first-party : comportement, achats, profil publicitaire. Aucun tiers visible ne signifie pas absence de tracking.",
+        "en": "Amazon collects heavily first-party: behaviour, purchases, advertising profile. No visible third party does not mean no tracking."
+      }
     },
     "google.fr": {
       "penalty": 20,
-      "reason": "Google est la plus grande régie publicitaire mondiale. La totalité de votre navigation sur Google alimente son profil publicitaire."
+      "reason": {
+        "fr": "Google est la plus grande régie publicitaire mondiale. La totalité de votre navigation sur Google alimente son profil publicitaire.",
+        "en": "Google is the largest advertising network in the world. All your browsing on Google feeds its advertising profile."
+      }
     },
     "google.com": {
       "penalty": 20,
-      "reason": "Google est la plus grande régie publicitaire mondiale. La totalité de votre navigation sur Google alimente son profil publicitaire."
+      "reason": {
+        "fr": "Google est la plus grande régie publicitaire mondiale. La totalité de votre navigation sur Google alimente son profil publicitaire.",
+        "en": "Google is the largest advertising network in the world. All your browsing on Google feeds its advertising profile."
+      }
     },
     "youtube.com": {
       "penalty": 15,
-      "reason": "YouTube (Google) trace vos habitudes de visionnage et les croise avec votre profil publicitaire Google."
+      "reason": {
+        "fr": "YouTube (Google) trace vos habitudes de visionnage et les croise avec votre profil publicitaire Google.",
+        "en": "YouTube (Google) tracks your viewing habits and combines them with your Google advertising profile."
+      }
     },
     "facebook.com": {
       "penalty": 20,
-      "reason": "Facebook collecte comportement, réseau social, centres d'intérêt et données démographiques pour la publicité ciblée."
+      "reason": {
+        "fr": "Facebook collecte comportement, réseau social, centres d'intérêt et données démographiques pour la publicité ciblée.",
+        "en": "Facebook collects behaviour, social graph, interests and demographics for targeted advertising."
+      }
     },
     "instagram.com": {
       "penalty": 20,
-      "reason": "Instagram (Meta) partage toutes les données avec Facebook pour le ciblage publicitaire cross-plateforme."
+      "reason": {
+        "fr": "Instagram (Meta) partage toutes les données avec Facebook pour le ciblage publicitaire cross-plateforme.",
+        "en": "Instagram (Meta) shares its data with Facebook for cross-platform ad targeting."
+      }
     },
     "tiktok.com": {
       "penalty": 20,
-      "reason": "TikTok collecte des données comportementales très granulaires et les transfère vers des serveurs en Chine selon plusieurs enquêtes."
+      "reason": {
+        "fr": "TikTok collecte des données comportementales très granulaires et les transfère vers des serveurs en Chine selon plusieurs enquêtes.",
+        "en": "TikTok collects very granular behavioural data and, according to several investigations, transfers it to servers in China."
+      }
     },
     "twitter.com": {
       "penalty": 10,
-      "reason": "X/Twitter collecte comportement et interactions pour la publicité ciblée."
+      "reason": {
+        "fr": "X/Twitter collecte comportement et interactions pour la publicité ciblée.",
+        "en": "X/Twitter collects behaviour and interactions for targeted advertising."
+      }
     },
     "x.com": {
       "penalty": 10,
-      "reason": "X/Twitter collecte comportement et interactions pour la publicité ciblée."
+      "reason": {
+        "fr": "X/Twitter collecte comportement et interactions pour la publicité ciblée.",
+        "en": "X/Twitter collects behaviour and interactions for targeted advertising."
+      }
     },
     "linkedin.com": {
       "penalty": 10,
-      "reason": "LinkedIn (Microsoft) collecte données professionnelles et comportement pour le ciblage B2B."
+      "reason": {
+        "fr": "LinkedIn (Microsoft) collecte données professionnelles et comportement pour le ciblage B2B.",
+        "en": "LinkedIn (Microsoft) collects professional data and behaviour for B2B targeting."
+      }
     },
     "alibaba.com": {
       "penalty": 15,
-      "reason": "Alibaba collecte massivement en first-party avec transferts de données vers la Chine."
+      "reason": {
+        "fr": "Alibaba collecte massivement en first-party avec transferts de données vers la Chine.",
+        "en": "Alibaba collects heavily first-party, with data transfers to China."
+      }
     },
     "aliexpress.com": {
       "penalty": 15,
-      "reason": "AliExpress (Alibaba) collecte massivement en first-party avec transferts de données vers la Chine."
+      "reason": {
+        "fr": "AliExpress (Alibaba) collecte massivement en first-party avec transferts de données vers la Chine.",
+        "en": "AliExpress (Alibaba) collects heavily first-party, with data transfers to China."
+      }
     },
     "cdiscount.com": {
       "penalty": 10,
-      "reason": "Cdiscount utilise TagCommander en server-side (cdtm.cdiscount.com) : tous les pixels tiers (analytics, pub, social) sont déclenchés côté serveur et invisibles à l'extension."
+      "reason": {
+        "fr": "Cdiscount utilise TagCommander en server-side (cdtm.cdiscount.com) : tous les pixels tiers (analytics, pub, social) sont déclenchés côté serveur et invisibles à l'extension.",
+        "en": "Cdiscount uses server-side TagCommander (cdtm.cdiscount.com): third-party pixels (analytics, ads, social) fire server-side, invisible to the extension."
+      }
     }
   }
 }

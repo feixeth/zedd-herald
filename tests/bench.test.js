@@ -29,7 +29,8 @@ function summary(state) {
     tagManagers: r.tagManagers.map(t => t.domain).sort(),
     cmps: r.cmps.map(c => c.domain).sort(),
     cookieDomains: [...state.cookieDomains].sort(),
-    sst: state.sstWarning
+    sst: state.sstWarning,
+    cname: state.cname
   }
 }
 

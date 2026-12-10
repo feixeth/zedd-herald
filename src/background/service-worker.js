@@ -4,7 +4,8 @@
 
 import browser from 'webextension-polyfill'
 import trackerList from '../lists/trackers.json'
-import { createPageState, recordRequest, recordResponseHeaders, STATE_VERSION } from '../core/analyzer.js'
+import { createPageState, recordRequest, recordResponseHeaders, watchInteraction, recordInteraction, STATE_VERSION } from '../core/analyzer.js'
+import { extractHostname, getRootDomain } from '../core/domain.js'
 import { scoreColor } from '../core/rules.js'
 
 // ─── État par onglet ──────────────────────────────────────────────────────────
@@ -100,7 +101,7 @@ browser.webRequest.onBeforeRequest.addListener(
     enqueue(() => {
       const state = tabStates.get(details.tabId)
       if (!state) return
-      if (recordRequest(state, details.url, trackerList)) publish(details.tabId, state)
+      if (recordRequest(state, details.url, trackerList, details.timeStamp)) publish(details.tabId, state)
       else scheduleSave(details.tabId) // compteurs seulement : pas de badge ni de message
     })
   },
@@ -125,10 +126,28 @@ browser.webRequest.onHeadersReceived.addListener(
   headerOptions
 )
 
-// ─── Messages de la popup ─────────────────────────────────────────────────────
+// ─── Messages ─────────────────────────────────────────────────────────────────
+// Popup et page de rapport : GET_STATE. Script de page (src/content) :
+// WATCH_INTERACTION au chargement, FIRST_INTERACTION au premier clic ou touche.
 browser.runtime.onMessage.addListener((message, sender) => {
   if (sender.id !== browser.runtime.id) return
   if (message?.type === 'GET_STATE' && Number.isInteger(message.tabId)) {
     return enqueue(() => tabStates.get(message.tabId) ?? null)
+  }
+  if (message?.type === 'WATCH_INTERACTION' || message?.type === 'FIRST_INTERACTION') {
+    const tabId = sender.tab?.id
+    if (tabId == null || sender.frameId !== 0) return
+    enqueue(() => {
+      const state = tabStates.get(tabId)
+      // Message tardif d'une page précédente de l'onglet : ignoré.
+      if (!state || getRootDomain(extractHostname(sender.url)) !== state.domain) return
+      if (message.type === 'WATCH_INTERACTION') {
+        if (state.interaction) return
+        watchInteraction(state)
+        publish(tabId, state)
+      } else if (recordInteraction(state, Number(message.at))) {
+        publish(tabId, state)
+      }
+    })
   }
 })

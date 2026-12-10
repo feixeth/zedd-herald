@@ -33,7 +33,7 @@ export function analyzeCapture(capture, list) {
 export function harToCapture(har) {
   const entries = har?.log?.entries
   if (!Array.isArray(entries) || entries.length === 0) {
-    throw new Error('Fichier HAR invalide ou vide.')
+    throw Object.assign(new Error('Fichier HAR invalide ou vide.'), { code: 'har_invalid' })
   }
   const pages = har.log.pages ?? []
   const firstPageId = pages[0]?.id

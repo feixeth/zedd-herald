@@ -10,11 +10,9 @@ import { classifyRequest, cnameTarget, ownerOf } from './classify.js'
 import { detectSst } from './sst.js'
 import { PENALTIES, degressive, groupTrackers, scoreLabel } from './rules.js'
 
-export { thirdPartyDomainCount } from './rules.js'
+export { thirdPartyDomainCount, loadedBeforeInteraction } from './rules.js'
 
-export const STATE_VERSION = 3
-
-export const CNAME_WARNING = 'Collecte first-party camouflée (CNAME)'
+export const STATE_VERSION = 4
 
 function emptyBreakdown() {
   return {
@@ -54,7 +52,11 @@ export function createPageState(url, list) {
       hasThirdPartyCookies: false
     },
     reputation: null,
-    sstWarning: null
+    sstWarning: null,
+    // Domaine du tracker vers lequel pointe (CNAME) un sous-domaine du site.
+    cname: null,
+    // null : inconnu (fichier HAR) ; { at: null } : surveillé, pas encore d'interaction.
+    interaction: null
   }
   const rep = list.reputation?.[domain]
   if (rep) state.reputation = { domain, penalty: rep.penalty, reason: rep.reason }
@@ -105,14 +107,31 @@ function removeFrom(items, root) {
   if (i >= 0) items.splice(i, 1)
 }
 
+/** Commence à surveiller la première interaction (clic, touche) sur la page. */
+export function watchInteraction(state) {
+  if (!state.interaction) state.interaction = { at: null }
+}
+
+/**
+ * Enregistre la première interaction de l'utilisateur avec la page.
+ * @param {number} at horodatage (ms depuis l'epoch)
+ * @returns {boolean} true si l'état a changé
+ */
+export function recordInteraction(state, at) {
+  if (!state.interaction || state.interaction.at != null || !Number.isFinite(at)) return false
+  state.interaction.at = at
+  return true
+}
+
 /**
  * Enregistre une requête émise par la page. Modifie `state`.
  * Chaque domaine tiers n'est compté qu'une fois par catégorie de tracking ;
  * un domaine d'abord vu comme neutre (ex. google.com pour reCAPTCHA) peut
  * devenir un tracker si une requête ultérieure correspond à une règle.
+ * @param {number} [at] horodatage de la requête (ms depuis l'epoch)
  * @returns {boolean} true si l'affichage (score, listes, avertissements) a changé
  */
-export function recordRequest(state, url, list) {
+export function recordRequest(state, url, list, at) {
   const hostname = extractHostname(url)
   if (!hostname) return false
   const requestRoot = getRootDomain(hostname)
@@ -130,7 +149,7 @@ export function recordRequest(state, url, list) {
     if (c.type !== 'cdn' && c.type !== 'unknown') {
       classified = c
       root = getRootDomain(target)
-      if (!state.sstWarning) { state.sstWarning = CNAME_WARNING; changed = true }
+      if (!state.cname) { state.cname = root; changed = true }
     }
   }
 
@@ -157,6 +176,7 @@ export function recordRequest(state, url, list) {
   const item = { domain: root, owner: c.owner ?? null }
   if (item.owner && item.owner === state.owner) item.sameOwner = true
   if (target && classified) item.via = 'cname'
+  if (Number.isFinite(at)) item.at = at
 
   if (c.type === 'cdn') {
     if (has(r.cdns, root)) return changed

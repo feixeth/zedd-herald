@@ -10,6 +10,7 @@ import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const TARGETS = ['chrome', 'firefox']
+const PAGES = ['popup', 'report']
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))
@@ -27,12 +28,14 @@ function extensionAssets(mode) {
       const ordered = { manifest_version: manifest.manifest_version, name: manifest.name, version: pkg.version, ...manifest }
       writeFileSync(resolve(outDir, 'manifest.json'), JSON.stringify(ordered, null, 2) + '\n')
 
-      const htmlSrc = resolve(outDir, 'src/popup/index.html')
-      if (existsSync(htmlSrc)) {
-        mkdirSync(resolve(outDir, 'popup'), { recursive: true })
-        renameSync(htmlSrc, resolve(outDir, 'popup/index.html'))
-        rmSync(resolve(outDir, 'src'), { recursive: true, force: true })
+      for (const page of PAGES) {
+        const htmlSrc = resolve(outDir, `src/${page}/index.html`)
+        if (existsSync(htmlSrc)) {
+          mkdirSync(resolve(outDir, page), { recursive: true })
+          renameSync(htmlSrc, resolve(outDir, `${page}/index.html`))
+        }
       }
+      rmSync(resolve(outDir, 'src'), { recursive: true, force: true })
 
       cpSync(resolve(__dirname, 'icons'), resolve(outDir, 'icons'), { recursive: true })
       console.log(`✓ dist/${mode} (v${pkg.version})`)
@@ -56,12 +59,13 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         input: {
           'background/service-worker': resolve(__dirname, 'src/background/service-worker.js'),
-          'popup/index': resolve(__dirname, 'src/popup/index.html')
+          'popup/index': resolve(__dirname, 'src/popup/index.html'),
+          'report/index': resolve(__dirname, 'src/report/index.html')
         },
         output: {
           entryFileNames: '[name].js',
           chunkFileNames: 'chunks/[name]-[hash].js',
-          assetFileNames: a => (a.names?.[0] ?? a.name ?? '').endsWith('.css') ? 'popup/[name][extname]' : '[name][extname]'
+          assetFileNames: 'assets/[name]-[hash][extname]'
         }
       }
     },

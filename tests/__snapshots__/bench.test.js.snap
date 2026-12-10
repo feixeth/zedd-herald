@@ -1,0 +1,198 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`banc de régression (sites réels) > allbirds.com (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [
+    "cookielaw.org",
+  ],
+  "cookieDomains": [
+    "b01.azurefd.net",
+    "doubleclick.net",
+    "shop.app",
+  ],
+  "fingerprinters": [],
+  "label": "Aggressive",
+  "penalties": {
+    "advMajor": 40,
+    "advertising": 10,
+    "analytics": 4,
+    "cookies": 8,
+    "other": 9,
+    "tagManagers": 3,
+  },
+  "score": 26,
+  "sst": "Collecte first-party camouflée (CNAME)",
+  "tagManagers": [
+    "googletagmanager.com",
+  ],
+  "trackers": [
+    "attn.tv [advertising]",
+    "attntags.com [other]",
+    "b01.azurefd.net [other]",
+    "clarity.ms [analytics]",
+    "doubleclick.net [advertising_major]",
+    "facebook.net [advertising_major]",
+    "getelevar.com [other]",
+    "google.com [advertising_major]",
+    "googlesyndication.com [advertising_major]",
+    "impactcdn.com [other]",
+    "pxf.io [other]",
+    "shop.app [other]",
+    "shopifysvc.com [other]",
+  ],
+}
+`;
+
+exports[`banc de régression (sites réels) > amazon.fr (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [],
+  "cookieDomains": [],
+  "fingerprinters": [],
+  "label": "Moderate",
+  "penalties": {
+    "advMajor": 20,
+    "reputation": 15,
+  },
+  "score": 65,
+  "sst": null,
+  "tagManagers": [],
+  "trackers": [
+    "amazon.com [advertising_major]",
+  ],
+}
+`;
+
+exports[`banc de régression (sites réels) > credit-agricole.fr (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [],
+  "cookieDomains": [],
+  "fingerprinters": [],
+  "label": "Clean",
+  "penalties": {
+    "analytics": 4,
+    "tagManagers": 3,
+  },
+  "score": 93,
+  "sst": null,
+  "tagManagers": [
+    "tagcommander.com",
+  ],
+  "trackers": [
+    "bazaarvoice.com [analytics]",
+  ],
+}
+`;
+
+exports[`banc de régression (sites réels) > king-jouet.com (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [
+    "privacy-center.org",
+  ],
+  "cookieDomains": [
+    "tiktok.com",
+  ],
+  "fingerprinters": [
+    "captcha-delivery.com",
+    "datadome.co",
+  ],
+  "label": "Aggressive",
+  "penalties": {
+    "advMajor": 40,
+    "analytics": 9,
+    "cookies": 8,
+    "fingerprinting": 25,
+    "marketing": 7,
+    "other": 6,
+    "tagManagers": 3,
+  },
+  "score": 2,
+  "sst": "GTM Server-Side",
+  "tagManagers": [
+    "googletagmanager.com",
+  ],
+  "trackers": [
+    "batch.com [other]",
+    "bing.com [advertising_major]",
+    "bing.net [advertising_major]",
+    "contentsquare.net [analytics]",
+    "facebook.net [advertising_major]",
+    "googlesyndication.com [advertising_major]",
+    "iadvize.com [marketing]",
+    "my-probance.one [marketing]",
+    "pingdom.net [analytics]",
+    "tiktok.com [advertising_major]",
+    "tiktokw.us [other]",
+    "vzbl.eu [analytics]",
+  ],
+}
+`;
+
+exports[`banc de régression (sites réels) > lemonde.fr (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [],
+  "cookieDomains": [],
+  "fingerprinters": [],
+  "label": "Clean",
+  "penalties": {
+    "advertising": 10,
+    "analytics": 4,
+  },
+  "score": 86,
+  "sst": null,
+  "tagManagers": [],
+  "trackers": [
+    "amplitude.com [analytics]",
+    "rubiconproject.com [advertising]",
+  ],
+}
+`;
+
+exports[`banc de régression (sites réels) > service-public.fr (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [],
+  "cookieDomains": [],
+  "fingerprinters": [],
+  "label": "Clean",
+  "penalties": {
+    "analytics": 4,
+  },
+  "score": 96,
+  "sst": null,
+  "tagManagers": [],
+  "trackers": [
+    "abtasty.com [analytics]",
+  ],
+}
+`;
+
+exports[`banc de régression (sites réels) > spartoo.com (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [],
+  "cookieDomains": [],
+  "fingerprinters": [],
+  "label": "Clean",
+  "penalties": {
+    "tagManagers": 3,
+  },
+  "score": 97,
+  "sst": null,
+  "tagManagers": [
+    "googletagmanager.com",
+  ],
+  "trackers": [],
+}
+`;
+
+exports[`banc de régression (sites réels) > wikipedia.org (capturé le 2026-12-10) 1`] = `
+{
+  "cmps": [],
+  "cookieDomains": [],
+  "fingerprinters": [],
+  "label": "Clean",
+  "penalties": {},
+  "score": 100,
+  "sst": null,
+  "tagManagers": [],
+  "trackers": [],
+}
+`;

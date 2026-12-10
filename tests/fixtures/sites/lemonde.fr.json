@@ -1,0 +1,235 @@
+{
+ "id": "lemonde.fr",
+ "url": "https://www.lemonde.fr/",
+ "finalUrl": "https://www.lemonde.fr/",
+ "status": 200,
+ "title": "Le Monde.fr - Actualités et Infos en France et dans le monde",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://www.lemonde.fr/",
+   "type": "main_frame",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.lemonde.fr/_fs-ch-1T1wmsGaOgGaSxcX/assets/init.js",
+   "type": "script"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/10/12/0/0/8251/5500/556/370/75/0/c8af43d_ftp-1-5ymirj0zqwhv-5333449-01-06.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans/MarrSans-Medium-Web.ac7bf37b26f16e97.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans-cond/MarrSansCondensed-Medium-Web.133dea79c01db68e.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/variables/the-antiqua-b/TheAntiquaB-LeMonde.b353d5d190089f96.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/css/home_v2.d59b9ca1999d6730.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/11/06/1/0/4724/3149/556/370/75/0/a6bdeea_upload-1-ukcaside3x0s-divergence-ble6566036.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/12/05/0/0/7999/5333/556/370/75/0/8e8a166_upload-1-hmtbekoj1ihd-jmug261205060.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/12/07/0/9/1945/1297/556/370/75/0/ebc8dfc_ftp-1-aocd3uu5rsqc-afp-d9j6864.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/12/09/0/592/3936/2624/556/370/75/0/d5f0da7_upload-1-pm9csssdac6w-vall.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/home_v2_preload.a69c2fa8f2cbbdbe.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/_fs-ch-1T1wmsGaOgGaSxcX/check-detection",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://cmp.lemonde.fr/js/lemonde.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/common.aabec9777470f86c.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/home_v2.69c211fbc458c5b1.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/batch_load.0f0d89dcdfa6bf2c.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/db43c5ef4536d551.78ceb148108e5910300c8137c94bd2f8d5cb301f.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/forecast.bb888189a13fe9f2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/css/ds_fonts.8757fe840ea3677d.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans/MarrSans-Regular-Web.2f89fff3877253bf.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans-cond/MarrSansCondensed-Semibold-Web.22ed62e40765ed70.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans/MarrSans-Semibold-Web.f7d5c05af8370693.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/12/07/107/0/4500/3000/556/370/75/0/2b1f948_upload-1-od3d3wop7qmk-mfache-17112026-le-monde-manifestation-du-17-novembre-toulouse-052.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/12/08/0/0/3070/2047/556/370/75/0/e72e820_upload-1-3msss93jpbnc-018-millerand-5h9a6249.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2023/07/29/0/0/6000/4000/556/370/75/0/91dd421_ef8bf1f6f3164bbba50c2e6a5d73c63b-0-2f930f5422d74b8e957263b812e120c5.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/12/10/0/0/5455/3637/556/370/75/0/bcbfb94_upload-1-e2162rlkoa04-afp-20260827-c6nn3ln-v1-highres-franceeconomylabourunionsmedef.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://img.lemde.fr/2026/11/11/0/0/5760/3840/556/370/75/0/7dfbf1f_upload-1-jacyho0yme4a-lgeai-qusra-colons-violence-11.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans/MarrSans-Regular-Web.2f89fff3877253bf.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans-cond/MarrSansCondensed-Semibold-Web.22ed62e40765ed70.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/front/fonts/marr-sans/MarrSans-Semibold-Web.f7d5c05af8370693.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://eus.rubiconproject.com/account/19358.html",
+   "type": "sub_frame"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/css/forecast-campaign-visibility.1e7793977d933825.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/8768.85f8bb20ab74ab3d.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/75dd5ef05bf53579.78ceb148108e5910300c8137c94bd2f8d5cb301f.43260.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/640bbae719daa938.78ceb148108e5910300c8137c94bd2f8d5cb301f.78ceb148108e591.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cmp.lemonde.fr/html/lemonde/wall.html?css=/css/lemonde/wall.min.css",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://forecast.lemonde.fr/sdk.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.amplitude.com/libs/amplitude-4.2.1-min.gz.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/7544.a5a34e66bfcb5958.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/js/7638.7da163f9d159e067.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.lemonde.fr/manifest.json",
+   "type": "other",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.lemonde.fr/_fs-ch-1T1wmsGaOgGaSxcX/acd",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://forecast.lemonde.fr/ls.html?origin=www.lemonde.fr",
+   "type": "sub_frame"
+  },
+  {
+   "url": "https://cmp.lemonde.fr/api/impression",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://cmp.lemonde.fr/api/impression",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://campaign.services.forecast.sirius.press/forecast.campaigns.v1.EvaluateService/EvaluateCampaignBulk",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/img/logos/favicon.e92b44c2b7f5c147.ico",
+   "type": "image"
+  },
+  {
+   "url": "https://www.lemonde.fr/bucket/resources/front/static/img/logos/pwa-192.png",
+   "type": "image"
+  },
+  {
+   "url": "https://campaign.services.forecast.sirius.press/forecast.campaigns.v1.EvaluateService/EvaluateCampaignBulk",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://forecast.lemonde.fr/action/v1",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.lemonde.fr/78ceb148108e5910300c8137c94bd2f8d5cb301f?Rdt=On",
+   "type": "ping"
+  },
+  {
+   "url": "https://creative.services.forecast.sirius.press/api/v1/creative?creativeID=01a2554e-6c3c-7a7c-a5b3-52ecb4e6a43a",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://forecast.lemonde.fr/action/v1",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  }
+ ]
+}

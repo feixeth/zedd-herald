@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "ZeddHerald capture recorder (dev only)",
+  "version": "1.0.0",
+  "description": "Enregistre les requêtes vues par webRequest, comme ZeddHerald. Outil de développement, jamais publié.",
+  "permissions": ["webRequest", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" }
+}

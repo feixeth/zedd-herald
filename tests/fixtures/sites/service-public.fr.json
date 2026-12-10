@@ -1,0 +1,393 @@
+{
+ "id": "service-public.fr",
+ "url": "https://www.service-public.fr/",
+ "finalUrl": "https://www.service-public.gouv.fr/",
+ "status": 200,
+ "title": "Accueil | Service Public",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://www.service-public.gouv.fr/",
+   "type": "main_frame",
+   "setCookie": true
+  },
+  {
+   "url": "https://try.abtasty.com/f2a27ecc441fb1662a47bee9ea97d2ea.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/readspeaker/webReader.js?pids=wr&notools=1",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/dsfr.min.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/utility/utility.min.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/css/sp-dsfr.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/logo-rf-top.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/logo-rf-bottom.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/dsfr.module.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/analytics/analytics.module.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/readspeaker/r/r2557/ReadSpeaker.Styles-Button.css?v=3.8.3.2557",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/logo/service-public.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/require.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/common.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/js/configRgpdPart.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/coperia.js",
+   "type": "script"
+  },
+  {
+   "url": "https://try.abtasty.com/shared/commons.32b0810ba1fc402d09de.js",
+   "type": "script"
+  },
+  {
+   "url": "https://try.abtasty.com/f2a27ecc441fb1662a47bee9ea97d2ea/main.0438c810916e7047cf5a.js",
+   "type": "script"
+  },
+  {
+   "url": "https://try.abtasty.com/shared/me.d2fb303da8897dc87578.js",
+   "type": "script"
+  },
+  {
+   "url": "https://try.abtasty.com/shared/analytics.851793e1eb82fb252290.js",
+   "type": "script"
+  },
+  {
+   "url": "https://dcinfos-cache.abtasty.com/v1/ua-parser",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://dcinfos-cache.abtasty.com/v1/geoip?weather=false",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/user/user-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/system/arrow-right-line.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/system/search-line.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/system/arrow-down-s-line.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/system/add-line.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/map/map-pin-2-line.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/logo/facebook-circle-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/system/external-link-line.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/logo/fr--tiktok-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/logo/linkedin-box-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/logo/instagram-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/logo/youtube-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/icons/system/external-link-fill.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Medium.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Regular_Italic.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/accueil/image",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-demenagement.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-attente-enfant.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-recherche-emploi.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-preparation-retraite.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/web/img/logo-france-services.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Medium.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/fonts/Marianne-Regular_Italic.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://jcmm.service-public.gouv.fr/fuF691.js?2",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/ico-sp.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/orejime/orejime.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/orejime/orejimeDomReady.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/vdd.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/video.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/chapters.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/domReady.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/tagFilter.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/navigation.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/init.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/choice-tree/choiceTree.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/toolbar.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/selectLang.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/infographie.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/fixDsfr.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/franceservices/franceServiceAutocomplete.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/franceservices/franceServices.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/click-hide.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/logo/service-public.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-demenagement.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-attente-enfant.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-recherche-emploi.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/img/situation/icone-preparation-retraite.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/web/img/logo-france-services.svg",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/captcha/captcha-aife.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/vddTooltip.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/marquage.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/persoGeo.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/mustache/mustache.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/require-plugins/text.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/apiService.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/searchComponent.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/markup.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/htmlGenerator.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/serviceEnLigneButton.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/resetSearch.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/constants.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/container.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/serverErrors.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/persogeo/components/pivot.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/choice-tree/choiceTreeTemplate.html",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/choice-tree/choiceTreeAideTemplate.html",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/js/entreprendre/securityUtils.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/favicon/manifest.webmanifest",
+   "type": "other"
+  },
+  {
+   "url": "https://www.service-public.gouv.fr/resources/v-edd1c768a7/assets/dsfr-1.14/dist/favicon/favicon.ico",
+   "type": "image"
+  }
+ ]
+}

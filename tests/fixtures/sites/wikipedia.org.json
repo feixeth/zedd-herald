@@ -1,0 +1,286 @@
+{
+ "id": "wikipedia.org",
+ "url": "https://fr.wikipedia.org/wiki/Grenoble",
+ "finalUrl": "https://fr.wikipedia.org/wiki/Grenoble",
+ "status": 200,
+ "title": "Grenoble — Wikipédia",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://fr.wikipedia.org/wiki/Grenoble",
+   "type": "main_frame",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=ext.cite.parsoid.styles%7Cext.cite.styles%7Cext.kartographer.style%7Cext.phonos.icons%2Cstyles%7Cext.readingLists.bookmark.icons%2Cstyles%7Cext.timeline.styles%7Cext.uls.interlanguage%7Cext.visualEditor.desktopArticleTarget.noscript%7Cext.wikimediaBadges%7Cext.wikimediaBadges.ulsV2%7Cext.wikimediamessages.styles%7Cjquery.makeCollapsible.styles%7C",
+   "type": "stylesheet",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=startup&only=scripts&raw=1&skin=vector-2022",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=site.styles&only=styles&skin=vector-2022",
+   "type": "stylesheet",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/static/images/mobile/copyright/wikipedia-wordmark-fr.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/static/images/icons/wikipedia.png",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/static/images/mobile/copyright/wikipedia-tagline-fr.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://maps.wikimedia.org/img/osm-intl,11,45.186944444444,5.7263888888889,300x300.png?lang=fr&domain=fr.wikipedia.org&title=Grenoble&revid=242130906&groups=_e5559df63a6a97cc0f5e7656c7ffc66c16bb6e14&parser=parsoid",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/fr/timeline/ivw8sns0i881bz3b830vc835dsxdayd.png",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://maps.wikimedia.org/img/osm-intl,15,45.20058,5.74467,290x290.png?lang=fr&domain=fr.wikipedia.org&title=Grenoble&revid=242130906&groups=_b05981e694667358e46ef19e1feac9f71da495b3&parser=parsoid",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=ext.gadget.ArchiveLinks&skin=vector-2022&version=175lz",
+   "type": "script"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=ext.visualEditor.core.utils.parsing%7Cext.visualEditor.desktopArticleTarget.init%7Cext.visualEditor.progressBarWidget%2CsupportCheck%2CtargetLoader%2CtempWikitextEditorWidget%2Ctrack%2Cve&skin=vector-2022&version=s67tx",
+   "type": "script"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=ext.centralNotice.bannerHistoryLogger%2CchoiceData%2Cdisplay%2CgeoIP%2CimpressionDiet%2CkvStore%2ClargeBannerLimit%2ClegacySupport%2CstartUp%7Cext.centralauth.ForeignApi%2Ccentralautologin%7Cext.checkUser.clientHints%7Cext.cite.ux-enhancements%7Cext.cx.eventlogging.campaigns%7Cext.cx.model%7Cext.cx.uls.quick.actions%7Cext.echo.centralauth%7Cext.e",
+   "type": "script"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons&image=menu&format=original&lang=fr&skin=vector-2022&version=a6cop",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons&image=language&variant=progressive&format=original&lang=fr&skin=vector-2022&version=a6cop",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/skins/Vector/resources/skins.vector.styles/images/arrow-down-progressive.svg?5cd6d",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=ext.readingLists.bookmark.icons&image=bookmarkOutline&format=original&lang=fr&skin=vector-2022&version=pk0aj",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons&image=verticalEllipsis&format=original&lang=fr&skin=vector-2022&version=a6cop",
+   "type": "image"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Commons-logo.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Wikinews_waves_Left.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Wikivoyage-logo.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Wikidata_Favicon_color.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/extensions/Kartographer/styles/images/mapPin-progressive.svg?e68e3",
+   "type": "image"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Picto_infobox_map.png",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/skins/Vector/resources/skins.vector.styles/images/link-external-small-ltr-progressive.svg?fb64d",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=ext.phonos.icons&image=volumeUp&format=original&lang=fr&skin=vector-2022&version=15oxn",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/resources/src/mediawiki.skinning/images/magnify-clip-ltr.svg?8330e",
+   "type": "image"
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Searchtool.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Wiktionary-logo.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/24/Wikinews-logo.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Wikivoyage-Logo-v3-icon.svg",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Logo_disambig.svg/20px-Logo_disambig.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Grenoble_et_les_tours_de_l%27%C3%8Ele_Verte_depuis_le_mus%C3%A9e_dauphinois.jpg/330px-Grenoble_et_les_tours_de_l%27%C3%8Ele_Verte_depuis_le_mus%C3%A9e_dauphinois.jpg?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Cath%C3%A9drale_Notre-Dame_%C3%A0_Grenoble_2014-09-27.jpg/250px-Cath%C3%A9drale_Notre-Dame_%C3%A0_Grenoble_2014-09-27.jpg?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Grenoble_cable_cars_view_from_Bastille.jpg/250px-Grenoble_cable_cars_view_from_Bastille.jpg?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Place_Saint-Andr%C3%A9-Grenoble.jpg/250px-Place_Saint-Andr%C3%A9-Grenoble.jpg?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/GRENOBLE23.JPG/250px-GRENOBLE23.JPG?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Grenoble_-_Cluse_de_l%27Is%C3%A8re_by_Bertrand_MARION.tif/lossless-page1-330px-Grenoble_-_Cluse_de_l%27Is%C3%A8re_by_Bertrand_MARION.tif.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Immeuble_%C3%A0_%C3%A9nergie_positive_Grenoble_2.JPG/250px-Immeuble_%C3%A0_%C3%A9nergie_positive_Grenoble_2.JPG?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/FR_Grenoble_-_Maison_de_Vaucanson_courtyard.jpg/250px-FR_Grenoble_-_Maison_de_Vaucanson_courtyard.jpg?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Blason_ville_fr_Grenoble_%28Isere%29.svg/langfr-120px-Blason_ville_fr_Grenoble_%28Isere%29.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/4/42/Logo_Ville_Grenoble.svg/langfr-120px-Logo_Ville_Grenoble.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Flag_of_France_%281974%E2%80%932020%29.svg/20px-Flag_of_France_%281974%E2%80%932020%29.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Decrease2.svg/20px-Decrease2.svg.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Vue_sur_Grenoble_et_les_Alpes_depuis_le_Moucherotte_by_Bertrand_Marion.tif/lossless-page1-960px-Vue_sur_Grenoble_et_les_Alpes_depuis_le_Moucherotte_by_Bertrand_Marion.tif.png?utm_source=fr.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+   "type": "image",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=ext.cite.referencePreviews%7Cext.math.popup%7Cext.popups.main&skin=vector-2022&version=1o1jr",
+   "type": "script"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=mw.config.values.wbCurrentSiteDetails%2CwbRepo%7Coojs-ui.styles.icons-editing-core&skin=vector-2022&version=1kmjw",
+   "type": "script"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?lang=fr&modules=mediawiki.pulsatingdot&skin=vector-2022&version=32vyo",
+   "type": "script"
+  },
+  {
+   "url": "https://auth.wikimedia.org/metawiki/wiki/Special:CentralAutoLogin/checkLoggedIn?useformat=desktop&wikiid=frwiki&usesul3=1&type=script",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://fr.wikipedia.org/static/favicon/wikipedia.ico",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons&image=search&format=original&lang=fr&skin=vector-2022&version=a6cop",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=speechBubbles&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=article&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=history&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons&image=star&format=original&lang=fr&skin=vector-2022&version=a6cop",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=edit&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=wikiText&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=editLock&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons&image=language&format=original&lang=fr&skin=vector-2022&version=a6cop",
+   "type": "image"
+  },
+  {
+   "url": "https://fr.wikipedia.org/w/load.php?modules=skins.vector.icons.js&image=speechBubbleAdd&variant=progressive&format=original&lang=fr&skin=vector-2022&version=jum7v",
+   "type": "image"
+  }
+ ]
+}

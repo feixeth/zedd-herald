@@ -1,0 +1,213 @@
+{
+ "id": "spartoo.com",
+ "url": "https://www.spartoo.com/",
+ "finalUrl": "https://www.spartoo.com/",
+ "status": 200,
+ "title": "SPARTOO | Chaussures, sacs et vêtements | Livraison Gratuite",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://www.spartoo.com/",
+   "type": "main_frame",
+   "setCookie": true
+  },
+  {
+   "url": "https://imgext.spartoo.com/css/styles_desktop_SP-2714631899.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://imgext.spartoo.com/css/css_desktop_SP_fr-202611182.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://imgext.spartoo.com/js/min/js_desktop_fr.min-2884294008.js",
+   "type": "script"
+  },
+  {
+   "url": "https://imgext.spartoo.com/includes/languages/french/images/topLogo.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/trans.gif",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/home/home_AH26_NC_F_L5A.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images//flags_alt/flag_fr.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js",
+   "type": "script"
+  },
+  {
+   "url": "https://imgext.spartoo.com/css/responsive_SP-202611182.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://imgext.spartoo.com/css/home_SP-208457128.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://imgext.spartoo.com/js/min/js_async_fr.min-1788484024.js",
+   "type": "script"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images//mobile/home/subscribe_push.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images//trans.gif",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/home/home_brand_97_s50.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/home/home_brand_103_H_s50.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/home/home_brand_89525_s50.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=AW-1066846812",
+   "type": "script"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images//header_menu_new_sprite_ah---20260729.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images//header_menu_luxe---20260729.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/bg_onglet_noel.anim.gif",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/font/DMSans/DMSans-Regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://imgext.spartoo.com/font/icoSpartoo/icoSpartoo-20240905.ttf?8js4yz",
+   "type": "font"
+  },
+  {
+   "url": "https://imgext.spartoo.com/font/DMSans/DMSans-Regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://imgext.spartoo.com/font/icoSpartoo/icoSpartoo-20240905.ttf?8js4yz",
+   "type": "font"
+  },
+  {
+   "url": "https://www.spartoo.com/ajax/log_pot_javascript.php",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/31.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/27.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/26.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/29.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/32.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/33.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/34.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/35.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/36.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/37.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/38.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://img.spartoo.com/images/home/influence/39.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/presse/tendances/carte-34602.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/presse/tendances/carte-34507.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/presse/tendances/carte-34459.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/presse/tendances/carte-34388.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/presse/tendances/carte-34341.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/presse/tendances/carte-34293.webp",
+   "type": "image"
+  },
+  {
+   "url": "https://www.spartoo.com/object.html",
+   "type": "object"
+  },
+  {
+   "url": "https://www.spartoo.com/images/favicon/manifest.json",
+   "type": "other"
+  },
+  {
+   "url": "https://www.spartoo.com/searchEngine.xml",
+   "type": "other"
+  },
+  {
+   "url": "https://imgext.spartoo.com/images/favicon/favicon-32x32.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.spartoo.com/images/favicon/android-chrome-192x192.png",
+   "type": "image"
+  }
+ ]
+}

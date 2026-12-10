@@ -1,0 +1,701 @@
+{
+ "id": "king-jouet.com",
+ "url": "https://www.king-jouet.com/",
+ "finalUrl": "https://www.king-jouet.com/",
+ "status": 200,
+ "title": "King Jouet - Achat/Vente de jeux et jouets en ligne - Jeu pour enfant et famille",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://www.king-jouet.com/",
+   "type": "main_frame"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz-smart-inp/smart-inp.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/entry.IDD-oUz4.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/grande-vignette/grande_vignette_vtech_noel_26_D.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/CWuwpeWN.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/pictomenu/pourcentage.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/pictomenu/tonies.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/icon_playmo.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/icon_mattel_games.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/pictomenu/cadeau.png",
+   "type": "image"
+  },
+  {
+   "url": "https://metrics.king-jouet.com/web-tags?id=GTM-TTPLSW",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/logo_kidult_26.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/2025/ages/0-2ans.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/2025/ages/3-5ans.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/2025/ages/6-8ans.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/2025/ages/9-12ans.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/300x250/petite_vignette_cata_KD_26.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/300x250/petite_vignette_chute_prix_26.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://t4.my-probance.one/webtrax/rsc/kingjouet-pone.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/beacon-2.5.13.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://sdk.privacy-center.org/af3393b2-ce86-4afb-8595-ee2333e2e289/loader.js?target_type=notice&target=HHaQzEPp",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/KD.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/micro.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/pictomenu/king_heros_small.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Regular.D6ZO2s4K.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Light.Dh7RKWSJ.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-SemiBold.nexCKmmT.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Bold.B6N5-3vT.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/kj2022.DH8ckW77.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Medium.D4h_B86r.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Thin.CZy2lCCM.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/300x250/petite_vignette_lego_KD_26.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/300x250/petite_vignette_asmodee_KD_26.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/6/gu1004312_6.jpg?frz-height=250&frz-width=250&frz-fit=contain",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/6/gu1032251_6.jpg?frz-height=250&frz-width=250&frz-fit=contain",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/6/gu1036102_6.jpg?frz-height=250&frz-width=250&frz-fit=contain",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/6/gu994006_6.jpg?frz-height=250&frz-width=250&frz-fit=contain",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/6/gu1031361_6.jpg?frz-height=250&frz-width=250&frz-fit=contain",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Regular.D6ZO2s4K.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-SemiBold.nexCKmmT.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Bold.B6N5-3vT.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Light.Dh7RKWSJ.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/kj2022.DH8ckW77.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Medium.D4h_B86r.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Poppins-Thin.CZy2lCCM.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612070101/show_ads_impl.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Xw-lmErm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://sdk.privacy-center.org/sdk/840fa5d39c41afd2ae9f08b0b7cad166e65ac86e/modern/sdk.840fa5d39c41afd2ae9f08b0b7cad166e65ac86e.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/B1TQW0pI.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BoIGozAS.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/7JJID0T5.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BThPmFV-.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/WtHTfvRp.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DTuhfl8K.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/C1_QxVES.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/CAW_5gHe.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DPiqh43b.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/B_dVfF7B.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DJqIhB5Z.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/D7d13ine.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/pages.UhroMl5n.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TTPLSW&gtg_health=1",
+   "type": "script"
+  },
+  {
+   "url": "https://js.datadome.co/tags.js",
+   "type": "script"
+  },
+  {
+   "url": "https://m.vzbl.eu/js/kj.js",
+   "type": "script"
+  },
+  {
+   "url": "https://rum-static.pingdom.net/pa-689461ef5c6a700012000905.js",
+   "type": "script"
+  },
+  {
+   "url": "https://sdk.privacy-center.org/sdk/840fa5d39c41afd2ae9f08b0b7cad166e65ac86e/modern/consent-string.840fa5d39c41afd2ae9f08b0b7cad166e65ac86e.js",
+   "type": "script"
+  },
+  {
+   "url": "https://sdk.privacy-center.org/sdk/840fa5d39c41afd2ae9f08b0b7cad166e65ac86e/modern/src_sdk_core_modules_integrations_sdk-integrations_providers_gcm_gcm_js.840fa5d39c41afd2ae9f08b0b7cad166e65ac86e.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/api/session/bootstrap",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://metrics.king-jouet.com/2hkhni9dxrv.js?id=G-ZP5PM32JWK&gtm=4e6c81&cx=c",
+   "type": "script"
+  },
+  {
+   "url": "https://metrics.king-jouet.com/2hkhni9dxrv.js?id=AW-1070354584&gtm=4e6c81&cx=c",
+   "type": "script"
+  },
+  {
+   "url": "https://t.contentsquare.net/uxa/ba026a063c368.js",
+   "type": "script"
+  },
+  {
+   "url": "https://bat.bing.com/bat.js",
+   "type": "script"
+  },
+  {
+   "url": "https://connect.facebook.net/en_US/fbevents.js",
+   "type": "script"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js",
+   "type": "script"
+  },
+  {
+   "url": "https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=D4BKK2BC77UD6NKP62MG&lib=ttq",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://static.iadvize.com/livechat/9.8.2/live.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/B11ZGjX_.js",
+   "type": "script"
+  },
+  {
+   "url": "https://api-js.datadome.co/js/",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BSQWJIJS.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/rdFEZ8id.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BciWTrw2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/B1f8eSkL.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/C3sSFJRi.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BdNqX6uh.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DLjVm4_i.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/CO9GhHL2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/mMAvL0Le.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DY7wjnau.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/Cg4cmMBo.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DpGlAmDI.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DaW91v8d.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BQIWY8p8.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BHTZ0nQA.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/mZjBtWIC.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/CQ_6n45D.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/expandable-vertical-block.Lnh8AJHW.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/default.KQxvbWJE.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://via.batch.com/v2/bootstrap.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://t.contentsquare.net/releases/15.288.1/es2019/370040c-0a5551d2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/logo_kidult_26.png?frz-width=30",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/icone_preocommande7.png?frz-width=30",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/fstrz/r/s/images.king-jouet.com/homepage/icon/icone_recyclage.png?frz-width=30",
+   "type": "image"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/ccm/collect?rcb=7&frm=0&apvc=1&tid=AW-1070354584&en=page_view&dl=https%3A%2F%2Fwww.king-jouet.com%2F&scrsrc=metrics.king-jouet.com&rnd=874890896.1796913841&navt=n&npa=1&did=dMTc4Zm&gdid=dMTc4Zm&_tu=DA&gtb=2&gtm=459e6c81v9108004495za20szb71298979zd71298979xecxf3xg2&gcs=G100&gcd=13p3pPp2p5l1&dma_cps=-&dma=1&tcfd=1000h&tag_exp=115938466~115938469~120213116~120385",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/ccm/collect?rcb=6&frm=0&apvc=0&ae=g&en=page_view&dl=https%3A%2F%2Fwww.king-jouet.com%2F&scrsrc=metrics.king-jouet.com&rnd=874890896.1796913841&navt=n&npa=1&ep.ads_data_redaction=0&gdid=dMTc4Zm&_tu=CA&gtb=2&gtm=45Fe6c81v71298979za204zd71298979xeaxf3xg2&gcs=G100&gcd=13p3p3p2p5l1&dma_cps=-&dma=1&tcfd=1000h&tag_exp=115938466~115938469~120385422~121049589~124706729",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://connect.facebook.net/signals/config/2732174867024290?v=2.9.445&r=stable&domain=www.king-jouet.com&hme=cbe7cb90d14413a5ea42d5ead2d4fe3200a23595a0c28682455313c8c8b9fe96&ex_mb=________________________________4AAAgAAAOQAAGAIAAHAAAAAAAAeAAoABBIA",
+   "type": "script"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/destination?id=DC-13892198&cx=c&gtm=4e6c81",
+   "type": "script"
+  },
+  {
+   "url": "https://halc.iadvize.com/api/website/8636/visitor-context",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://bat.bing.com/p/action/5025233.js",
+   "type": "script"
+  },
+  {
+   "url": "https://halc.iadvize.com/api/website/8636/visitor-context",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://analytics.tiktok.com/i18n/pixel/static/main.MWMwZGVhOGMzMQ.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/api/cart",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/rassurance-paiement.png",
+   "type": "image"
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/logo-premium.png",
+   "type": "image"
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/logo-facebook.png",
+   "type": "image"
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/fr.png",
+   "type": "image"
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/ch.png",
+   "type": "image"
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/be.png",
+   "type": "image"
+  },
+  {
+   "url": "https://images.king-jouet.com/dist/imgs/lu.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/b21uTuLW.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BFqpEAmx.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/B0TBqLFR.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/CVppIfw6.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/PDoYxchk.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BkhcuAmC.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/C0nWffD0.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DsFAtOB0.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/XRNuo-Gt.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/9RhKj9yq.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/store-side-panel.OOPmEJta.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://c.contentsquare.net/pageview?cw=1&happid=2454394392&t=King%20Jouet%20-%20Achat%2FVente%20de%20jeux%20et%20jouets%20en%20ligne%20-%20Jeu%20pour%20enfant%20et%20famille&ex=&dt=888&pvt=n&cvars=%7B%221%22%3A%5B%22pageType%22%2C%22Homepage%22%5D%2C%225%22%3A%5B%22layout%22%2C%22desktop%22%5D%2C%226%22%3A%5B%22pageUrl%22%2C%22https%3A%2F%2Fwww.king-jouet.com%2F%22%5D%7D&cvarp=%7B%221%22%3A%5B%22",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://static.hj.contentsquare.net/c/hotjar-6575762.js",
+   "type": "script"
+  },
+  {
+   "url": "https://static.iadvize.com/livechat/9.8.2/dataLayerObserver.chunk.js",
+   "type": "script"
+  },
+  {
+   "url": "https://static.iadvize.com/livechat/9.8.2/registerRecordTransaction.chunk.js",
+   "type": "script"
+  },
+  {
+   "url": "https://static.iadvize.com/livechat/9.8.2/light-mode.chunk.js",
+   "type": "script"
+  },
+  {
+   "url": "https://via.batch.com/manifest.json",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/DDfN88ER.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/iTwBe6eX.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/BTk3IcXx.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/base-kj-icon.BRDxCFlS.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.king-jouet.com/_nuxt/navigation-panel.exITU7XN.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://bat.bing.net/actionp/0?ti=5025233&tm=gtm002&Ver=2&mid=19a0c541-2f84-4fa5-92cc-effea30e7f5c&bo=1&evt=consent&src=default&cdb=AQAQ&asc=D",
+   "type": "ping"
+  },
+  {
+   "url": "https://geo.captcha-delivery.com/captcha/?initialCid=AHrlqAAAAAMAumAnOud5Z0EAuXfKuA==&hash=ADA861867FF4DF1C2866CD44C68377&t=fe&s=10454&referer=https%3A%2F%2Fwww.king-jouet.com%2F&e=39389fd5ca8f3ce900a3e60884007829189f1124c06959fdffcb16a1d73725c830bb11f8e6608a0df18ba168632e3361&cid=~kbpco5oSDcl4p3_rkWqhZT4iSyb8QawDi~a6~xJN59C~ywKjvgZKiXar1nW244KGIbHbnzgnZb0dxvOrkKGsSpCN7CflK_nm6CoHibfs2bDuoWnt6rp__",
+   "type": "sub_frame"
+  },
+  {
+   "url": "https://www.king-jouet.com/api/cart",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://analytics.tiktok.com/i18n/pixel/static/identify_f7846436.js",
+   "type": "script"
+  },
+  {
+   "url": "https://analytics-ipv6.tiktokw.us/ipv6/enrich_ipv6",
+   "type": "ping"
+  },
+  {
+   "url": "https://analytics.tiktok.com/api/v2/pixel",
+   "type": "ping"
+  },
+  {
+   "url": "https://analytics.tiktok.com/api/v2/pixel",
+   "type": "ping"
+  },
+  {
+   "url": "https://api.iadvize.com/collector/ha/live/events",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://halc.iadvize.com/api/website/8636/visitor-context",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://api.iadvize.com/collector/ha/live/events",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.king-jouet.com/api/commerce/marketing/items",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://via.batch.com/2.3.0/sdk.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://c.contentsquare.net/api-errors?v=15.288.1&pid=4858&pn=1&sn=1&uu=cdadc172-1838-a74c-f5f2-ce2af1811245&happid=2454394392&t=King%20Jouet%20-%20Achat%2FVente%20de%20jeux%20et%20jouets%20en%20ligne%20-%20Jeu%20pour%20enfant%20et%20famille&fvt=1796913841387&fvurl=https%3A%2F%2Fwww.king-jouet.com%2F&url=https%3A%2F%2Fwww.king-jouet.com%2F&sw=800&sh=600&cvt=1796913841393&cvarp=%7B%221%22%3A%5B%22p",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://via.batch.com/2.3.0/native.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://ws.batch.com/web/2.3.0/ev/83A8ED9DB2C148A9AB7CC592625E3A15",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://ws.batch.com/web/2.3.0/ev/83A8ED9DB2C148A9AB7CC592625E3A15",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://c.contentsquare.net/api-errors?v=15.288.1&pid=4858&pn=1&sn=1&uu=cdadc172-1838-a74c-f5f2-ce2af1811245&happid=2454394392&t=King%20Jouet%20-%20Achat%2FVente%20de%20jeux%20et%20jouets%20en%20ligne%20-%20Jeu%20pour%20enfant%20et%20famille&fvt=1796913841387&fvurl=https%3A%2F%2Fwww.king-jouet.com%2F&url=https%3A%2F%2Fwww.king-jouet.com%2F&sw=800&sh=600&cvt=1796913841393&cvarp=%7B%221%22%3A%5B%22p",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://static.captcha-delivery.com/captcha/assets/tpl/6dc485c0c428c35b53577b146dc6f9179f55ef9ad41b327a2a179998839364bf/index.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://static.captcha-delivery.com/common/fonts/roboto/font-face.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://static.captcha-delivery.com/captcha/assets/set/9511fd971a097d2113950b998a14f87287f0dbfb/logo.png?update_cache=-8195360114969568159",
+   "type": "image"
+  },
+  {
+   "url": "https://analytics.tiktok.com/api/v2/pixel/act",
+   "type": "ping"
+  },
+  {
+   "url": "https://static.captcha-delivery.com/common/fonts/roboto/roboto.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://static.captcha-delivery.com/common/fonts/roboto/roboto.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://bat.bing.net/action/0?ti=5025233&tm=gtm002&Ver=2&mid=19a0c541-2f84-4fa5-92cc-effea30e7f5c&bo=2&pi=918639831&lg=fr-FR&sw=800&sh=600&sc=24&nwd=1&tl=King%20Jouet%20-%20Achat%2FVente%20de%20jeux%20et%20jouets%20en%20ligne%20-%20Jeu%20pour%20enfant%20et%20famille&p=https%3A%2F%2Fwww.king-jouet.com%2F&r=&lt=2333&evt=pageLoad&sv=2&asc=D&cdb=AQAQ&rn=811865",
+   "type": "image"
+  },
+  {
+   "url": "https://www.king-jouet.com/favicon-32x32.png",
+   "type": "image"
+  },
+  {
+   "url": "https://rum-collector-2.pingdom.net/img/beacon.gif?id=689461ef5c6a700012000905&sAW=800&sAH=600&bIW=1366&bIH=900&pD=24&dPR=1&or=portrait-primary&nT=0&rC=0&nS=0&cS=53&cE=77&dLE=53&dLS=4&fS=2&hS=53&rE=-1&rS=-1&reS=77&resS=107&resE=137&uEE=-1&uES=-1&dL=137&dI=194&dCLES=461&dCLEE=461&dC=2332&lES=2332&lEE=2333&s=nt&title=King%20Jouet%20-%20Achat%2FVente%20de%20jeux%20et%20jouets%20en%20ligne%20-%20Jeu%2",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://metrics.king-jouet.com/g/collect?tid=G-ZP5PM32JWK&v=2&ep.aw_da=0&gtm=45he6c81v875864630z871298979za20kzb71298979zd71298979xf3xg2&_p=1796913839737&gcs=G100&gcd=13p3pPp2p5l1&npa=1&dma_cps=-&dma=1&tcfd=1000h&gdid=dMTc4Zm&ecid=1043646855&_eu=AAAAAGA&_fplc=0&are=1&cid=15159436.1796913842&ec_mode=c&frm=0&pscdl=denied&rcb=3&sr=800x600&uaa=arm&uab=64&uafvl=Chromium%3B143.0.7499.146%7CNot%2520A(Bra",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://ade.googlesyndication.com/ddm/activity/src=13892198;type=global;cat=kj_gl0;rcb=14;ord=9671537196677;npa=1;gdid=dMTc4Zm;uaa=arm;uab=64;uafvl=Chromium%3B143.0.7499.146%7CNot%2520A(Brand%3B24.0.0.0;uamb=0;uam=;uap=macOS;uapv=27.2.1;uaw=0;pscdl=denied;frm=0;_tu=KFA;gtm=45fe6c81v9190692958z871298979za20gzb71298979zd71298979xeaxf1;gcs=G100;gcd=13p3p3p2p5l1;dma_cps=-;dma=1;dc_fmt=8;tcfd=1000h;tag",
+   "type": "image"
+  },
+  {
+   "url": "https://metrics.king-jouet.com/g/collect?tid=G-ZP5PM32JWK&v=2&ep.aw_da=0&gtm=45he6c81v875864630z871298979za20kzb71298979zd71298979xf3xg2&_p=1796913839737&gcs=G100&gcd=13p3pPp2p5l1&npa=1&dma_cps=-&dma=1&tcfd=1000h&gdid=dMTc4Zm&ecid=1043646855&_eu=AAAAAGA&_fplc=0&are=1&cid=15159436.1796913842&ec_mode=c&frm=0&pscdl=denied&rcb=3&sr=800x600&uaa=arm&uab=64&uafvl=Chromium%3B143.0.7499.146%7CNot%2520A(Bra",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://analytics.tiktok.com/api/v2/pixel",
+   "type": "ping"
+  }
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "id": "credit-agricole.fr",
+ "url": "https://www.credit-agricole.fr/",
+ "finalUrl": "https://www.credit-agricole.fr/",
+ "status": 200,
+ "title": "Banque & Assurances - Crédit Agricole",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://www.credit-agricole.fr/",
+   "type": "main_frame"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-part.min.0c31eee9b01f0e84237f84a80e68d03c.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibStoreLocatorT33Part.min.e63384dd8ea31a900c2fc0c9c67b68f3.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibStoreLocatorT34Part.min.f8de07734e999021f1e94e58d67d7e3e.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibBoutonVertPart.min.d41d8cd98f00b204e9800998ecf8427e.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibMarcheSpeBanquePriveePart.min.acdd2e81de07b6ff4fb6eb410189a9a8.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/clientlibs/granite/jquery.min.3fa47a8976d292401e5e89639c528426.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/clientlibs/granite/utils.min.92dfced096519807663ae4cf894d79f2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/clientlibs/granite/jquery/granite.min.f9fccbe1ad2b43c0698e504caf1a9c31.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-bootstrap-jquery.min.8c92340db53ec01f2d38af1ba3a945f8.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-jquery.min.bc9933f301aab450f9455035ae7c884d.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/ca/npc/components/content/checklist/clientlib.min.03ce14b7059f6d7cb1c201a465f04ccb.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibLocation.min.a7a80a9c4b9226486f2af7bc8ade487e.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibHeader.min.e79ef6c6438949a18bffced6a92aea43.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc/clientlibs/npc/tagcommander/sync/tc_PortailClientCreditAgricole_1.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc/cloudsettings.kernel.js/conf/ca/settings/cloudsettings/default/contexthub",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibLancerParcoursForAll.min.900c4ca54f3bee766b140e711ccdcdfd.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/autre/images/NPC-logo_Agir_chaque_jour_CA_H_Desktop-1.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/autre/images/CA_Logo_seul-1.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-jquery-additional.min.cfe53dfc4c74390532488aafcc223a45.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-megaMenu.min.761d44e20b34d308342f5bbf78248ec9.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/libs/granite/csrf/token.json",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.credit-agricole.fr/conf/ca/settings/wcm/segments/commun.seg.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/conf/ca/settings/wcm/segments/national.seg.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/conf/ca/settings/wcm/segments/commun.seg.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/conf/ca/settings/wcm/segments/national.seg.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/autre/ZAC_2_320X210_SOCIETARIAT.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/personnalisation/pushcom-part-bp-per-assurance.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibPerf.min.1f333db530b94a8b320e26f982e66bbd.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/ca/commun/components/clientlibMessages.min.ff4f178a3a42d9f9d3f2537569a7610d.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibIhmLight.min.1bbaf9b0b489b7be5165e38576bb0382.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc/clientlibs/fd/af/aemformcontainer/third-party/iframeResizer/js/iframeResizer.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibModal.min.871a57e91f70b67f0bfd285e36cf2169.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-common.min.2f54801e914c28f0b55a7fe9e039b138.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/ca/npc/components/content/bandeau-hero/clientlib-tracking.min.e944d7bc785e663107e4d54c1b1b1fed.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/ca/npc/components/content/animation-commerciale-v2/clientlib-tracking.min.b750bb61d8267b7e03152d2264950fd8.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibStoreLocatorT33Horaires.min.82e04d79c8090269625e0f2746770040.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/ca/npc/components/content/mon-agence-v2/clientlib.min.37560f2546c63f2a7e1b8ed4253493cd.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/ca/npc/components/content/liste-vignettes/liste-vignettes-template/clientlib.min.3c5169a092002236ecc98eedee329e5e.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-carousel.min.2c43f0d62128847e4aaa5cff0deb597d.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-general-enquire.min.3092e54883bc10d5a67a98f83949539c.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/clientlibs/social/thirdparty/underscore.min.41cbb4dce16a64ff6047eb8b427baa57.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-npc-components.min.3f4f14be576108853dfafcd60fe4c585.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibPageProduit.min.d70b9a47b6dadcb81fc4cc9eb8728693.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibDateUtils.min.dcefb5f16fe203ef0efe21d9cfbf37bc.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlibBoutonVertGeneralVitrine.min.8abb712f0583b75c3aba7aaa24496522.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/personnalisation/zac-part-bp-per-assurance.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/ZAC-Disney.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/zac/zac-nhj-fnac.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/zac/mon-energie-zac.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/homepage/hp-part/engagements_01.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/homepage/hp-part/engagements_02.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/homepage/hp-part/engagements_03.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/component/Google_Play_Store_badge_FR.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/component/App_Store_Badge_FR.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/autre/images/LogoCAblanc.svg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc/clientlibs/npc/tagcommander/sync/tc_PortailClientCreditAgricole_2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc/clientlibs/npc/tagcommander/sync/tc_PortailClientCreditAgricole_4.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/opensans/OpenSans-Regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/opensans/OpenSans-Regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/npcicons-crunchy/npcicons-crunchy-r2604.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/opensans/OpenSans-SemiBold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/montserrat/Montserrat-Bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/npcicons-crunchy/npcicons-crunchy-r2604.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/montserrat/Montserrat-Bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/opensans/OpenSans-SemiBold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/personnalisation/hero-fete-fin-annee.jpeg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/hero/hero-marceline.jpg",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/homepage/hp-part/Societariat_NAT_CR.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/homepage/hp-part/Reg_engagements.png",
+   "type": "image"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/montserrat/Montserrat-SemiBold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/opensans/OpenSans-Bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/montserrat/Montserrat-SemiBold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/etc.clientlibs/settings/wcm/designs/ca/npc/clientlib-resources/resources/fonts/opensans/OpenSans-Bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/master/public/commun/images/homepage/hp-part/2024/national/Nat_App_Ca.png",
+   "type": "image"
+  },
+  {
+   "url": "https://cdn.tagcommander.com/3315/tc_CreditAgricoleCRSitemaitre_6.js",
+   "type": "script"
+  },
+  {
+   "url": "https://apps.bazaarvoice.com/deployments/pacifica/main_site/production/fr_FR/bv.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/undefined",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://catcdn.credit-agricole.fr/privacy/3315/privacy_v2_87.js",
+   "type": "script"
+  },
+  {
+   "url": "https://catc.credit-agricole.fr/trust/privacy-consent?tc_do_not_track=true&site=3315",
+   "type": "ping"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/dam/assetsca/npc/logos/logo_ca.png",
+   "type": "image"
+  },
+  {
+   "url": "https://credit-agricole.inbenta.com/jsonp/inbenta-1.0.0.js",
+   "type": "script"
+  },
+  {
+   "url": "https://botcli.credit-agricole.fr/front/npc-mbot-launcher.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/content/ca/national/npc/fr/ca.webmanifest",
+   "type": "other"
+  },
+  {
+   "url": "https://www.credit-agricole.fr/favicon.ico",
+   "type": "image"
+  },
+  {
+   "url": "https://credit-agricole.inbenta.com/dist/inbenta.js",
+   "type": "script"
+  }
+ ]
+}

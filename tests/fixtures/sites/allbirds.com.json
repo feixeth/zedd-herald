@@ -1,0 +1,1965 @@
+{
+ "id": "allbirds.com",
+ "url": "https://www.allbirds.com/",
+ "finalUrl": "https://www.allbirds.com/",
+ "status": 200,
+ "title": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
+ "capturedAt": "2026-12-10",
+ "browser": "Chrome/143.0.7499.146",
+ "protocol": "profil vierge, sans interaction ni consentement, 12 s après DOMContentLoaded",
+ "requests": [
+  {
+   "url": "https://www.allbirds.com/",
+   "type": "main_frame",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/theme.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/ab-quick-add.css?v=180974683392366469711792778636",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/portable-wallets/latest/accelerated-checkout-backwards-compat.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/theme2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/ScrollTrigger.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/iterable.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/analytics-data.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/wunderkind-api.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-amplitude-experiment.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/validator.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/vue.esm-bundler.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-product-section-visibility.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-recently-viewed.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/cookies.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/_commonjsHelpers.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/loader.init-shop-cart-sync.en.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/global-banner.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/keyboard.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/navigation.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/autoplay.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/effect-fade.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-sticky-scroll-behavior.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/swiper.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/base-section.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/swiper-core.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/create-element-if-not-defined.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/effect-virtual-transition-end.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-scroll-jack-section.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/animations.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/header.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-focus-management.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-scroll-lock.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-viewport-size.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/returns-insurance.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/item-cart-properties.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/cart-drawer-section.perf1.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/pagination.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/classes-to-selector.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/icon-svg.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/currency.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-safe-navigation.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/cart-drawer-section.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/post-atc-modal-section.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-post-atc-modal.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/25Q4_Holiday_Site_Homepage_Hero_Group_Desktop_16x9_V2.jpg?v=1764615196&width=2560",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/25Q4_Holiday_Site_Homepage_Hero_Group_Mobile_9x16_V2.jpg?v=1764615195&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/full-bleed-hero.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/scrollbar.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-video.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/category-row.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/standard-product-carousel.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-master-product-card.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/3x-promo-tiles.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/footer.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geofencing2.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/use-modal.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geofencing.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/ab-quick-add.js?v=166828410069460832911792547895",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/storefront/standard-actions.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/apps/load/v1/m",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/apps/load/v1/r",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "ping"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "ping"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12364_26Q1_Cruiser-Slip-On-Canvas-Warm-White-Natural-White_PDP_LEFT_9273769a-0a6f-47f4-a002-6d308f1f3e0e.png?v=1768946967&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12451_26Q1_Cruiser-Slip-On-Blizzard-Blizzard-Sole_PDP_LEFT_6b76e0cd-df5b-4ddc-bb7e-b354f44bbd8a.png?v=1768947332&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12622_26Q1_Runner-NZ-Slip-On-Mushroom-Mushroom_PDP_LEFT_f22365dc-8298-40c8-a456-acf947b20a90.png?v=1768951496&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/1104/4168/files/jsEncrypt.js?v=1756910700",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/ab-carousel-wheel.js?v=150288950629158605871792547992",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/checkouts/internal/preloads.js?locale=en-FR&default_configuration_id=2737373264",
+   "type": "script"
+  },
+  {
+   "url": "https://shop.app/checkouts/internal/preloads.js?locale=en-FR&default_configuration_id=2737373264&shop_id=11044168",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/storefront/assets/storefront/load_feature-ed94c51f.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/storefront/assets/shopify_pay/storefront-ca187c03.js?v=20250812",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/storefront/assets/storefront/origin_trials-6af5f5e9.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/privacy-banner/privacy-banner.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/storefront/assets/storefront/remote_product_tracking-d2445be4.js",
+   "type": "script"
+  },
+  {
+   "url": "https://khmms.allbirds.com/allbirds/load",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/perf-kit/shopify-perf-kit-3.17.1.min.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12386_26Q1_Runner-NZ-Slip-On-Anthracite-Dark-Anthr-Sole_PDP_LEFT_7ec4ff21-9ae4-4f0f-9a3c-e813a8404674.png?v=1768951351&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://cdn.shopify.com/static/images/flags/fr.svg?width=150",
+   "type": "image"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtm.js?id=GTM-TH8KRSBJ",
+   "type": "script"
+  },
+  {
+   "url": "https://www.clarity.ms/tag/yrlg0i3snv?ref=shopify",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/v/2.322167/main.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/frontendInjection.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/wpm/b1206c12aw818ec74ap25f9d6b8m89f52201m.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/storefront/assets/shop_events_listener-819172a8.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geograph-regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geograph-medium.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geograph-regular.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geograph-medium.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/akkurat-mono.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geograph-bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/self-modern_regular_web.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/26Q2_CanvasCruiser_Site_Homepage_CategoryRow-01_Desktop-Mobile_2x3_01.jpg?v=1774645561&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/26Q2_CanvasCruiser_Site_Homepage_CategoryRow-01_Desktop-Mobile_2x3_04.jpg?v=1774645561&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/26Q2_CanvasCruiser_Site_Homepage_CategoryRow-01_Desktop-Mobile_2x3_03.jpg?v=1774645561&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/26Q2_CanvasCruiser_Site_Homepage_CategoryRow-01_Desktop-Mobile_2x3_02.jpg?v=1774645561&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/26Q1_Terralux_Collections-TilePromo-4Grid-1x1_AssetName_Desktop_2x3_02_f21a1dc1-4f9e-41d4-91bf-d20e262540ec.jpg?v=1793128596&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/Men_s_Cruiser_-_Shadow_Blue_Natural_White_Sole_-A12856M110_PROMO_TILE.jpg?v=1793129044&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/Women_s_Wool_Cruiser_Waterproof_-_Natural_Black_Natural_Black_Sole_-A11779W090_MOBILE_BANNER.jpg?v=1793820550&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/akkurat-mono.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/geograph-bold.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/t/4159/assets/self-modern_regular_web.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/consent-tracking-api/v1.0/consent-tracking-api.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/client.init-shop-cart-sync_UPsQUopj.en.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.document_DMcRsBXN.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.window_CAbVMZox.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.init_CDxPKraB.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.register_ByoCu61X.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.networkErrorMessages_Du380vAr.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/client.shop-cart-sync_B4_sSXUF.en.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.defineInitFunction_DyjeAYT_.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.casing_U_9x-Om3.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.v4_C3N_0s0v.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.utils_DutSSBUO.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.useUserRecognitionSignal_DuqHBBBf.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.storage_n5jjEbMM.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.hooks_llwQApgX.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.authorize_DINGMyE5.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.useEventListener_CuzH5KV0.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.shopify.com/shopifycloud/shop-js/modules/v2/chunk.validators_BbO3UEjF.esm.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/api/unstable/graphql.json",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shop.app/pay/session?v=1",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/web-pixel-1039007824@563e0053ed5256caadf8f5b3d1a9fcec/sandbox/worker.modern.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/app/web-pixel-690716752@7ae63d00911d5ee26809bf1e3232d852/sandbox/modern/",
+   "type": "sub_frame"
+  },
+  {
+   "url": "https://www.allbirds.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/custom/web-pixel-17367120@20/sandbox/modern/",
+   "type": "sub_frame"
+  },
+  {
+   "url": "https://www.allbirds.com/web-pixels@1206c12aw818ec74ap25f9d6b8m89f52201/custom/web-pixel-101548112@2/sandbox/modern/",
+   "type": "sub_frame"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "ping"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/197-2bcb6e7c.js",
+   "type": "script"
+  },
+  {
+   "url": "https://scripts.clarity.ms/0.8.78/clarity-extended.js",
+   "type": "script"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/manifest.json",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/wpm/s1206c12aw818ec74ap25f9d6b8m89f52201m.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-cdn.getredo.com/widgets/autocheck/?storeUrl=weareallbirds.myshopify.com&language=en&country=FR&foreign_currency=EUR&currency_exchange_rate=0.93634156",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-cdn.getredo.com/widgets/autocheck/?storeUrl=weareallbirds.myshopify.com&language=en&country=FR&foreign_currency=EUR&currency_exchange_rate=0.93634156",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/wpm/s1206c12aw818ec74ap25f9d6b8m89f52201m.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/wpm/s1206c12aw818ec74ap25f9d6b8m89f52201m.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/wpm/s1206c12aw818ec74ap25f9d6b8m89f52201m.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/shopify_pay/accelerated_checkout",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/web-pixels/strict/app/web-pixel-1039007824@563e0053ed5256caadf8f5b3d1a9fcec.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=AW-786649265&cx=c&gtm=4e6c90h2",
+   "type": "script"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=AW-736740096&cx=c&gtm=4e6c90h2",
+   "type": "script"
+  },
+  {
+   "url": "https://www.clarity.ms/tag/shopify/yrlg0i3snv",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-gtm-suite.getelevar.com/configs/f36f1dd17dff728b044638bc4ad9f1579fa7cda1/config.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/services/login_with_shop/buyer/callback?analytics_trace_id=45ea18fe-ed7d-4128-9921-a9bad177884a&target_origin=https%3A%2F%2Fwww.allbirds.com&token=S1pWZ3dTWGtjeExNQXc2YTRPN2phRW1BeEt4SldIek15ZC9DZ1R6YmoreUxGUHJyNGpNSTZ4aU1vdEUrOVhlbDdGcG1jTW5sVHFNck5lYWY5Q3Mrc0xyZnJyYTB0MDZSK3daamxEbnpUdEhWWTBDem9kUTVqSWZxeWdTM0JxS1JUR1VuZGc1bHBoOFBRYkhkYkRqcmp4RHFTQlhtenptWGJ0bFYvNHFzMDA1",
+   "type": "sub_frame",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-gtm-suite.getelevar.com/configs/f36f1dd17dff728b044638bc4ad9f1579fa7cda1/config.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/index-Dtw1gOXs.js",
+   "type": "script"
+  },
+  {
+   "url": "https://r.clarity.ms/collect",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-preload-helper-C61NhrL_.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-merchant-entrypoint-C5soBIkC.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-client-C9ltheis.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-react-DKglMAG8.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-react-dom-B-pyP_Gb.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-App-BVcWAv9s.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-react-sdWr7MNx.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-config-C5hsoScO.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-constants-DOwUWSqc.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-locale-resolution-BR7FLoQv.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-use-i18n-diagnostics-CXMVhLNJ.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-i18n-diagnostics-BcHyXMfp.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-cart-service-KBBm0App.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-embed-navigation-DISUq9A1.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-wix-commerce-relay-BugQggOd.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-i18n-DbzOB7ss.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-i18next-Cb5Ptlmo.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-i18nInstance-C7bBA1jU.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-Consumer-DwbyskiZ.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-gtm-suite.getelevar.com/getelevar/3.41.0/dl-web-pixel.js",
+   "type": "script"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/logs",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/styles-CViHzXOT.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-overlay-Cpmr4E-Z.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-loading-Q0DXVQlq.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-connection-factories-D8Nt1IJP.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-regex-gPMH8iHK.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-loading-content-CazkzO6M.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/a/msba/api/config/read?clientId=668bd24e-e45c-4d92-b8a1-c01108a9e06f&lang=en-US&countryCode=FR&currencyCode=EUR&mkt=en-FR&clientInformation=%7B%22userAgentInformation%22%3A%7B%22schemaVersion%22%3A%221.0%22%2C%22deviceName%22%3A%22Macintosh%22%2C%22deviceVendor%22%3A%22Apple%22%2C%22deviceType%22%3A%22desktop%22%2C%22browserName%22%3A%22Chrome+Headless%22%2C%22browserVersi",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/ccm/collect?rcb=6&frm=0&apvc=1&tid=AW-736740096&en=page_view&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=1&gdid=dN2ZkMj&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcs=G100&gcd=13p3pPp2p5l1&dma_cps=-&dma=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124706729~124706737",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://pagead2.googlesyndication.com/ccm/collect?rcb=9&frm=0&apvc=0&tid=AW-786649265&en=page_view&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=1&gdid=dN2ZkMj&gtm=45be6c90h2v9178900034za20ozb9172543962zd9172543962xecxf1&gcs=G100&gcd=13p3pPp2p5l1&dma_cps=-&dma=1&tag_exp=115938465~115938468~119404697~120213116~120385423~124664542~124706729",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://otlp-http-production.shopifysvc.com/v1/metrics",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/5168-23142e20.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/4479-494ff6ad.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/8107-167d95f8.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/1902-45698e61.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/4339-2a3eef5f.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/5273-424432c3.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/7586-a75ff9be.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/6745-62b9cd27.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-cdn.getredo.com/widgets/fees/?storeUrl=weareallbirds.myshopify.com",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-cdn.getredo.com/widgets/fees/?storeUrl=weareallbirds.myshopify.com",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://khmms.allbirds.com/eat/core",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/a/elevar/static/configs/f36f1dd17dff728b044638bc4ad9f1579fa7cda1/config.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/api/collect",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A11559_25Q3_Cruiser_Dark_Navy_Blizzard_PDP_LEFT-2000x2000_9f5ba943-6b25-4f75-9c74-edd67a6a0aa7.png?v=1751900449&width=300",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12488_26Q1_Runner-NZ-Slip-On-Dark-Navy-Dark-Navy_PDP_LEFT_76a29c75-099f-4514-86f6-f484a4d8d71f.png?v=1769559971&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://cdn.attn.tv/allbirds/dtag.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12852_26Q1_Cruiser-Canvas-Sea-Spray-Natural-White-Sole_PDP_LEFT_55c168b7-1ef8-43d8-8516-aa8a1a0c633f.png?v=1771027545&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A12488_26Q1_Runner-NZ-Slip-On-Dark-Navy-Dark-Navy_PDP_LEFT.png?v=1769559941&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/A11559_25Q3_Cruiser_Dark_Navy_Blizzard_PDP_LEFT-2000x2000_9f5ba943-6b25-4f75-9c74-edd67a6a0aa7.png?v=1751900449&width=1024",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/8604-0b31b13f.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/4157-3d6c9095.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/2825-78104bab.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/2225-153e10cf.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/9600-0ae11500.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/20-8a6b32dc.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/2948-1aa6ebb6.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/8889-5fe821ce.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/1627-645c58ec.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/9952-b17df329.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/289-cbbad156.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/5558-eff27e6d.js",
+   "type": "script"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/343-5d930d2f.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.json",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://r.clarity.ms/collect",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://allbirds.attn.tv/d?attn_vid=2f5486d93200423c94cb43cbd1d74cb8",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/a/elevar/static/getelevar/3.41.0/dl-app-embed-block.js",
+   "type": "script"
+  },
+  {
+   "url": "https://adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net/assets/chunk-chat-DlAV6yxD.js",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.attn.tv/growth-tag-assets/client-configs/SZj.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/a/msba/api/v1/init?canvas=Storefront&clientId=668bd24e-e45c-4d92-b8a1-c01108a9e06f&lang=en-US&countryCode=FR&currencyCode=EUR&mkt=en-FR&clientInformation=%7B%22userAgentInformation%22%3A%7B%22schemaVersion%22%3A%221.0%22%2C%22deviceName%22%3A%22Macintosh%22%2C%22deviceVendor%22%3A%22Apple%22%2C%22deviceType%22%3A%22desktop%22%2C%22browserName%22%3A%22Chrome+Headless%22%2C%",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/8803-a115bc9f.css",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://shopify-extension.getredo.com/8803-cfa3d3e6.js",
+   "type": "script"
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.allbirds.com/cart/update.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtm.js?id=GTM-WWZFMZRX",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cart/update.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/api/v1/action?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6InNrMSIsInR5cCI6IkpXVCJ9.eyJhZGlkIjoid2VhcmVhbGxiaXJkcy5teXNob3BpZnkuY29tIiwic2lkIjoiYWY2Mzk5MGEtYjViZi00MjE0LThjNWItNjVkZGFhMThjMDljIiwiaXNUZXN0aW5nIjoiRmFsc2UiLCJvcmNoUGF0aCI6InJldGFpbCIsImV4cCI6MTc5NzAwMDMyNCwiaXNzIjoiQWRzQUlBZ2VudHMiLCJhdWQiOiJBZHNBSUFnZW50cyJ9.NBWmK2J-C7M-5dCBS-6yhkGfhOav",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://allbirds.attn.tv/unrenderedCreative?v=2026.12.4&r=&id=2f5486d93200423c94cb43cbd1d74cb8&pv=1&l=https%3A%2F%2Fwww.allbirds.com%2F&w=1366&h=900&ss_ref=ORGANIC&ses=3ecebfd676fc4cdea09023d90686d7d9&f=3",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/.well-known/shopify/monorail/unstable/produce_batch",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://cdn.cookielaw.org/consent/undefined/OtAutoBlock.js",
+   "type": "script"
+  },
+  {
+   "url": "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap",
+   "type": "stylesheet"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.json",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/api/v1/telemetry",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/api/v1/telemetry",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://id-shop.govx.com/app/weareallbirds.myshopify.com/govx.js?shop=weareallbirds.myshopify.com",
+   "type": "script"
+  },
+  {
+   "url": "https://cdn.attn.tv/allbirds/dtag.js?shop=weareallbirds.myshopify.com",
+   "type": "script"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5ynghnQ.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5ynghnQ.woff2",
+   "type": "font"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=AW-935878905&cx=c&gtm=4e6c81",
+   "type": "script"
+  },
+  {
+   "url": "https://utt.impactcdn.com/A2840043-f763-41d9-b989-637b09feea141.js",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shop/files/favicon.png?v=1719584207",
+   "type": "image"
+  },
+  {
+   "url": "https://weareallbirds.myshopify.com/api/2026-07/graphql.json",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://weareallbirds.myshopify.com/api/2026-07/graphql.json",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/products/free-unlimited-return-valid-in-us.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/products/package-protection-valid-in-us.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/products/free-returns-coverage.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/polyfills.C0213e3O.js",
+   "type": "other"
+  },
+  {
+   "url": "https://allbirds.pxf.io/xc/2871871/1080123/13831",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://khmms.allbirds.com/sst-ev",
+   "type": "ping"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://shopify-cdn.getredo.com/widgets/autocheck/?storeUrl=weareallbirds.myshopify.com&fresh=af9ebecd-a723-4a34-b02d-cb2232f02c7f&language=en&country=FR&foreign_currency=EUR&currency_exchange_rate=0.93634156",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://shopify-cdn.getredo.com/widgets/autocheck/?storeUrl=weareallbirds.myshopify.com&fresh=af9ebecd-a723-4a34-b02d-cb2232f02c7f&language=en&country=FR&foreign_currency=EUR&currency_exchange_rate=0.93634156",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/app.CFkSqB-h.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/630ba094.Cjcd8Vxm.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4509beb0.CkjdS6hw.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.js",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/736740096/?random=1796913926018&cv=11&fst=1796913926018&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124706729~124706737&rcb=6&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/736740096/?random=1796913926018&cv=11&fst=1796913926018&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124706729~124706737&rcb=6&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0&uaa=arm&uab=64&uafvl=C",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/786649265/?random=1796913926027&cv=11&fst=1796913926027&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9178900034za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938468~119404697~120213116~120385423~124664542~124706729~124706737&rcb=9&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/786649265/?random=1796913926027&cv=11&fst=1796913926027&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9178900034za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938468~119404697~120213116~120385423~124664542~124706729~124706737&rcb=9&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0&uaa=arm&uab=",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=1&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&tid=AW-736740096&en=consent_update&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&gdid=dN2ZkMj.dYWJhMj&gcu=1&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcs=G111&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/935878905/?random=1796913925510&cv=11&fst=1796913925510&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/935878905/?random=1796913925510&cv=11&fst=1796913925510&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/935878905/?random=1796913925510&cv=11&fst=1796913925510&fmt=8&bg=ffffff&guid=ON&async=1&gtm=45be6c81v868568392z89239844807za20gzb9239844807zd9239844807xeaxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A%20",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=8&frm=0&apvc=0&ae=g&auid=1090895084.1796913926&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&en=page_view&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&ep.ads_data_redaction=0&gdid=dN2ZkMj.dYWJhMj&gtm=45He6c81v9239844807za200zd9239844807xeaxf1&gcs=G111&gcd=13t3t3t2t5l1&dma_c",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=1090895084.1796913926&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&tid=AW-935878905&en=page_view&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&did=dYWJhMj&gdid=dYWJhMj.dN2ZkMj&_tu=CA&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcs=G111&gcd=",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&ae=g&auid=1090895084.1796913926&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&tid=AW-935878905&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&ep.ecomm_pagetype=home&did=dYWJhMj&gdid=dYWJhMj.dN2ZkMj&gtm=45be6c81v868568392z89239844807za20gzb9239844807zd9239844807",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cart.json",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.google.com/pagead/1p-user-list/736740096/?random=1796913926018&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124706729~124706737&rcb=6&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0&uaa=arm&uab=64&uafvl=",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.fr/pagead/1p-user-list/736740096/?random=1796913926018&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115616985~115938465~115938468~120213116~120385423~124706729~124706737&rcb=6&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0&uaa=arm&uab=64&uafvl=C",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6a2fc6d6.Q4PSEhUP.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.google.com/pagead/1p-user-list/786649265/?random=1796913926027&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9178900034za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938468~119404697~120213116~120385423~124664542~124706729~124706737&rcb=9&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0&uaa=arm&uab",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.fr/pagead/1p-user-list/786649265/?random=1796913926027&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c90h2v9178900034za20ozb9172543962zd9172543962xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938468~119404697~120213116~120385423~124664542~124706729~124706737&rcb=9&frm=0&gdid=dN2ZkMj.dYWJhMj&hn=www.googleadservices.com&npa=0&uaa=arm&uab=",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.com/pagead/1p-user-list/935878905/?random=1796913925510&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.fr/pagead/1p-user-list/935878905/?random=1796913925510&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/f025431a.XKyaHtl9.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.google.fr/pagead/1p-user-list/935878905/?random=1796913925510&cv=11&fst=1796911200000&fmt=3&bg=ffffff&guid=ON&async=1&gtm=45be6c81v868568392z89239844807za20gzb9239844807zd9239844807xeaxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6ec9a0fa.Cuz75uaI.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/164ad2e3.PfXsCdFZ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/918d9927.BcQfXboz.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7bebfc62.CZdjgn7W.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d7e1a0c4.BtSukhmo.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e537bcbb.B3gEeqKI.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/061e3c3e.DpDWXiWn.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e7b7b3c8.DVorlWda.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c365963c.CsHOdHVW.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/fb3b4968.CoyvIzQV.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7d6bf786.CH9EJecZ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/b6a849cb.B8o2HNXN.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/8198a80e.D5htb05S.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7116f0eb.CwOmAEl_.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/55432860.jH7TwNBe.js",
+   "type": "other"
+  },
+  {
+   "url": "https://r.clarity.ms/collect",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/586c71dd.78NONsn-.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/fed1e52e.DKbgasZ4.js",
+   "type": "other"
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/sessiondata/setSessionData?domain=www.allbirds.com&cartId=5b493e4e5442f26fc20df122ac27dadf&currency=EUR&country=FR&userAgentInformation=%7B%22schemaVersion%22%3A%221.0%22%2C%22deviceName%22%3A%22Macintosh%22%2C%22deviceVendor%22%3A%22Apple%22%2C%22deviceType%22%3A%22desktop%22%2C%22browserName%22%3A%22Chrome+Headless%22%2C%22browserVersio",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/sessiondata/setSessionData?domain=www.allbirds.com&cartId=5b493e4e5442f26fc20df122ac27dadf&currency=EUR&country=FR&userAgentInformation=%7B%22schemaVersion%22%3A%221.0%22%2C%22deviceName%22%3A%22Macintosh%22%2C%22deviceVendor%22%3A%22Apple%22%2C%22deviceType%22%3A%22desktop%22%2C%22browserName%22%3A%22Chrome+Headless%22%2C%22browserVersio",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/api/v1/action?jwt=eyJhbGciOiJIUzI1NiIsImtpZCI6InNrMSIsInR5cCI6IkpXVCJ9.eyJhZGlkIjoid2VhcmVhbGxiaXJkcy5teXNob3BpZnkuY29tIiwic2lkIjoiYWY2Mzk5MGEtYjViZi00MjE0LThjNWItNjVkZGFhMThjMDljIiwiaXNUZXN0aW5nIjoiRmFsc2UiLCJvcmNoUGF0aCI6InJldGFpbCIsImV4cCI6MTc5NzAwMDMyNCwiaXNzIjoiQWRzQUlBZ2VudHMiLCJhdWQiOiJBZHNBSUFnZW50cyJ9.NBWmK2J-C7M-5dCBS-6yhkGfhOav",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6b3955c7.bJpfQzCt.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4d1f87e8.eDGgfjjy.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7145afb9.BrGHQ0Kc.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4a7d7708.C6IKjfmf.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/07aa1900.BJYq0K_G.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/915cbc28.D6mMYJUD.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/73d07590.BAh1uGHQ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/3a3c5f30.CVHK3wiF.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/b46ac9a7.CatEnutD.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a6c9c81d.yzlOyCy_.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/490c41db.o7dMAYBv.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/842fe2e7.Bo-aaU9e.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/01bc95fe.Cl_7hWfX.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/88e607f9.Bxm8XyIo.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/363db79f.BuK7nPof.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/3ecede2a.C7ac8pi1.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c1ce8725.Bw9RARcH.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/1fe7ac5c.hdgRmn_5.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c27e5128.B27Wv_SJ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/b3ce6b59.BM79l7w2.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4d6edd3b.DbSmLpkr.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4100eee5.BaT1L-UY.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/182c4855.CCj3R_O3.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/2e5cc14a.C7yP662W.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7cff86a6.6gZVe8xF.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/aa026cd4.wXk8UcfC.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/97d62018.irBUmKpr.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/12ae8bba.Di1xHChU.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/5bf177e7.BmBvatr3.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/ee4d5c67.D3tuaH5u.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/f3089cd3.CDBgtICl.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e2681aa3.C7s8qaLf.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7ab05b70.BB1PGuVB.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4c5b1c9e.DAqPqC4t.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a541bc81.BBoDn20U.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d8e10ddd.B-X9azAR.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/3ac99be0.CDBaHMAx.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e7ae9e74.DLQ6YMm6.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/abe8b5f7.Bajt_9jx.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7edfee1d.B20P62BZ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e17971ee.DaQecX_P.js",
+   "type": "other"
+  },
+  {
+   "url": "https://adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net/api/v1/telemetry",
+   "type": "xmlhttprequest",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6b0dea54.42fKifTJ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a575d099.1Zbqdkzk.js",
+   "type": "other"
+  },
+  {
+   "url": "https://r.clarity.ms/collect",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a64c2725.D3N4fdxG.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=G-KB1068K0E6&cx=c&gtm=4e6c81",
+   "type": "script"
+  },
+  {
+   "url": "https://connect.facebook.net/en_US/fbevents.js",
+   "type": "script"
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/935878905/?random=1796913930196&cv=11&fst=1796913930196&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/935878905/?random=1796913930196&cv=11&fst=1796913930196&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=1090895084.1796913926&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&tid=AW-935878905&en=page_view&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&did=dYWJhMj%2CdN2ZkMj&gdid=dYWJhMj.dN2ZkMj&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcs=G111&g",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.googletagmanager.com/gtag/js?id=AW-935878905",
+   "type": "script"
+  },
+  {
+   "url": "https://googleads.g.doubleclick.net/pagead/viewthroughconversion/935878905/?random=1796913930212&cv=11&fst=1796913930212&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5",
+   "type": "script",
+   "setCookie": true
+  },
+  {
+   "url": "https://www.google.com/rmkt/collect/935878905/?random=1796913930212&cv=11&fst=1796913930212&fmt=8&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=5&frm=0&apvc=0&auid=1090895084.1796913926&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&tid=AW-935878905&en=page_view&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&did=dYWJhMj%2CdN2ZkMj&gdid=dYWJhMj.dN2ZkMj&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcs=G111&g",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/ed5f0b66.uQX5BRaA.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.google.com/pagead/1p-user-list/935878905/?random=1796913930196&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.fr/pagead/1p-user-list/935878905/?random=1796913930196&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.com/pagead/1p-user-list/935878905/?random=1796913930212&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3",
+   "type": "image"
+  },
+  {
+   "url": "https://www.google.fr/pagead/1p-user-list/935878905/?random=1796913930212&cv=11&fst=1796911200000&bg=ffffff&guid=ON&async=1&en=gtag.config&gtm=45be6c81v868568392za20ozb9239844807zd9239844807xecxf1&gcd=13t3tPt2t5l1&dma_cps=a&dma=1&tag_exp=115938465~115938469~120213116~120385422~121049589~123322203~124706729~124706737&u_w=800&u_h=600&url=https%3A%2F%2Fwww.allbirds.com%2F&rcb=5&frm=0&tiba=Allbirds%3A",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a250d38b.DO4_m3Yx.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/f528c955.GvHFL7Hk.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/5b789191.CHdNhcGx.js",
+   "type": "other"
+  },
+  {
+   "url": "https://connect.facebook.net/signals/config/1689016458013442?v=2.9.445&r=stable&domain=www.allbirds.com&hme=cbe7cb90d14413a5ea42d5ead2d4fe3200a23595a0c28682455313c8c8b9fe96&ex_mb=________________________________4AAAgAAAOQAAGAIAAHAAAAAAAAeAAoABBIA",
+   "type": "script"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e7a0145e.B8cc1JqH.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/f21744ee.Ck2d2tjM.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c6d88550.DjwLe7cz.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4e558fa9.BgMBpCrH.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/2a806362.94Zn3inO.js",
+   "type": "other"
+  },
+  {
+   "url": "https://region1.analytics.google.com/g/collect?v=2&tid=G-KB1068K0E6&gtm=45je6c81v884695022za20ozb9239844807zd9239844807xf1&_p=1796913923063&_gaz=1&gcs=G111&gcd=13t3tPt2t5l1&npa=0&dma_cps=a&dma=1&gdid=dYWJhMj.dN2ZkMj.dMjE2OD&_eu=EAAACCAC&are=1&cid=1094891284.1796913931&frm=0&ibt=1&ir=1&ngs=1&pscdl=&rcb=0&sr=800x600&uaa=arm&uab=64&uafvl=Chromium%3B143.0.7499.146%7CNot%2520A(Brand%3B24.0.0.0&uam=&uam",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://stats.g.doubleclick.net/g/collect?v=2&ngs=1&ibt=1&tid=G-KB1068K0E6&cid=1094891284.1796913931&gtm=45je6c81v884695022za20ozb9239844807zd9239844807xf1&rcb=0&aip=1&uid=K_KFdxAkeTho5fXKqWcNQ&dma=1&dma_cps=a&gcs=G111&gcd=13t3tPt2t5l1&npa=0&frm=0&tag_exp=115616986~115938465~115938468~119404696~120213116~120385423~124664543~124706729~124706737",
+   "type": "ping"
+  },
+  {
+   "url": "https://www.google.com/ccm/collect?rcb=6&frm=0&apvc=1&dt=Allbirds%3A%20Comfortable%2C%20Sustainable%20Shoes%20%26%20Apparel&tid=AW-736740096&en=user_id_update&dl=https%3A%2F%2Fwww.allbirds.com%2F&scrsrc=www.googletagmanager.com&rnd=2018384804.1796913924&navt=n&npa=0&gdid=dN2ZkMj.dYWJhMj&ga_uid=G-KB1068K0E6.K_KFdxAkeTho5fXKqWcNQ&gtm=45be6c90h2v9138582125za20ozb9172543962zd9172543962xecxf1&gcs=G111&",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.google.fr/ads/ga-audiences?v=1&t=sr&slf_rd=1&_r=4&ngs=1&ibt=1&tid=G-KB1068K0E6&cid=1094891284.1796913931&gtm=45je6c81v884695022za20ozb9239844807zd9239844807xf1&rcb=0&aip=1&uid=K_KFdxAkeTho5fXKqWcNQ&dma=1&dma_cps=a&gcs=G111&gcd=13t3tPt2t5l1&npa=0&frm=0&tag_exp=115616986~115938465~115938468~119404696~120213116~120385423~124664543~124706729~124706737&z=1976816880",
+   "type": "image"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/98c8981c.DYaHf-SI.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/a/elevar/browser/bulk",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a79e3ecd.BUP8YmvT.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/0bee5d40.D_4wi1NL.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e7daa8b4.CzSD8kyS.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6d436bae.DssdJMNk.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/9eae74e8.C582zEet.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/5f07060a.Cq8Xuc46.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c50e6a56.DV8F48VL.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/249a53d0.BpnQRb0-.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4b5957c0.CJqcvWiu.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7d18ed55.x_d3M-lj.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/255ad4b5.DIm4Uom1.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/bd647ca5.Cj0irkJK.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e5e667c3.tNrUsRPg.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/86db182a.CT09suWY.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/8896652d.BEDEpb0f.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/3e3e2997.CaHqT0aY.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6c8a0fad.Ccr4pMNK.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d6effa8d.1IlifRbg.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d044a39a.BogplWvq.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/1a76187d.BVL5B0gA.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6d4811f3.hxUijVh1.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c7be5a6b.CFIm_YtT.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d3a4df2e.BS4zFo9F.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/1ceca16a.BiRdeNrc.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/91c17e55.C-RGgRXD.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/25e11426.DMV6UOex.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/5ff3d22a.Bu4x_zc2.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/bbe16958.Ce-Xz4VS.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/2561c8ea.CiSYttN8.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/6a8181a5.CGsVUnZg.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/3eedc7e7.FT1duVLt.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/40cde38a.B762jrlw.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/13790aaa.XhGDbTAm.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/be31ec15.CMQL9qEE.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e7f252cb.Bt2F1fCV.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/17db3e71.sDT15ZMP.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/f0b3b291.Q-7iZO3e.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/74ccacdb.5I__Y-xW.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a222330e.BL_o10ug.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/91e796b6.DszMO3Qm.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4be53b26.CzC2UlQn.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/72fde58e.QNGY7scX.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/8cad6ded.BOI3uBMY.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e6a05f36.BpyC6KOX.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/8e6bd8e5.BqNDJTMe.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/13896631.BSoMEKWO.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/0f4c31f4.VdRq3Zlq.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7aefefff.CofO7vg6.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/ddcccf92.C41ZerSA.js",
+   "type": "other"
+  },
+  {
+   "url": "https://r.clarity.ms/collect",
+   "type": "xmlhttprequest"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/30a07f0a.DZ1gt3sz.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/496f2aa8.DlM9hWJX.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/254e9edd.CWo-QtB2.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d6267e8e.DinNacwG.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d4079a22.Ccl7UkbN.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/45edf88e.DneMFU6F.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/fb17406e.BXXWhw9Y.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/0512e2bd.D1bcRtA5.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7512c8b0.zqwE7kAZ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/37fc10b1.DCDmNBTx.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/87b7ed98.COjWWJ7i.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/14709e78.NUqftj63.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7061a6e6.zlUHJoQ8.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/074d27c1.3qXUd2Vc.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/679e0ea2.BKWRbB_6.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/bbeb5367.Dm6SYi0J.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a551890f.nMhjBIkj.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4e1c6983.BGvtPFaG.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/590e633d.Bqd71iCI.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/224e397c.DzoQypAw.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/26e51916.D0XlbbPZ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/fe498f88.PBHNsLPQ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7127e4db.Dd1nlXPi.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/7edc8754.CISl3UnZ.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/85d3bf08.BIGQKBpU.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/d089c142.ClDPDQeG.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/54413ead.BNFNj_Yf.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a2c8ca02.C4ri_6Tw.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/82f905aa.D24mPA0t.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/c77c3960.DvN1oItj.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/12d35d17.DMn-P3GT.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/de6d4883.BquLSZ2l.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/2d25eac9.ajIfc6Ac.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4c3a5c30.4TeLE8y-.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/49893b31.DUoiXnhL.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/4aa74762.Dk3oW-B0.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/e5cf08af.CXFmJQ17.js",
+   "type": "other"
+  },
+  {
+   "url": "https://www.allbirds.com/cdn/shopifycloud/checkout-web/assets/c1/a7965ea0.DQM_ZTIv.js",
+   "type": "other"
+  }
+ ]
+}

@@ -143,7 +143,7 @@
 
   <h1>Politique de confidentialité</h1>
   <p class="subtitle">Audit de confidentialité des sites web que vous visitez.</p>
-  <p class="updated">Dernière mise à jour : mars 2026 · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
+  <p class="updated">Dernière mise à jour : décembre 2026 (v1.2) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
 
   <div class="highlight-box">
     <p>
@@ -163,12 +163,12 @@
     <li>Aucune URL visitée n'est enregistrée ou transmise</li>
     <li>Aucun historique de navigation n'est conservé</li>
     <li>Aucune information d'identité (adresse IP, compte, appareil) n'est collectée</li>
-    <li>Aucun cookie n'est créé ou lu par l'extension</li>
+    <li>Aucun cookie n'est créé par l'extension. Elle constate seulement qu'un domaine tiers tente d'en déposer un (présence d'un en-tête <code>Set-Cookie</code>), sans en lire ni en conserver le contenu</li>
     <li>Aucune donnée n'est envoyée à un serveur distant, ni à ZEDD ni à des tiers</li>
     <li>Aucun service d'analyse ou de télémétrie n'est intégré dans l'extension</li>
   </ul>
   <p>
-    Les données d'analyse (liste des trackers détectés, score, flags) sont uniquement stockées en mémoire RAM le temps de votre navigation sur un onglet, et sont effacées dès que vous fermez l'onglet ou rechargez la page.
+    Les données d'analyse (liste des trackers détectés, score, flags) sont uniquement conservées en mémoire le temps de votre navigation sur un onglet, et sont effacées dès que vous fermez l'onglet, rechargez la page ou fermez le navigateur.
   </p>
 
   <h2>3. Permissions utilisées</h2>
@@ -176,17 +176,17 @@
 
   <div class="permission-card">
     <div class="perm-name">webRequest</div>
-    <p>Permet d'observer les requêtes réseau émises par les pages visitées. Utilisée uniquement pour identifier les domaines tiers contactés et les classifier (tracker, CDN, fingerprinter…). Aucun contenu de requête ni aucune donnée personnelle n'est lu ou transmis.</p>
+    <p>Permet d'observer les requêtes réseau émises par les pages visitées. Utilisée uniquement pour identifier les domaines tiers contactés, les classifier (tracker, CDN, fingerprinter…) et repérer les tentatives de dépôt de cookies tiers. Aucun contenu de requête ni aucune donnée personnelle n'est lu ou transmis.</p>
   </div>
 
   <div class="permission-card">
     <div class="perm-name">webNavigation</div>
-    <p>Permet de détecter les changements de page (y compris les Single Page Applications) afin de réinitialiser l'analyse à chaque nouvelle navigation.</p>
+    <p>Permet de détecter le chargement d'une nouvelle page dans un onglet afin de réinitialiser l'analyse.</p>
   </div>
 
   <div class="permission-card">
-    <div class="perm-name">tabs</div>
-    <p>Permet d'identifier l'onglet actif lorsque vous ouvrez le popup, afin d'afficher le score correspondant à la page actuellement visitée.</p>
+    <div class="perm-name">storage</div>
+    <p>Utilisée uniquement pour l'espace « session » du navigateur : il garde le résultat d'analyse de chaque onglet ouvert pendant que l'extension est mise en veille par le navigateur. Cet espace reste en mémoire, n'est jamais écrit sur le disque et est vidé à la fermeture du navigateur.</p>
   </div>
 
   <div class="permission-card">
@@ -204,7 +204,7 @@
 
   <h2>5. Stockage local</h2>
   <p>
-    Les résultats d'analyse sont conservés uniquement en mémoire vive (RAM) pendant la durée de la session de navigation sur chaque onglet. Ces données disparaissent automatiquement à la fermeture de l'onglet ou du navigateur. Aucune donnée n'est écrite sur le disque par l'extension.
+    Les résultats d'analyse sont conservés uniquement en mémoire (espace de session du navigateur, <code>storage.session</code>) pendant la durée de la session de navigation sur chaque onglet. Ces données disparaissent automatiquement à la fermeture de l'onglet ou du navigateur. Aucune donnée n'est écrite sur le disque par l'extension.
   </p>
 
   <h2>6. Mineurs</h2>

@@ -16,7 +16,7 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.1)
+## Ce que ça fait (v1.2)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
@@ -27,7 +27,7 @@ Le score se calcule à partir de plusieurs critères, pondérés par **impact r�
 - Pixels sociaux (Facebook, Instagram, Snap…)
 - Trackers pub programmatiques, analytics, marketing / CRM
 - Tag managers et leur risque indirect
-- Cookies tiers posés par des domaines externes
+- Cookies tiers posés par des domaines externes (hors CDN et outils de consentement)
 - Absence de HTTPS
 - Réputation du domaine visité — pour les sites qui collectent massivement en first-party (Amazon, Google sur leurs propres pages)
 
@@ -49,6 +49,8 @@ Tout est calculé localement. Aucune donnée ne quitte ton navigateur. Aucun ser
 ---
 
 ## Scores terrain observés
+
+*Mesurés avec la v1.1 sous Chrome (mars 2026). La v1.2 corrige la détection des cookies tiers sous Chrome : ces scores peuvent baisser jusqu'à 8 points. Ils seront remesurés après le recalibrage des listes (v1.3).*
 
 | Site | Score | Verdict |
 |------|-------|---------|
@@ -94,10 +96,21 @@ L'idée est de garder la philosophie du projet intacte : aucune dépendance à u
 
 ```bash
 git clone https://github.com/feixeth/zedd-herald
-cd zeddherald
+cd zedd-herald
 npm install
 npm run build:chrome   # ou build:firefox
 ```
+
+Développement :
+
+```bash
+npm run dev:chrome     # rebuild automatique
+npm test               # tests unitaires (Vitest)
+npm run check          # lint + tests + build + web-ext lint
+npm run package        # zips Chrome et Firefox dans artifacts/
+```
+
+La version est définie uniquement dans `package.json` et injectée dans les manifests au build.
 
 Charge ensuite `dist/chrome/` dans `chrome://extensions` en mode développeur.
 
@@ -110,15 +123,20 @@ Pour Firefox : `dist/firefox/` via `about:debugging`.
 ```
 src/
   background/
-    service-worker.js     # Détection des requêtes + scoring
-  content/
-    content-script.js     # Écoute les navigations SPA (pushState)
+    service-worker.js     # Événements navigateur, persistance de session, badge
+  core/                   # Logique pure, testée
+    analyzer.js           # État d'une page, enregistrement des requêtes, score
+    classify.js           # Classement d'un domaine (tracker, CDN, CMP…)
+    rules.js              # Seuils, couleurs, pénalités (source unique)
+    sst.js                # Indices de server-side tagging
+    domain.js
   popup/
     App.vue               # Interface de la popup
-    main.js
-    index.html
   lists/
     trackers.json         # Trackers / fingerprinters / CDNs / CMP / réputation
+tests/                    # Vitest
+docs/
+  politique-confidentialite.html
 manifest.chrome.json
 manifest.firefox.json
 vite.config.js
@@ -136,14 +154,21 @@ Sur Firefox, Enhanced Tracking Protection bloque certaines requêtes avant que l
 
 Les listes de trackers sont statiques. Elles vieillissent. Une procédure de mise à jour est prévue pour les prochaines releases.
 
+Les navigations internes d'une application web (SPA) ne réinitialisent pas l'analyse : le score reflète tout ce que le site a chargé depuis l'ouverture de la page.
+
+Les onglets ouverts avant l'installation ou la mise à jour de l'extension doivent être rechargés pour être analysés.
+
 ---
 
 ## Roadmap
 
 - [x] v1 — Extension standalone, scoring de base, Chrome + Firefox
 - [x] v1.1 — Scoring intent-based, catégorie GAFAM, CMP, avertissement SST, système de réputation, infobulles explicatives
-- [ ] v1.2 — Analyse de fichiers HAR, export rapport PDF
-- [ ] v2.0 — Module Nextcloud (historique local, dashboard, tendances)
+- [x] v1.2 — Fiabilité : cookies tiers sous Chrome, persistance MV3, SST first-party, permissions réduites, tests et CI
+- [ ] v1.3 — Justesse : Public Suffix List, recalibrage des listes, banc de régression, analyse de fichiers HAR
+- [ ] v1.4 — Lisibilité : « pourquoi ce score », i18n FR/EN, export de rapport
+- [ ] v1.5 — Journal local (opt-in)
+- [ ] v2.0 — Synchronisation Nextcloud
 
 ---
 
@@ -178,7 +203,7 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.1)
+## What it does (v1.2)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
@@ -189,7 +214,7 @@ The score is calculated using several criteria weighted by **actual impact** rat
 - Social media pixels (Facebook, Instagram, Snapchat, etc.)
 - Programmatic advertising, analytics, marketing, and CRM trackers
 - Tag managers and their indirect privacy risk
-- Third-party cookies set by external domains
+- Third-party cookies set by external domains (excluding CDNs and consent tools)
 - Missing HTTPS
 - Domain reputation — for websites that heavily collect first-party data (Amazon, Google on their own properties)
 
@@ -211,6 +236,8 @@ Everything is calculated locally. No data leaves your browser. No remote servers
 ---
 
 ## Real-world scores observed
+
+*Measured with v1.1 on Chrome (March 2026). v1.2 fixes third-party cookie detection on Chrome, so these scores may drop by up to 8 points. They will be re-measured after the list recalibration (v1.3).*
 
 | Website | Score | Verdict |
 | ------- | ------- | ------- |
@@ -256,10 +283,21 @@ The goal is to preserve the project's philosophy: no dependency on external serv
 
 ```bash
 git clone https://github.com/feixeth/zedd-herald
-cd zeddherald
+cd zedd-herald
 npm install
 npm run build:chrome   # or build:firefox
 ```
+
+Development:
+
+```bash
+npm run dev:chrome     # auto rebuild
+npm test               # unit tests (Vitest)
+npm run check          # lint + tests + build + web-ext lint
+npm run package        # Chrome and Firefox zips in artifacts/
+```
+
+The version lives only in `package.json` and is injected into the manifests at build time.
 
 Then load `dist/chrome/` in `chrome://extensions` using Developer Mode.
 
@@ -272,15 +310,20 @@ For Firefox: load `dist/firefox/` via `about:debugging`.
 ```text
 src/
   background/
-    service-worker.js     # Request detection + scoring
-  content/
-    content-script.js     # SPA navigation listener (pushState)
+    service-worker.js     # Browser events, session persistence, badge
+  core/                   # Pure, tested logic
+    analyzer.js           # Page state, request recording, score
+    classify.js           # Domain classification (tracker, CDN, CMP…)
+    rules.js              # Thresholds, colours, penalties (single source)
+    sst.js                # Server-side tagging hints
+    domain.js
   popup/
     App.vue               # Popup interface
-    main.js
-    index.html
   lists/
     trackers.json         # Trackers / fingerprinters / CDNs / CMP / reputation
+tests/                    # Vitest
+docs/
+  politique-confidentialite.html
 manifest.chrome.json
 manifest.firefox.json
 vite.config.js
@@ -298,14 +341,21 @@ On Firefox, Enhanced Tracking Protection blocks certain requests before the exte
 
 Tracker lists are static and age over time. An update procedure is planned for future releases.
 
+In-app navigations (SPA) do not reset the analysis: the score reflects everything the site has loaded since the page was opened.
+
+Tabs opened before the extension was installed or updated must be reloaded to be analysed.
+
 ---
 
 ## Roadmap
 
 - [x] v1 — Standalone extension, basic scoring, Chrome + Firefox
 - [x] v1.1 — Intent-based scoring, Big Tech category, CMP detection, SST warning, reputation system, explanatory tooltips
-- [ ] v1.2 — HAR file analysis, PDF report export
-- [ ] v2.0 — Nextcloud module (local history, dashboard, trends)
+- [x] v1.2 — Reliability: Chrome third-party cookies, MV3 persistence, first-party SST, fewer permissions, tests and CI
+- [ ] v1.3 — Accuracy: Public Suffix List, list recalibration, regression bench, HAR file analysis
+- [ ] v1.4 — Readability: "why this score", FR/EN i18n, report export
+- [ ] v1.5 — Local journal (opt-in)
+- [ ] v2.0 — Nextcloud sync
 
 ---
 

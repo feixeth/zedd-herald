@@ -143,7 +143,7 @@
 
   <h1>Politique de confidentialité</h1>
   <p class="subtitle">Audit de confidentialité des sites web que vous visitez.</p>
-  <p class="updated">Dernière mise à jour : décembre 2026 (v1.6) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
+  <p class="updated">Dernière mise à jour : décembre 2026 (v1.7) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
 
   <div class="highlight-box">
     <p>
@@ -199,8 +199,13 @@
   </div>
 
   <div class="permission-card">
-    <div class="perm-name">Script de page (content script)</div>
-    <p>Écoute le premier clic ou la première frappe sur la page et transmet seulement l'heure de cet événement à l'extension, dans le navigateur. Il repère aussi les clics « Refuser » ou « Accepter » dans un bandeau de cookies, y compris quand le bandeau est dans un cadre, et transmet seulement le choix, son heure et le nom de l'outil de consentement. Il sert à signaler les trackers « chargés avant votre première interaction » et ceux contactés « après votre refus ».</p>
+    <div class="perm-name">Scripts de page (content scripts)</div>
+    <p>Écoute le premier clic ou la première frappe sur la page et transmet seulement l'heure de cet événement à l'extension, dans le navigateur. Il repère aussi les clics « Refuser » ou « Accepter » dans un bandeau de cookies, y compris quand le bandeau est dans un cadre, et transmet seulement le choix, son heure et le nom de l'outil de consentement. Il sert à signaler les trackers « chargés avant votre première interaction » et ceux contactés « après votre refus ».<br>Un second script, l'observateur, s'exécute dans la page elle-même pour repérer quatre techniques d'empreinte (canvas, carte graphique, audio, polices) et l'adresse du script qui les utilise. Il ne lit pas le contenu du canvas ni le résultat de ces appels, ne modifie rien, et ne transmet que la technique et l'adresse du script, à l'extension, dans le navigateur.</p>
+  </div>
+
+  <div class="permission-card">
+    <div class="perm-name">dns (Firefox uniquement)</div>
+    <p>Résout les sous-domaines du site visité pour savoir s'ils pointent (CNAME) vers un tracker. Le navigateur a de toute façon résolu ces noms pour charger la page : la résolution passe par le même résolveur, et rien d'autre ne quitte le navigateur. Le résultat reste en mémoire.</p>
   </div>
 
   <h2>4. Partage de données avec des tiers</h2>

@@ -2,6 +2,22 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.7.0] — 2026-12
+
+Version « comportement » : ce que les scripts font, pas seulement qui ils sont.
+
+### Ajouté
+- **Empreinte observée.** Un observateur, exécuté dans la page avant ses scripts, repère quatre techniques de fingerprinting : texte dessiné dans un canvas puis relu, lecture du modèle de carte graphique (WebGL), rendu audio hors écran, sondage de nombreuses polices. Chaque observation est rattachée au script qui l'a faite (« criteo.net : carte graphique, audio »). Elle déclenche la pénalité fingerprinting existante (−25, une seule fois) et s'affiche dans la ligne, avec un badge « Empreinte observée ».
+- Un script d'un service neutre (Cloudflare, captcha, CDN) est signalé sans pénalité, comme outil de sécurité probable ; un appel dont le navigateur masque l'origine est signalé « script non identifié », sans pénalité.
+- **Démasquage CNAME sous Firefox** : les sous-domaines du site sont résolus (`browser.dns`), un tracker déguisé en first-party est révélé même absent de la liste statique. Nouvelle permission `dns`, Firefox uniquement.
+- Journal : l'empreinte observée compte dans « fingerprinting » et ses auteurs parmi les acteurs.
+
+### Technique
+- L'observateur n'altère rien : les fonctions d'origine sont appelées telles quelles (Proxy), `toString()` renvoie toujours le code natif, et un graphique exporté sans texte n'est pas pris pour une empreinte.
+- `src/content/behavior.js` (monde de la page) et `behavior-core.js` (logique pure, testée) ; les deux scripts de page sont isolés dans une fonction à la compilation. État v6 (`observed`).
+- Détails dans le rapport : les badges des domaines passent à la ligne sur une largeur de popup.
+- 107 tests. Vérifié de bout en bout dans Chrome et Firefox 162.
+
 ## [1.6.0] — 2026-12
 
 Version « consentement » : votre refus de cookies est-il respecté ?

@@ -16,14 +16,14 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.6)
+## Ce que ça fait (v1.7)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
 Le score se calcule à partir de plusieurs critères, pondérés par **impact réel** plutôt que par catégorie technique :
 
 - Trackers publicitaires GAFAM (Google Ads, Amazon Ads, Meta, TikTok, Bing) — pénalité forte
-- Fingerprinting : fournisseurs d'empreinte navigateur identifiés (FingerprintJS, ThreatMetrix, DataDome…) — pénalité fixe sévère
+- Fingerprinting : fournisseurs d'empreinte navigateur identifiés (FingerprintJS, ThreatMetrix, DataDome…) **et empreinte observée sur la page** (canvas, carte graphique, audio, polices), avec le script qui la prend — pénalité fixe sévère
 - Pixels sociaux (Facebook, Instagram, Snap…)
 - Trackers pub programmatiques, analytics, marketing / CRM, autres pisteurs non catégorisés
 - Tag managers et leur risque indirect
@@ -42,7 +42,9 @@ Le système de pénalités est dégressif par catégorie : le premier tracker pu
 
 Les CDN et services neutres (Cloudflare, jsDelivr, Shopify, polices, paiement…) sont exclus des pénalités. Pour les domaines mixtes, seules certaines URL comptent : sur `google.com`, reCAPTCHA reste neutre mais `/pagead/` est un tracker publicitaire. Les outils de consentement RGPD (Didomi, OneTrust, Axeptio, Cookiebot…) sont identifiés et affichés en informatif, sans pénalité — ce sont des outils de conformité, pas des trackers.
 
-L'extension détecte également le **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium…) et les **sous-domaines du site qui pointent (CNAME) vers un tracker connu**, puis affiche un avertissement lorsque le score pourrait être sous-estimé : certains sites déclenchent leurs trackers côté serveur ou sous leur propre nom de domaine.
+L'extension détecte également le **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium…) et les **sous-domaines du site qui pointent (CNAME) vers un tracker connu**, puis affiche un avertissement lorsque le score pourrait être sous-estimé : certains sites déclenchent leurs trackers côté serveur ou sous leur propre nom de domaine. Sous Firefox, ces sous-domaines sont résolus pendant la navigation : un tracker déguisé est démasqué même s'il manque à la liste.
+
+**Empreinte observée.** Un observateur surveille, dans la page, quatre techniques d'empreinte : texte dessiné dans un canvas puis relu, lecture du modèle de carte graphique (WebGL), rendu audio hors écran, sondage de nombreuses polices. Il note le script qui les emploie (« criteo.net : carte graphique, audio »). Il ne modifie rien : les fonctions d'origine sont appelées telles quelles et gardent leur apparence. Un script d'un service neutre (Cloudflare, captcha) est signalé sans pénalité, comme outil de sécurité probable.
 
 Chaque tracker est affiché avec son **propriétaire** (Google, Meta, Criteo…), avec la mention « même propriétaire que le site » le cas échéant : la régie d'Amazon sur amazon.fr reste comptée, mais c'est dit.
 
@@ -164,6 +166,8 @@ src/
   content/
     interaction.js        # Heure du premier clic, clic « Refuser » / « Accepter » dans un bandeau
     consent.js            # Reconnaissance des boutons de consentement (logique pure)
+    behavior.js           # Observateur d'empreinte, dans le monde de la page (world: MAIN)
+    behavior-core.js      # Règles de l'observateur (logique pure)
   components/             # Rapport : ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
   report/                 # Rapport complet d'un onglet, analyse de fichier HAR
@@ -188,7 +192,7 @@ vite.config.js
 
 ## Limites connues
 
-La détection du fingerprinting repose sur une liste de fournisseurs connus et sur quelques règles d'URL, pas sur une analyse comportementale des scripts. Un site qui implémente son propre fingerprinting maison ne sera pas détecté. C'est documenté comme une limite, pas un oubli.
+L'observation d'empreinte couvre quatre techniques courantes (canvas, WebGL, audio, polices). D'autres signaux (liste des polices par mesure de texte, capteurs, propriétés du navigateur) ne sont pas observés : un fingerprinting qui n'utilise que ceux-là passe par la seule liste de fournisseurs. Quand le navigateur masque l'origine d'un appel (pile vide), l'empreinte est signalée « script non identifié », sans pénalité.
 
 Le server-side tagging est partiellement détectable — l'infrastructure TMS est visible, mais les tags effectivement déclenchés côté serveur restent invisibles. Le score peut donc être sous-estimé sur les sites qui utilisent cette architecture.
 
@@ -215,7 +219,7 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1.4 — Lisibilité : « pourquoi ce score », chargé avant interaction, i18n FR/EN, export Markdown et PDF
 - [x] v1.5 — Journal local (opt-in), « qui vous suit le plus », export JSON/CSV
 - [x] v1.6 — Consentement : test du refus, trackers « après refus »
-- [ ] v1.7 — Comportement : fingerprinting observé, CNAME sous Firefox
+- [x] v1.7 — Comportement : fingerprinting observé, CNAME sous Firefox
 - [ ] v1.8 — Qui et où : fiches acteurs, pays des entreprises
 - [ ] v2.0 — Synchronisation Nextcloud (mise de côté pour l'instant)
 
@@ -252,14 +256,14 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.6)
+## What it does (v1.7)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
 The score is calculated using several criteria weighted by **actual impact** rather than technical categories:
 
 - Big Tech advertising trackers (Google Ads, Amazon Ads, Meta, TikTok, Bing) — heavy penalty
-- Fingerprinting: identified browser-fingerprinting vendors (FingerprintJS, ThreatMetrix, DataDome, etc.) — severe fixed penalty
+- Fingerprinting: identified browser-fingerprinting vendors (FingerprintJS, ThreatMetrix, DataDome, etc.) **and fingerprinting observed on the page** (canvas, graphics card, audio, fonts), with the script taking it — severe fixed penalty
 - Social media pixels (Facebook, Instagram, Snapchat, etc.)
 - Programmatic advertising, analytics, marketing / CRM, and other uncategorised trackers
 - Tag managers and their indirect privacy risk
@@ -278,7 +282,9 @@ The penalty system is progressive by category: the first advertising tracker cos
 
 Neutral CDNs and services (Cloudflare, jsDelivr, Shopify, fonts, payments, etc.) are excluded from penalties. For mixed domains only some URLs count: on `google.com`, reCAPTCHA stays neutral but `/pagead/` is an advertising tracker. GDPR consent platforms (Didomi, OneTrust, Axeptio, Cookiebot, etc.) are identified and displayed for informational purposes only, without penalties — they are compliance tools, not trackers.
 
-The extension also detects **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium, etc.) and **site subdomains that CNAME to a known tracker**, and displays a warning when the score may be underestimated: some websites fire their trackers server-side or under their own domain name.
+The extension also detects **server-side tagging** (TagCommander SST, GTM Server-Side, Tealium, etc.) and **site subdomains that CNAME to a known tracker**, and displays a warning when the score may be underestimated: some websites fire their trackers server-side or under their own domain name. On Firefox, these subdomains are resolved while you browse: a disguised tracker is uncovered even when the list misses it.
+
+**Observed fingerprinting.** An observer watches four fingerprinting techniques in the page: text drawn in a canvas then read back, reading the graphics card model (WebGL), offscreen audio rendering, probing many fonts. It records the script using them ("criteo.net: graphics card, audio"). It changes nothing: original functions are called as is and keep their appearance. A script from a neutral service (Cloudflare, captcha) is flagged without penalty, as a likely security tool.
 
 Each tracker is shown with its **owner** (Google, Meta, Criteo, etc.), flagged "same owner as the site" when relevant: Amazon's ad network on amazon.fr still counts, but it is said.
 
@@ -400,6 +406,8 @@ src/
   content/
     interaction.js        # Time of the first click, "Reject" / "Accept" click in a banner
     consent.js            # Consent button recognition (pure logic)
+    behavior.js           # Fingerprinting observer, in the page's world (world: MAIN)
+    behavior-core.js      # Observer rules (pure logic)
   components/             # Report: ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
   report/                 # Full tab report, HAR file analysis
@@ -424,7 +432,7 @@ vite.config.js
 
 ## Known limitations
 
-Fingerprinting detection relies on a list of known vendors and a few URL rules rather than behavioral script analysis. A website implementing its own custom fingerprinting solution may not be detected. This is documented as a limitation, not an oversight.
+Fingerprinting observation covers four common techniques (canvas, WebGL, audio, fonts). Other signals (font lists via text measurement, sensors, browser properties) are not observed: fingerprinting relying only on those goes through the vendor list alone. When the browser hides where a call comes from (empty stack), the fingerprint is flagged "unidentified script", without penalty.
 
 Server-side tagging is only partially detectable. The TMS infrastructure can be identified, but the actual tags executed server-side remain invisible. Scores may therefore be underestimated on websites using this architecture.
 
@@ -451,7 +459,7 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1.4 — Readability: "why this score", loaded before interaction, FR/EN i18n, Markdown and PDF export
 - [x] v1.5 — Local journal (opt-in), "who follows you most", JSON/CSV export
 - [x] v1.6 — Consent: the refusal test, trackers "after refusal"
-- [ ] v1.7 — Behaviour: observed fingerprinting, CNAME on Firefox
+- [x] v1.7 — Behaviour: observed fingerprinting, CNAME on Firefox
 - [ ] v1.8 — Who and where: player pages, company countries
 - [ ] v2.0 — Nextcloud sync (set aside for now)
 

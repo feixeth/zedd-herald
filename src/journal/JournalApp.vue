@@ -38,7 +38,7 @@
           <div class="tile"><div class="tile-value">{{ summary.sites }}</div><div class="tile-label">{{ t('stat_sites') }}</div></div>
           <div class="tile"><div class="tile-value">{{ summary.visits }}</div><div class="tile-label">{{ t('stat_visits') }}</div></div>
           <div class="tile">
-            <div class="tile-value" :style="{ color: scoreColor(summary.averageScore) }">{{ summary.averageScore }}<span class="tile-unit">/100</span></div>
+            <div class="tile-value" :style="{ color: scoreVar(summary.averageScore) }">{{ summary.averageScore }}<span class="tile-unit">/100</span></div>
             <div class="tile-label">{{ t('stat_average') }}</div>
           </div>
           <div class="tile"><div class="tile-value">{{ formatPercent(summary.shares.major) }}</div><div class="tile-label">{{ t('stat_major') }}</div></div>
@@ -109,7 +109,7 @@
               <li v-for="s in summary.worst" :key="s.domain">
                 <button type="button" class="site-btn" @click="select(s.domain)">
                   <span class="site-domain">{{ s.domain }}</span>
-                  <span class="site-score" :style="{ color: scoreColor(s.score) }">{{ s.score }}</span>
+                  <span class="site-score" :style="{ color: scoreVar(s.score) }">{{ s.score }}</span>
                 </button>
               </li>
             </ol>
@@ -120,7 +120,7 @@
               <li v-for="s in summary.best" :key="s.domain">
                 <button type="button" class="site-btn" @click="select(s.domain)">
                   <span class="site-domain">{{ s.domain }}</span>
-                  <span class="site-score" :style="{ color: scoreColor(s.score) }">{{ s.score }}</span>
+                  <span class="site-score" :style="{ color: scoreVar(s.score) }">{{ s.score }}</span>
                 </button>
               </li>
             </ol>
@@ -135,7 +135,7 @@
               <button type="button" class="site-btn" :aria-expanded="selected === s.domain" @click="select(s.domain)">
                 <span class="site-domain">{{ s.domain }}</span>
                 <span class="site-meta">{{ tn('site_visits', s.visits) }} · {{ t('site_worst', s.worst) }}</span>
-                <span class="site-score" :style="{ color: scoreColor(s.score) }">{{ s.score }}</span>
+                <span class="site-score" :style="{ color: scoreVar(s.score) }">{{ s.score }}</span>
               </button>
               <div v-if="selected === s.domain" class="evolution">
                 <table>
@@ -144,7 +144,7 @@
                   <tbody>
                     <tr v-for="p in s.series" :key="p.day" :title="`${formatDay(p.day)} · ${p.score}/100 · ${t('site_worst', p.worst)} · ${tn('site_visits', p.visits)}`">
                       <td class="day">{{ formatDay(p.day) }}</td>
-                      <td class="w"><span class="bar-track small" aria-hidden="true"><span class="bar-fill" :style="{ width: `${Math.max(p.score, 1.5)}%`, background: scoreColor(p.score) }"></span></span></td>
+                      <td class="w"><span class="bar-track small" aria-hidden="true"><span class="bar-fill" :style="{ width: `${Math.max(p.score, 1.5)}%`, background: scoreVar(p.score) }"></span></span></td>
                       <td class="num">{{ p.score }}</td>
                     </tr>
                   </tbody>
@@ -195,6 +195,12 @@
         <button type="submit" class="btn small">{{ t('excluded_add') }}</button>
       </form>
       <p class="hint">{{ t('excluded_hint') }}</p>
+      <label class="row">
+        <span>{{ t('settings_theme') }}</span>
+        <select :value="settings.theme" @change="setSetting('theme', $event.target.value)">
+          <option v-for="th in THEMES" :key="th" :value="th">{{ t(`theme_${th}`) }}</option>
+        </select>
+      </label>
       <p class="hint">{{ t('settings_language') }}</p>
       <div class="actions">
         <button type="button" class="btn" :disabled="!hasData" @click="exportJson">{{ t('export_json') }}</button>
@@ -207,6 +213,7 @@
       </div>
       <p v-if="message" class="notice" role="status">{{ message }}</p>
       <p class="hint">{{ t('storage_note') }}</p>
+      <p class="hint"><a :href="welcomeUrl">{{ t('settings_welcome') }}</a> · <a :href="methodUrl" target="_blank" rel="noopener">{{ t('welcome_link_method') }}</a></p>
     </section>
 
     <footer class="foot">{{ t('report_footer', version) }}</footer>
@@ -221,7 +228,8 @@ import {
   staleKeys, toJsonExport, toCsv, parseImport, mergeImport,
   PAUSE_CHOICES, NEW_ACTORS_DAYS, pauseEnd, isPaused, normalizeExcluded, removeDomain, newActors
 } from '../core/journal.js'
-import { scoreColor } from '../core/rules.js'
+import { scoreVar } from '../core/rules.js'
+import { THEMES } from '../theme.js'
 import { t, tn, formatDay, formatPercent, formatTime, countryName } from '../i18n.js'
 import { EU_EEA, countryOf, byCountry, countryShares } from '../core/where.js'
 
@@ -243,6 +251,8 @@ const sitesSection = ref(null)
 const selectedActor = ref(null)
 const showAllActors = ref(false)
 const ACTORS_SHOWN = 12
+const welcomeUrl = browser.runtime.getURL('welcome/index.html')
+const methodUrl = browser.runtime.getURL('docs/methodologie.html')
 const confirmExclude = ref(null)
 const excludeInput = ref('')
 const now = ref(Date.now())
@@ -432,9 +442,9 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .card.off p { font-size: 13px; line-height: 1.55; color: var(--zh-muted); margin-bottom: 12px; max-width: 60ch; }
 .hint { font-size: 11px; color: var(--zh-dim); margin-bottom: 10px; line-height: 1.5; }
 .empty { font-size: 13px; color: var(--zh-muted); margin-top: 12px; }
-.filters { display: inline-flex; border: 1px solid #334155; border-radius: 8px; overflow: hidden; }
+.filters { display: inline-flex; border: 1px solid var(--zh-line); border-radius: 8px; overflow: hidden; }
 .seg { font: inherit; font-size: 12px; background: none; border: 0; color: var(--zh-muted); padding: 6px 14px; cursor: pointer; }
-.seg + .seg { border-left: 1px solid #334155; }
+.seg + .seg { border-left: 1px solid var(--zh-line); }
 .seg[aria-pressed="true"] { background: var(--zh-panel); color: var(--zh-text); font-weight: 600; }
 .seg:focus-visible, .site-btn:focus-visible, .bar-row:focus-visible, .btn:focus-visible { outline: 2px solid var(--zh-link); outline-offset: 2px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
@@ -455,7 +465,7 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .actor-card { margin: 4px 0 8px; padding: 8px 10px; border-radius: 6px; background: var(--zh-bg); }
 .actor-line { font-size: 11px; color: var(--zh-muted); margin-bottom: 6px; }
 .actor-sites { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
-.chip-btn { font: inherit; font-size: 11px; color: var(--zh-text); background: var(--zh-panel); border: 1px solid #334155; border-radius: 10px; padding: 2px 8px; cursor: pointer; }
+.chip-btn { font: inherit; font-size: 11px; color: var(--zh-text); background: var(--zh-panel); border: 1px solid var(--zh-line); border-radius: 10px; padding: 2px 8px; cursor: pointer; }
 .chip-btn:hover { border-color: var(--zh-link); }
 .link-btn { font: inherit; font-size: 11px; color: var(--zh-link); background: none; border: 0; padding: 6px 0 0; cursor: pointer; }
 .bar-track { height: 10px; background: var(--zh-bg); border-radius: 0 4px 4px 0; overflow: hidden; display: block; }
@@ -475,7 +485,7 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .site-domain { flex: 1; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .site-meta { font-size: 11px; color: var(--zh-dim); white-space: nowrap; }
 .site-score { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 28px; text-align: right; }
-.search { width: 100%; font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid #334155; border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; }
+.search { width: 100%; font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid var(--zh-line); border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; }
 .evolution { padding: 6px 8px 10px; }
 table { width: 100%; border-collapse: collapse; font-size: 12px; }
 caption { text-align: left; font-size: 11px; color: var(--zh-muted); padding: 4px 0 6px; }
@@ -486,30 +496,29 @@ td.num { text-align: right; font-variant-numeric: tabular-nums; width: 1%; }
 .w { width: 100%; }
 .settings .row { display: flex; align-items: center; gap: 10px; font-size: 13px; margin: 8px 0; }
 .settings .row small { display: block; font-size: 11px; color: var(--zh-dim); margin-top: 2px; }
-select { font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid #334155; border-radius: 6px; padding: 4px 6px; }
+select { font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid var(--zh-line); border-radius: 6px; padding: 4px 6px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .btn {
   font: inherit; font-size: 12px; font-weight: 600; color: var(--zh-text); background: var(--zh-bg);
-  border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--zh-line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
 }
 .btn:hover { border-color: var(--zh-link); }
 .btn:disabled { opacity: 0.45; cursor: default; }
-.btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
-.btn.danger { color: #fca5a5; border-color: #7f1d1d; }
+.btn.primary { background: var(--zh-accent); border-color: var(--zh-accent); color: var(--zh-accent-text); }
+.btn.danger { color: var(--zh-bad-fg); border-color: var(--zh-bad-line); }
 .btn.small { font-size: 11px; padding: 4px 10px; }
 .evolution .btn.small { margin-top: 8px; }
 .row.wrap { flex-wrap: wrap; }
 .muted { color: var(--zh-muted); font-size: 12px; }
-.text { font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid #334155; border-radius: 6px; padding: 5px 8px; min-width: 200px; }
+.text { font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid var(--zh-line); border-radius: 6px; padding: 5px 8px; min-width: 200px; }
 .chip-btn.static { cursor: default; display: inline-flex; align-items: center; gap: 4px; }
 .unx { font: inherit; font-size: 13px; line-height: 1; color: var(--zh-muted); background: none; border: 0; cursor: pointer; padding: 0 2px; }
 .unx:hover { color: var(--zh-text); }
-.paused { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.35); font-size: 13px; }
+.paused { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--zh-warn-bg); border: 1px solid var(--zh-warn-line); font-size: 13px; }
 .fresh { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .fresh li { background: var(--zh-bg); border-radius: 8px; padding: 6px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
 .fresh small { font-size: 10px; color: var(--zh-dim); }
 .empty.small { font-size: 12px; margin-top: 0; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .notice { font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
 .foot { margin-top: 28px; text-align: center; font-size: 11px; color: var(--zh-dim); }
 @media print {

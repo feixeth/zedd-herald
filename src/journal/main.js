@@ -6,7 +6,9 @@ import { createApp } from 'vue'
 import JournalApp from './JournalApp.vue'
 import { lang } from '../i18n.js'
 import '../theme.css'
+import { initTheme } from '../theme.js'
 
 document.documentElement.lang = lang
+initTheme()
 
 createApp(JournalApp).mount('#app')

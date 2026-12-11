@@ -97,7 +97,7 @@ onMounted(async () => {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
   padding: 32px 16px; color: var(--zh-muted); font-size: 13px; text-align: center; line-height: 1.5;
 }
-.spinner { width: 24px; height: 24px; border: 2px solid var(--zh-panel); border-top-color: #3b82f6; border-radius: 50%; animation: spin 0.8s linear infinite; }
+.spinner { width: 24px; height: 24px; border: 2px solid var(--zh-panel); border-top-color: var(--zh-link); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .footer { padding: 8px 16px; font-size: 11px; color: var(--zh-muted); display: flex; flex-direction: column; gap: 4px; }
 .links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }

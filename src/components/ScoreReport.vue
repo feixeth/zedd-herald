@@ -63,7 +63,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { scoreColor, groupTrackers, thirdPartyDomainCount } from '../core/rules.js'
+import { scoreVar, groupTrackers, thirdPartyDomainCount } from '../core/rules.js'
 import { explainScore, countBeforeInteraction } from '../core/explain.js'
 import { t, tn, countryName } from '../i18n.js'
 import { pageActors, byCountry } from '../core/where.js'
@@ -79,7 +79,7 @@ const props = defineProps({
   wide: { type: Boolean, default: false }
 })
 
-const color = computed(() => scoreColor(props.state.score))
+const color = computed(() => scoreVar(props.state.score))
 const domains = computed(() => thirdPartyDomainCount(props.state))
 const beforeCount = computed(() => countBeforeInteraction(props.state))
 // Techniques d'empreinte constatées (hors services neutres), dans un ordre fixe.
@@ -112,16 +112,16 @@ const chips = computed(() => {
 .badges { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-bottom: 6px; }
 .badge { font-size: 12px; font-weight: 500; }
 .badge.warn { color: var(--zh-text); }
-.badge.moment { color: #fcd34d; }
-.badge.observed { color: #fca5a5; }
+.badge.moment { color: var(--zh-warn-fg); }
+.badge.observed { color: var(--zh-bad-fg); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .seats { font-size: 11px; color: var(--zh-muted); margin-top: 6px; }
 .chip { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 10px; text-transform: uppercase; }
-.chip.advertising_major { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
-.chip.advertising { background: #7f1d1d; color: #fecaca; }
-.chip.social { background: #14532d; color: #bbf7d0; }
-.chip.analytics { background: #1d4ed8; color: #bfdbfe; }
-.chip.marketing { background: #713f12; color: #fef3c7; }
+.chip.advertising_major { background: var(--zh-chip-major-bg); color: var(--zh-chip-major-fg); border: 1px solid var(--zh-chip-major-line); }
+.chip.advertising { background: var(--zh-chip-adv-bg); color: var(--zh-chip-adv-fg); }
+.chip.social { background: var(--zh-chip-social-bg); color: var(--zh-chip-social-fg); }
+.chip.analytics { background: var(--zh-chip-analytics-bg); color: var(--zh-chip-analytics-fg); }
+.chip.marketing { background: var(--zh-chip-marketing-bg); color: var(--zh-chip-marketing-fg); }
 
 .section { padding: 10px 16px; border-bottom: 1px solid var(--zh-border); }
 .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--zh-muted); font-weight: 600; margin-bottom: 4px; }
@@ -129,10 +129,9 @@ const chips = computed(() => {
 .penalties { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
 .cmp-row {
   display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 6px;
-  border: 1px solid #0e4a6a; background: #0c2340;
+  border: 1px solid var(--zh-cmp-line); background: var(--zh-cmp-bg);
 }
 .cmp-name { flex: 1; font-size: 12px; }
-.cmp-status { font-size: 11px; font-weight: 600; color: #38bdf8; margin-right: 22px; }
+.cmp-status { font-size: 11px; font-weight: 600; color: var(--zh-cmp-fg); margin-right: 22px; }
 .chip, .cmp-row { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-@media print { .badge.moment { color: #92400e; } .badge.observed { color: #991b1b; } }
 </style>

@@ -108,6 +108,11 @@ browser.webNavigation.onCommitted.addListener(details => {
   })
 })
 
+// Première installation : page d'accueil (ce que l'extension fait et ne fait pas).
+browser.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install') browser.tabs.create({ url: browser.runtime.getURL('welcome/index.html') }).catch(() => {})
+})
+
 browser.tabs.onRemoved.addListener(tabId => {
   enqueue(() => {
     tabStates.delete(tabId)

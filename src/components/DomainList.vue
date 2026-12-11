@@ -51,12 +51,12 @@ const isOpen = ref(props.open)
 .group-hint { font-size: 11px; color: var(--zh-muted); margin: 6px 0 8px; line-height: 1.4; }
 .domain-list { list-style: none; display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
 .domain-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 8px; background: var(--zh-panel); border-radius: 5px; }
-.domain-item.neutral { opacity: 0.6; }
-.domain-item.cmp-item { background: #0c2340; border: 1px solid #0e4a6a; }
+.domain-item.neutral { color: var(--zh-muted); }
+.domain-item.cmp-item { background: var(--zh-cmp-bg); border: 1px solid var(--zh-cmp-line); }
 .who { display: flex; flex-direction: column; min-width: 0; }
 .domain { font-size: 11px; color: var(--zh-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .owner { font-size: 11px; color: var(--zh-dim); }
 .badge { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 6px; border-radius: 10px; flex-shrink: 0; }
-.badge.cdn { background: #164e63; color: #a5f3fc; }
-.badge.cmp-badge { background: #0e4a6a; color: #38bdf8; }
+.badge.cdn { background: var(--zh-cdn-bg); color: var(--zh-cdn-fg); }
+.badge.cmp-badge { background: var(--zh-cmp-line); color: var(--zh-cmp-fg); }
 </style>

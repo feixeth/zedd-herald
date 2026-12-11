@@ -700,5 +700,89 @@
   },
   "new_actor_sites_other": {
     "message": "on $1 sites"
+  },
+  "settings_theme": {
+    "message": "Theme"
+  },
+  "theme_system": {
+    "message": "Same as system"
+  },
+  "theme_light": {
+    "message": "Light"
+  },
+  "theme_dark": {
+    "message": "Dark"
+  },
+  "welcome_title": {
+    "message": "Welcome to ZeddHerald"
+  },
+  "welcome_lead": {
+    "message": "A mirror of what websites do with your privacy. ZeddHerald blocks nothing: it shows who is contacted, when, and what it costs you."
+  },
+  "welcome_mirror_title": {
+    "message": "It shows, it does not block"
+  },
+  "welcome_mirror_body": {
+    "message": "Websites work as usual. Each page gets a score out of 100, with the list of trackers, fingerprinting and third-party cookies."
+  },
+  "welcome_local_title": {
+    "message": "Everything stays in this browser"
+  },
+  "welcome_local_body": {
+    "message": "No account, no server, no usage statistics. The lists ship with the extension and nothing is downloaded while you browse."
+  },
+  "welcome_explain_title": {
+    "message": "A score that explains itself"
+  },
+  "welcome_explain_body": {
+    "message": "Every point taken off is tied to a specific domain. The scoring rules are public, on the Methodology page."
+  },
+  "welcome_journal_title": {
+    "message": "The journal, if you want"
+  },
+  "welcome_journal_body": {
+    "message": "Off by default. Turned on, it keeps per site and per day the score and the players present, to see who follows you most. Never a full address, nothing in private browsing."
+  },
+  "welcome_journal_on": {
+    "message": "Journal on"
+  },
+  "welcome_start_title": {
+    "message": "Getting started"
+  },
+  "welcome_start_pin": {
+    "message": "Pin the ZeddHerald icon to the toolbar (extensions menu)."
+  },
+  "welcome_start_open": {
+    "message": "Open a website and click the icon: the score appears, with \"Why this score\"."
+  },
+  "welcome_start_reload": {
+    "message": "Tabs opened before installing must be reloaded to be analysed."
+  },
+  "welcome_not_title": {
+    "message": "What ZeddHerald does not do"
+  },
+  "welcome_not_block": {
+    "message": "It does not block trackers: a blocker and ZeddHerald can run side by side."
+  },
+  "welcome_not_law": {
+    "message": "It does not judge whether a website is lawful: it describes what the page did in your browser."
+  },
+  "welcome_not_server": {
+    "message": "It cannot see collection done by the website’s server; it warns when the score may be underestimated."
+  },
+  "welcome_links": {
+    "message": "Links"
+  },
+  "welcome_link_method": {
+    "message": "Scoring methodology"
+  },
+  "welcome_link_privacy": {
+    "message": "Privacy policy"
+  },
+  "welcome_docs_french": {
+    "message": "The methodology and the privacy policy are written in French."
+  },
+  "settings_welcome": {
+    "message": "See the introduction again"
   }
 }

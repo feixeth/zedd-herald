@@ -173,16 +173,15 @@ onMounted(async () => {
 .lead { font-size: 13px; line-height: 1.55; color: var(--zh-muted); margin-bottom: 20px; }
 .drop {
   display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center;
-  padding: 28px 16px; border: 1.5px dashed #334155; border-radius: 10px; cursor: pointer;
-  background: #111c33; transition: border-color 0.15s, background 0.15s;
+  padding: 28px 16px; border: 1.5px dashed var(--zh-line); border-radius: 10px; cursor: pointer;
+  background: var(--zh-drop-bg); transition: border-color 0.15s, background 0.15s;
 }
-.drop:hover, .drop.over, .drop:focus-within { border-color: var(--zh-link); background: #13213d; }
+.drop:hover, .drop.over, .drop:focus-within { border-color: var(--zh-link); background: var(--zh-drop-hover); }
 .drop-main { font-size: 14px; font-weight: 600; word-break: break-all; }
 .drop-sub { font-size: 12px; color: var(--zh-muted); }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.notice { margin-top: 12px; font-size: 12px; line-height: 1.5; color: #fcd34d; background: #2a2210; border: 1px solid #4a3a12; padding: 8px 10px; border-radius: 8px; }
+.notice { margin-top: 12px; font-size: 12px; line-height: 1.5; color: var(--zh-warn-fg); background: var(--zh-warn-bg); border: 1px solid var(--zh-warn-line); padding: 8px 10px; border-radius: 8px; }
 .notice.soft { color: var(--zh-muted); background: transparent; border-color: var(--zh-panel); }
-.notice.error { color: #fecaca; background: #2a1010; border-color: #5a1d1d; }
+.notice.error { color: var(--zh-bad-fg); background: var(--zh-bad-bg); border-color: var(--zh-bad-line); }
 .meta { margin-top: 20px; }
 .meta-title { font-size: 15px; font-weight: 600; }
 .meta-url { font-size: 12px; color: var(--zh-muted); word-break: break-all; }
@@ -190,7 +189,7 @@ onMounted(async () => {
 .actions { display: flex; gap: 8px; justify-content: flex-end; margin-bottom: 8px; }
 .btn {
   font: inherit; font-size: 12px; font-weight: 600; color: var(--zh-text); background: var(--zh-panel);
-  border: 1px solid #334155; border-radius: 6px; padding: 6px 12px; cursor: pointer;
+  border: 1px solid var(--zh-line); border-radius: 6px; padding: 6px 12px; cursor: pointer;
 }
 .btn:hover, .btn:focus-visible { border-color: var(--zh-link); }
 .card { border: 1px solid var(--zh-border); border-radius: 10px; overflow: hidden; }

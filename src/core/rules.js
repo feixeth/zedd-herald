@@ -27,6 +27,12 @@ export function scoreColor(score) {
   return levelFor(score).color
 }
 
+/** Couleur du score pour les pages, selon le thème (variables de theme.css). */
+export function scoreVar(score) {
+  if (typeof score !== 'number') return 'var(--zh-score-neutral)'
+  return `var(--zh-score-${levelFor(score).label.toLowerCase()})`
+}
+
 // Pénalités. `steps` = coût du 1er, 2e, 3e… élément d'une catégorie,
 // `rest` = coût de chaque élément suivant, `max` = plafond de la catégorie.
 export const PENALTIES = {

@@ -20,7 +20,7 @@ import { countBeforeInteraction, consentSummary } from './explain.js'
 export const DAY_PREFIX = 'j:'
 export const RETENTION_CHOICES = [30, 90, 365]
 // excluded : sites jamais notés · pausedFrom/pausedUntil : pause en cours (ms)
-export const DEFAULT_SETTINGS = { journal: false, retentionDays: 90, excluded: [], pausedFrom: 0, pausedUntil: 0 }
+export const DEFAULT_SETTINGS = { journal: false, retentionDays: 90, excluded: [], pausedFrom: 0, pausedUntil: 0, theme: 'system' }
 export const PAUSE_CHOICES = ['hour', 'day']
 export const NEW_ACTORS_DAYS = 7
 export const EXPORT_FORMAT = 'zeddherald-journal'

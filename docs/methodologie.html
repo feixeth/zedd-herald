@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZeddHerald – Méthodologie du score</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 32px;
+    }
+    .badge svg { flex-shrink: 0; }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: #64748b;
+      margin-bottom: 40px;
+    }
+    .updated {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 48px;
+    }
+
+    .highlight-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+    }
+    .highlight-box p {
+      font-size: 15px;
+      color: #166534;
+      font-weight: 500;
+    }
+    .highlight-box p strong { color: #14532d; }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 40px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    p { margin-bottom: 14px; color: #334155; font-size: 15px; }
+    ul {
+      margin: 12px 0 20px 0;
+      padding-left: 0;
+      list-style: none;
+    }
+    ul li {
+      padding: 8px 0 8px 24px;
+      position: relative;
+      color: #334155;
+      font-size: 15px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    ul li:last-child { border-bottom: none; }
+    ul li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: #94a3b8;
+    }
+
+    .permission-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+    }
+    .permission-card .perm-name {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4f46e5;
+      background: #eef2ff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .permission-card p { margin: 0; font-size: 14px; }
+
+    .contact-box {
+      background: #0f172a;
+      color: #94a3b8;
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-top: 48px;
+    }
+    .contact-box h3 { color: #e2e8f0; font-size: 16px; margin-bottom: 12px; }
+    .contact-box p { color: #64748b; font-size: 14px; margin: 0; }
+    .contact-box a { color: #818cf8; text-decoration: none; }
+    .contact-box a:hover { text-decoration: underline; }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; color: #334155; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; }
+    td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    code { font-size: 13px; background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    .lvl { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="badge">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    </svg>
+    ZeddHerald – Extension Chrome / Firefox
+  </div>
+
+  <h1>Méthodologie du score</h1>
+  <p class="subtitle">Comment ZeddHerald calcule le score d'une page, d'où viennent ses listes, et ce qu'il ne voit pas.</p>
+  <p class="updated">Règles du score : version 1.9 (décembre 2026) · Les valeurs de cette page sont vérifiées par les tests de l'extension.</p>
+
+  <div class="highlight-box">
+    <p>
+      <strong>En résumé :</strong> chaque page part de 100. Chaque point retiré est rattaché à un domaine précis, affiché dans « Pourquoi ce score ». Le score décrit ce que la page a fait dans votre navigateur ; ce n'est ni un jugement sur le site ni un avis juridique.
+    </p>
+  </div>
+
+  <h2>1. Ce qui est observé</h2>
+  <p>L'extension observe, dans votre navigateur et sans rien envoyer :</p>
+  <ul>
+    <li>les adresses des requêtes réseau de la page (domaines tiers, cookies posés par des tiers, HTTPS) ;</li>
+    <li>le moment de votre première interaction (clic ou touche), pour distinguer ce qui est chargé avant ;</li>
+    <li>votre clic « Refuser » ou « Accepter » dans un bandeau de cookies, pour voir ce qui est contacté après un refus ;</li>
+    <li>quatre techniques d'empreinte exécutées dans la page (texte dessiné dans un canvas puis relu, lecture du modèle de carte graphique, rendu audio hors écran, test de nombreuses polices), avec le script qui les emploie ;</li>
+    <li>sous Firefox, les sous-domaines du site qui pointent (CNAME) vers un tracker.</li>
+  </ul>
+  <p>Le contenu des pages, vos saisies et les adresses complètes ne sont jamais lus ni enregistrés.</p>
+
+  <h2>2. Les pénalités</h2>
+  <p>Les catégories se cumulent. Dans une catégorie, le coût peut être dégressif (le premier tracker coûte plus que les suivants) et il est plafonné.</p>
+  <table>
+    <thead><tr><th>Constat</th><th>Coût</th><th>Plafond</th></tr></thead>
+    <tbody>
+      <tr><td>Fingerprinting : fournisseur connu, ou empreinte observée par un script non neutre</td><td class="num" data-penalty="fingerprinting">25</td><td class="num">25</td></tr>
+      <tr><td>Régies publicitaires majeures (Google Ads, Meta, Amazon Ads…), par domaine</td><td class="num" data-penalty="advMajor">20</td><td class="num" data-max="advMajor">40</td></tr>
+      <tr><td>Autres régies publicitaires</td><td class="num" data-penalty="advertising">10, 8, 6, puis 4</td><td class="num" data-max="advertising">30</td></tr>
+      <tr><td>Réseaux sociaux (boutons, pixels)</td><td class="num" data-penalty="social">8</td><td class="num" data-max="social">16</td></tr>
+      <tr><td>Respect de votre refus : tracker publicitaire, social, marketing ou inconnu contacté après « Refuser »</td><td class="num" data-penalty="consent">15</td><td class="num">15</td></tr>
+      <tr><td>Mesure d'audience (analytics)</td><td class="num" data-penalty="analytics">4, 3, 2, puis 1</td><td class="num" data-max="analytics">12</td></tr>
+      <tr><td>Marketing (emailing, CRM, personnalisation)</td><td class="num" data-penalty="marketing">4, 3, puis 2</td><td class="num" data-max="marketing">8</td></tr>
+      <tr><td>Trackers d'une autre catégorie</td><td class="num" data-penalty="other">3</td><td class="num" data-max="other">9</td></tr>
+      <tr><td>Cookies déposés par des tiers</td><td class="num" data-penalty="cookies">8</td><td class="num">8</td></tr>
+      <tr><td>Tag managers (Google Tag Manager, Tealium…)</td><td class="num" data-penalty="tagManagers">3</td><td class="num" data-max="tagManagers">6</td></tr>
+      <tr><td>Page sans HTTPS</td><td class="num" data-penalty="https">5</td><td class="num">5</td></tr>
+      <tr><td>Réputation : collecte massive en first-party, invisible dans les requêtes (liste courte, motivée)</td><td class="num">selon le site</td><td class="num">—</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Les niveaux</h2>
+  <table>
+    <thead><tr><th>Score</th><th>Niveau</th></tr></thead>
+    <tbody>
+      <tr><td class="num" data-level="Clean">80 à 100</td><td><span class="lvl" style="background:#22c55e"></span>Clean</td></tr>
+      <tr><td class="num" data-level="Moderate">60 à 79</td><td><span class="lvl" style="background:#f59e0b"></span>Moderate</td></tr>
+      <tr><td class="num" data-level="Intrusive">30 à 59</td><td><span class="lvl" style="background:#ef4444"></span>Intrusive</td></tr>
+      <tr><td class="num" data-level="Aggressive">0 à 29</td><td><span class="lvl" style="background:#991b1b"></span>Aggressive</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Ce qui est signalé sans coûter de points</h2>
+  <ul>
+    <li>Les trackers chargés avant votre première interaction : un repère dans le détail, pas une pénalité de plus.</li>
+    <li>La mesure d'audience et les cookies contactés après un refus : listés, car certaines mesures d'audience peuvent être exemptées de consentement (CNIL).</li>
+    <li>L'empreinte prise par un service neutre (Cloudflare, captcha, CDN) : signalée comme outil de sécurité probable.</li>
+    <li>L'empreinte dont le navigateur masque l'origine : « script non identifié ».</li>
+    <li>Le server-side tagging et les sous-domaines déguisés : un avertissement indique que le score peut être sous-estimé.</li>
+    <li>Les outils de consentement (CMP), CDN et polices : listés comme neutres.</li>
+  </ul>
+
+  <h2>5. Les listes</h2>
+  <p>
+    Les domaines viennent de la <strong>DuckDuckGo Tracker Blocklist</strong> (licence CC BY-NC-SA 4.0), figée à une date affichée dans la popup, puis corrigés et complétés à la main dans <code>lists/overrides.json</code> : acteurs français et européens, fournisseurs de fingerprinting, réputation, corrections commentées. La liste est livrée avec l'extension et n'est jamais téléchargée pendant la navigation ; elle est mise à jour avec les nouvelles versions.
+  </p>
+  <p>
+    Le pays du siège des entreprises (« Qui et où ») vient d'une table tenue à la main, <code>src/lists/countries.json</code>. Le siège indique quel droit s'applique à l'entreprise, pas où les données sont stockées.
+  </p>
+
+  <h2>6. Limites</h2>
+  <ul>
+    <li>Une collecte faite par le serveur du site, ou sous son propre nom de domaine sans CNAME visible, échappe à l'extension.</li>
+    <li>L'observation d'empreinte couvre quatre techniques ; d'autres signaux (mesure de texte, capteurs, propriétés du navigateur) ne sont vus que par la liste des fournisseurs.</li>
+    <li>La reconnaissance des boutons de consentement repose sur les outils les plus courants et sur le texte des boutons ; un bandeau inhabituel peut passer inaperçu.</li>
+    <li>Le démasquage des CNAME n'existe que sous Firefox : Chrome n'offre pas la résolution DNS aux extensions.</li>
+    <li>Le score dépend de ce qui s'est passé pendant votre visite : il peut varier d'une visite à l'autre.</li>
+  </ul>
+
+  <h2>7. Versions des règles</h2>
+  <ul>
+    <li><strong>1.9</strong> — aucune pénalité modifiée ; publication de cette page.</li>
+    <li><strong>1.7</strong> — l'empreinte observée déclenche la pénalité fingerprinting ; services neutres et scripts non identifiés exclus.</li>
+    <li><strong>1.6</strong> — pénalité « Respect de votre refus » (15 points).</li>
+    <li><strong>1.2</strong> — les cookies tiers sont enfin vus sous Chrome (8 points) ; ceux des CDN et des outils de consentement ne comptent plus.</li>
+    <li><strong>1.1</strong> — score fondé sur l'impact : catégories, régies majeures, réputation.</li>
+  </ul>
+  <p>Le détail de chaque version est dans le journal des modifications (<code>CHANGELOG.md</code>) du dépôt.</p>
+
+  <div class="contact-box">
+    <h3>Contact</h3>
+    <p>
+      Une erreur dans une liste, un score qui vous semble injuste ?<br><br>
+      <strong>ZEDD</strong> – Agence web, Grenoble (France)<br>
+      Email : <a href="mailto:support@zedd.fr">support@zedd.fr</a><br>
+      Code et listes : <a href="https://github.com/feixeth/zedd-herald" target="_blank" rel="noopener">github.com/feixeth/zedd-herald</a>
+    </p>
+  </div>
+
+  <footer>
+    ZeddHerald est un projet open-source développé par ZEDD · Grenoble, France<br>
+    Un miroir, pas un bloqueur.
+  </footer>
+
+</div>
+</body>
+</html>

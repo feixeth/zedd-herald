@@ -37,18 +37,14 @@ const info = computed(() => describeConsent(props.state, { t, tn, formatTime }, 
 .icon { flex-shrink: 0; margin-top: 1px; }
 .title { font-size: 12px; font-weight: 700; }
 .body { font-size: 11px; line-height: 1.45; color: var(--zh-muted); margin-top: 2px; }
-.bad { border-color: #7f1d1d; background: #2a0e0e; }
-.bad .icon, .bad .title { color: #fca5a5; }
-.warn { border-color: #78350f; background: #261a06; }
-.warn .icon, .warn .title { color: #fcd34d; }
-.ok { border-color: #14532d; background: #0b2416; }
-.ok .icon, .ok .title { color: #86efac; }
-.tip .icon, .tip .title { color: #93c5fd; }
+.bad { border-color: var(--zh-bad-line); background: var(--zh-bad-bg); }
+.bad .icon, .bad .title { color: var(--zh-bad-fg); }
+.warn { border-color: var(--zh-warn-line); background: var(--zh-warn-bg); }
+.warn .icon, .warn .title { color: var(--zh-warn-fg); }
+.ok { border-color: var(--zh-ok-line); background: var(--zh-ok-bg); }
+.ok .icon, .ok .title { color: var(--zh-ok-fg); }
+.tip .icon, .tip .title { color: var(--zh-info-fg); }
 @media print {
-  .bad .icon, .bad .title { color: #991b1b; }
-  .warn .icon, .warn .title { color: #92400e; }
-  .ok .icon, .ok .title { color: #166534; }
-  .tip .icon, .tip .title { color: #1d4ed8; }
   .bad, .warn, .ok { background: var(--zh-panel); }
 }
 </style>

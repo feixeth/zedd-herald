@@ -700,5 +700,89 @@
   },
   "new_actor_sites_other": {
     "message": "sur $1 sites"
+  },
+  "settings_theme": {
+    "message": "Thème"
+  },
+  "theme_system": {
+    "message": "Comme le système"
+  },
+  "theme_light": {
+    "message": "Clair"
+  },
+  "theme_dark": {
+    "message": "Sombre"
+  },
+  "welcome_title": {
+    "message": "Bienvenue dans ZeddHerald"
+  },
+  "welcome_lead": {
+    "message": "Un miroir de ce que les sites font de votre vie privée. ZeddHerald ne bloque rien : il montre qui est contacté, quand, et ce que ça vous coûte."
+  },
+  "welcome_mirror_title": {
+    "message": "Il montre, il ne bloque pas"
+  },
+  "welcome_mirror_body": {
+    "message": "Les sites fonctionnent comme d’habitude. Chaque page reçoit un score sur 100, avec la liste des trackers, du fingerprinting et des cookies tiers."
+  },
+  "welcome_local_title": {
+    "message": "Tout reste dans ce navigateur"
+  },
+  "welcome_local_body": {
+    "message": "Aucun compte, aucun serveur, aucune statistique d’usage. Les listes sont livrées avec l’extension et rien n’est téléchargé pendant la navigation."
+  },
+  "welcome_explain_title": {
+    "message": "Un score qui s’explique"
+  },
+  "welcome_explain_body": {
+    "message": "Chaque point retiré est rattaché à un domaine précis. Les règles du score sont publiques, dans la page Méthodologie."
+  },
+  "welcome_journal_title": {
+    "message": "Le journal, si vous voulez"
+  },
+  "welcome_journal_body": {
+    "message": "Désactivé par défaut. Activé, il garde par site et par jour le score et les acteurs présents, pour voir qui vous suit le plus. Jamais d’adresse complète, rien en navigation privée."
+  },
+  "welcome_journal_on": {
+    "message": "Journal activé"
+  },
+  "welcome_start_title": {
+    "message": "Pour commencer"
+  },
+  "welcome_start_pin": {
+    "message": "Épinglez l’icône ZeddHerald dans la barre d’outils (menu des extensions)."
+  },
+  "welcome_start_open": {
+    "message": "Ouvrez un site puis cliquez sur l’icône : le score s’affiche, avec « Pourquoi ce score »."
+  },
+  "welcome_start_reload": {
+    "message": "Les onglets ouverts avant l’installation doivent être rechargés pour être analysés."
+  },
+  "welcome_not_title": {
+    "message": "Ce que ZeddHerald ne fait pas"
+  },
+  "welcome_not_block": {
+    "message": "Il ne bloque pas les trackers : un bloqueur et ZeddHerald peuvent cohabiter."
+  },
+  "welcome_not_law": {
+    "message": "Il ne juge pas la légalité d’un site : il décrit ce que la page a fait dans votre navigateur."
+  },
+  "welcome_not_server": {
+    "message": "Il ne voit pas la collecte faite par le serveur du site ; il signale quand le score peut être sous-estimé."
+  },
+  "welcome_links": {
+    "message": "Liens"
+  },
+  "welcome_link_method": {
+    "message": "Méthodologie du score"
+  },
+  "welcome_link_privacy": {
+    "message": "Politique de confidentialité"
+  },
+  "welcome_docs_french": {
+    "message": "La méthodologie et la politique de confidentialité sont rédigées en français."
+  },
+  "settings_welcome": {
+    "message": "Revoir la présentation"
   }
 }

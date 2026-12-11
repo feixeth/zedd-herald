@@ -1,28 +1,167 @@
 /* Copyright 2026 Félix De Gaudenzi — ZEDD (https://zedd.fr) — Apache-2.0 */
-/* Couleurs partagées par la popup et la page de rapport. */
+/* Couleurs partagées par toutes les pages. Thème sombre par défaut ; le thème
+   clair s'applique quand <html data-theme="light"> (voir theme.js : réglage
+   « système », « clair » ou « sombre ») et toujours à l'impression. */
 :root {
   --zh-bg: #0f172a;
   --zh-panel: #1e293b;
   --zh-border: #1e293b;
+  --zh-line: #334155;
   --zh-text: #e2e8f0;
   --zh-muted: #94a3b8;
-  --zh-dim: #64748b;
+  --zh-dim: #8494aa;
   --zh-link: #60a5fa;
+  --zh-focus: #60a5fa;
+  --zh-accent: #1d4ed8;
+  --zh-accent-text: #ffffff;
+  --zh-shadow: rgba(0, 0, 0, 0.6);
+  --zh-tip-line: #3d7aed;
+  --zh-score-clean: #22c55e;
+  --zh-score-moderate: #f59e0b;
+  --zh-score-intrusive: #f87171;
+  --zh-score-aggressive: #fda4af;
+  --zh-score-neutral: #8494aa;
+  --zh-bad-fg: #fca5a5;
+  --zh-bad-bg: #2a0e0e;
+  --zh-bad-line: #7f1d1d;
+  --zh-bad-strong: #f87171;
+  --zh-warn-fg: #fcd34d;
+  --zh-warn-bg: #261a06;
+  --zh-warn-line: #78350f;
+  --zh-warn-strong: #f59e0b;
+  --zh-ok-fg: #86efac;
+  --zh-ok-bg: #0b2416;
+  --zh-ok-line: #14532d;
+  --zh-ok-strong: #22c55e;
+  --zh-info-fg: #93c5fd;
+  --zh-cmp-fg: #7dd3fc;
+  --zh-cmp-bg: #0c2340;
+  --zh-cmp-line: #0e4a6a;
+  --zh-cdn-fg: #a5f3fc;
+  --zh-cdn-bg: #164e63;
+  --zh-chip-major-fg: #fca5a5;
+  --zh-chip-major-bg: #450a0a;
+  --zh-chip-major-line: #7f1d1d;
+  --zh-chip-adv-fg: #fecaca;
+  --zh-chip-adv-bg: #7f1d1d;
+  --zh-chip-social-fg: #bbf7d0;
+  --zh-chip-social-bg: #14532d;
+  --zh-chip-analytics-fg: #bfdbfe;
+  --zh-chip-analytics-bg: #1d4ed8;
+  --zh-chip-marketing-fg: #fef3c7;
+  --zh-chip-marketing-bg: #713f12;
+  --zh-drop-bg: #111c33;
+  --zh-drop-hover: #13213d;
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --zh-bg: #ffffff;
+  --zh-panel: #f1f5f9;
+  --zh-border: #cbd5e1;
+  --zh-line: #cbd5e1;
+  --zh-text: #0f172a;
+  --zh-muted: #475569;
+  --zh-dim: #5b6a80;
+  --zh-link: #1d4ed8;
+  --zh-focus: #1d4ed8;
+  --zh-accent: #1d4ed8;
+  --zh-accent-text: #ffffff;
+  --zh-shadow: rgba(15, 23, 42, 0.18);
+  --zh-tip-line: #93c5fd;
+  --zh-score-clean: #15803d;
+  --zh-score-moderate: #b45309;
+  --zh-score-intrusive: #c62828;
+  --zh-score-aggressive: #7f1d1d;
+  --zh-score-neutral: #5b6a80;
+  --zh-bad-fg: #991b1b;
+  --zh-bad-bg: #fef2f2;
+  --zh-bad-line: #fecaca;
+  --zh-bad-strong: #b91c1c;
+  --zh-warn-fg: #92400e;
+  --zh-warn-bg: #fffbeb;
+  --zh-warn-line: #fde68a;
+  --zh-warn-strong: #b45309;
+  --zh-ok-fg: #166534;
+  --zh-ok-bg: #f0fdf4;
+  --zh-ok-line: #bbf7d0;
+  --zh-ok-strong: #15803d;
+  --zh-info-fg: #1d4ed8;
+  --zh-cmp-fg: #075985;
+  --zh-cmp-bg: #f0f9ff;
+  --zh-cmp-line: #bae6fd;
+  --zh-cdn-fg: #155e75;
+  --zh-cdn-bg: #cffafe;
+  --zh-chip-major-fg: #991b1b;
+  --zh-chip-major-bg: #fee2e2;
+  --zh-chip-major-line: #fca5a5;
+  --zh-chip-adv-fg: #7f1d1d;
+  --zh-chip-adv-bg: #fecaca;
+  --zh-chip-social-fg: #166534;
+  --zh-chip-social-bg: #dcfce7;
+  --zh-chip-analytics-fg: #1e40af;
+  --zh-chip-analytics-bg: #dbeafe;
+  --zh-chip-marketing-fg: #92400e;
+  --zh-chip-marketing-bg: #fef3c7;
+  --zh-drop-bg: #f8fafc;
+  --zh-drop-hover: #eff6ff;
+  color-scheme: light;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--zh-bg); color: var(--zh-text); }
 a { color: var(--zh-link); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media print {
-  :root {
+  :root, :root[data-theme="light"] {
     --zh-bg: #ffffff;
     --zh-panel: #f1f5f9;
     --zh-border: #cbd5e1;
+    --zh-line: #cbd5e1;
     --zh-text: #0f172a;
     --zh-muted: #475569;
-    --zh-dim: #64748b;
+    --zh-dim: #5b6a80;
     --zh-link: #1d4ed8;
+    --zh-focus: #1d4ed8;
+    --zh-accent: #1d4ed8;
+    --zh-accent-text: #ffffff;
+    --zh-shadow: rgba(15, 23, 42, 0.18);
+    --zh-tip-line: #93c5fd;
+    --zh-score-clean: #15803d;
+    --zh-score-moderate: #b45309;
+    --zh-score-intrusive: #c62828;
+    --zh-score-aggressive: #7f1d1d;
+    --zh-score-neutral: #5b6a80;
+    --zh-bad-fg: #991b1b;
+    --zh-bad-bg: #fef2f2;
+    --zh-bad-line: #fecaca;
+    --zh-bad-strong: #b91c1c;
+    --zh-warn-fg: #92400e;
+    --zh-warn-bg: #fffbeb;
+    --zh-warn-line: #fde68a;
+    --zh-warn-strong: #b45309;
+    --zh-ok-fg: #166534;
+    --zh-ok-bg: #f0fdf4;
+    --zh-ok-line: #bbf7d0;
+    --zh-ok-strong: #15803d;
+    --zh-info-fg: #1d4ed8;
+    --zh-cmp-fg: #075985;
+    --zh-cmp-bg: #f0f9ff;
+    --zh-cmp-line: #bae6fd;
+    --zh-cdn-fg: #155e75;
+    --zh-cdn-bg: #cffafe;
+    --zh-chip-major-fg: #991b1b;
+    --zh-chip-major-bg: #fee2e2;
+    --zh-chip-major-line: #fca5a5;
+    --zh-chip-adv-fg: #7f1d1d;
+    --zh-chip-adv-bg: #fecaca;
+    --zh-chip-social-fg: #166534;
+    --zh-chip-social-bg: #dcfce7;
+    --zh-chip-analytics-fg: #1e40af;
+    --zh-chip-analytics-bg: #dbeafe;
+    --zh-chip-marketing-fg: #92400e;
+    --zh-chip-marketing-bg: #fef3c7;
+    --zh-drop-bg: #f8fafc;
+    --zh-drop-hover: #eff6ff;
     color-scheme: light;
   }
   .no-print { display: none !important; }

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const TARGETS = ['chrome', 'firefox']
-const PAGES = ['popup', 'report', 'journal']
+const PAGES = ['popup', 'report', 'journal', 'welcome']
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'))
@@ -48,6 +48,8 @@ function extensionAssets(mode) {
 
       cpSync(resolve(__dirname, 'icons'), resolve(outDir, 'icons'), { recursive: true })
       cpSync(resolve(__dirname, '_locales'), resolve(outDir, '_locales'), { recursive: true })
+      // Méthodologie et politique de confidentialité, consultables hors ligne depuis l'accueil.
+      cpSync(resolve(__dirname, 'docs'), resolve(outDir, 'docs'), { recursive: true })
       console.log(`✓ dist/${mode} (v${pkg.version})`)
     }
   }
@@ -73,7 +75,8 @@ export default defineConfig(({ mode }) => {
           'content/behavior': resolve(__dirname, 'src/content/behavior.js'),
           'popup/index': resolve(__dirname, 'src/popup/index.html'),
           'report/index': resolve(__dirname, 'src/report/index.html'),
-          'journal/index': resolve(__dirname, 'src/journal/index.html')
+          'journal/index': resolve(__dirname, 'src/journal/index.html'),
+          'welcome/index': resolve(__dirname, 'src/welcome/index.html')
         },
         output: {
           entryFileNames: '[name].js',

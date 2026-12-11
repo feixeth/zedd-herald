@@ -58,8 +58,10 @@ export function classifyRequest(hostname, url, list) {
   const owner = ownerName(entry.o, list)
 
   let type = entry.k
+  // Les règles des listes ne contiennent jamais de port : « site.net:8443/x » doit valoir « site.net/x ».
+  const target = url.replace(/^([a-z][a-z0-9+.-]*:\/\/[^/?#:]+):\d+/i, '$1')
   for (const { re, action } of compiledRules(list, domain, entry)) {
-    if (!re.test(url)) continue
+    if (!re.test(target)) continue
     if (action === 'i') type = 'cdn'
     else if (action === 'fp') type = 'fingerprinter'
     else type = entry.k === 'cdn' ? (entry.kTrack ?? 'tracker') : entry.k

@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest'
 import { getRootDomain, extractHostname, isAnalyzableUrl, hostnameSuffixes } from '../src/core/domain.js'
 import { classifyRequest } from '../src/core/classify.js'
+import trackerList from '../src/lists/trackers.json'
 import { detectSst } from '../src/core/sst.js'
 import { scoreLabel, scoreColor, degressive, groupTrackers, NEUTRAL_COLOR } from '../src/core/rules.js'
 
@@ -63,6 +64,18 @@ describe('classifyRequest', () => {
 
   it('renvoie unknown sinon', () => {
     expect(cls('https://rien.org/').type).toBe('unknown')
+  })
+
+  it('applique les règles quel que soit le port explicite', () => {
+    expect(cls('https://x.ads.com:8443/widget/embed.js').type).toBe('cdn')
+    expect(cls('http://x.ads.com:80/t.js').type).toBe('tracker')
+  })
+
+  it('reconnaît fbevents.js de Facebook comme tracker, même avec un port', () => {
+    const real = url => classifyRequest(new URL(url).hostname, url, trackerList)
+    expect(real('https://connect.facebook.net/en_US/fbevents.js').type).toBe('tracker')
+    expect(real('http://connect.facebook.net:8776/en_US/fbevents.js').type).toBe('tracker')
+    expect(real('https://connect.facebook.net/image.png').type).toBe('cdn')
   })
 })
 

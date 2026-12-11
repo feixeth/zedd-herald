@@ -1,0 +1,45 @@
+name: Listes
+
+# Chaque mois : nouvelle liste DuckDuckGo, liste reconstruite, scores du banc
+# mis à jour, tests, puis une pull request à relire. Rien n'est publié seul.
+on:
+  schedule:
+    - cron: '0 6 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lists:fetch
+      - run: npm run lists:build
+      # Le banc de sites fixe les scores attendus : il suit la nouvelle liste,
+      # et la pull request montre l'effet sur chaque site.
+      - run: npx vitest run tests/bench.test.js -u
+      - id: tests
+        run: npm test
+        continue-on-error: true
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: listes/mise-a-jour
+          delete-branch: true
+          commit-message: 'chore: monthly tracker list update'
+          title: 'Mise à jour mensuelle des listes'
+          body: |
+            Nouvelle liste DuckDuckGo et liste reconstruite (`src/lists/trackers.json`).
+
+            - Tests : **${{ steps.tests.outcome }}**
+            - Effet sur les scores : voir `tests/__snapshots__/bench.test.js.snap` dans le diff.
+            - Une entreprise renommée ou retirée de la liste fait échouer le test de `src/lists/countries.json` : corriger la table.
+
+            Cette pull request est ouverte par GitHub Actions : la CI ne s'y lance pas d'elle-même. La relancer en poussant un commit, ou fermer puis rouvrir la pull request.

@@ -2,6 +2,22 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.8.0] — 2026-12
+
+Version « qui et où » : qui vous a vu, sur quels sites, et de quel pays il relève.
+
+### Ajouté
+- **Fiches acteurs** dans le journal : un clic sur un acteur liste les sites où il était présent, les plus visités d'abord ; un clic sur un site ouvre son évolution. Tous les acteurs sont accessibles (« Voir les N acteurs »), plus seulement les 12 premiers.
+- **Pays du siège** : table tenue à la main de 253 entreprises (`src/lists/countries.json`), un produit « X (Parent) » héritant du pays du parent. Le journal compte les acteurs par pays et affiche la part établie hors UE/EEE (avec la part des États-Unis) ; le rapport d'une page affiche « Sièges des acteurs : États-Unis 3 · France 1 », repris dans l'export Markdown ; chaque acteur du détail porte son pays.
+- **Nouveaux ces 7 derniers jours** : les acteurs rencontrés pour la première fois cette semaine, absents de tout le journal avant (carte masquée tant que le journal a moins d'une semaine).
+- **Pause du journal** : une heure ou jusqu'à minuit, avec un bandeau et un bouton « Reprendre ». Une page ouverte pendant la pause n'est pas notée, même si elle reste ouverte après.
+- **Sites exclus** : depuis la fiche d'un site (confirmation en deux clics) ou par saisie (« https://www.mabanque.fr/… » devient « mabanque.fr »). Le site n'est plus noté, ses données sont effacées, et un import ne le fait pas revenir.
+
+### Technique
+- `src/core/where.js` (pays, regroupement, parts) et, dans `journal.js`, `isRecorded`, `pauseEnd`, `removeDomain`, `newActors`, `normalizeExcluded` : logique pure, testée (118 tests).
+- Noms de pays par `Intl.DisplayNames`, dans la langue de l'interface.
+- Vérifié de bout en bout dans Chrome et Firefox 162.
+
 ## [1.7.0] — 2026-12
 
 Version « comportement » : ce que les scripts font, pas seulement qui ils sont.

@@ -16,7 +16,7 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.7)
+## Ce que ça fait (v1.8)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
@@ -61,6 +61,8 @@ L'interface est en **français ou en anglais**, selon la langue du navigateur.
 ### Le journal (désactivé par défaut)
 
 Activé depuis la page **« Mon journal »**, il garde dans le navigateur, par site et par jour, le nombre de visites, le score et les acteurs présents. Jamais d'adresse complète, rien en navigation privée, conservation de 30, 90 ou 365 jours, suppression en un clic. La page montre **qui vous suit le plus** (« Google présent sur 71 % des sites visités »), les sites les moins et les plus respectueux, et l'évolution de chacun. Le journal s'exporte en JSON ou CSV et se réimporte (JSON).
+
+**Qui et où (v1.8).** Un clic sur un acteur ouvre sa fiche : les sites où il vous a vu. Chaque acteur porte le pays de son siège social, d'après une table tenue à la main (environ 250 entreprises) : la page compte les acteurs par pays et la part établie hors UE (« 43 % des acteurs rencontrés sont établis hors UE, dont 29 % aux États-Unis »). Le siège ne dit pas où sont stockées les données, mais quel droit s'applique à l'entreprise (le Cloud Act américain, par exemple). Le rapport d'une page affiche aussi ces pays. Une carte liste les **acteurs nouveaux de la semaine**, absents de tout le journal avant. On peut **mettre le journal en pause** (une heure, ou jusqu'à minuit) et **exclure un site** : il n'est plus noté, et ce qui avait été noté pour lui est effacé.
 
 Tout est calculé localement. Aucune donnée ne quitte ton navigateur. Aucun serveur distant, aucune télémétrie, aucun compte.
 
@@ -158,6 +160,7 @@ src/
     classify.js           # Classement d'une requête (règles, propriétaires, CNAME)
     replay.js             # Rejeu d'une capture ou d'un fichier HAR
     explain.js            # « Pourquoi ce score » : chaque point rattaché à un domaine
+    where.js              # Qui et où : pays du siège des acteurs
     export.js             # Export Markdown
     journal.js            # Journal : fusion par site et par jour, synthèse, export/import
     rules.js              # Seuils, couleurs, pénalités (source unique)
@@ -176,6 +179,7 @@ src/
 _locales/                 # Traductions fr et en (mêmes clés, vérifié par les tests)
   lists/
     trackers.json         # Liste générée (ne pas éditer à la main)
+    countries.json        # Pays du siège des entreprises (tenu à la main)
 lists/
   overrides.json          # Corrections et ajouts manuels
   sources/ddg-tds.json    # Snapshot DuckDuckGo
@@ -220,7 +224,7 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1.5 — Journal local (opt-in), « qui vous suit le plus », export JSON/CSV
 - [x] v1.6 — Consentement : test du refus, trackers « après refus »
 - [x] v1.7 — Comportement : fingerprinting observé, CNAME sous Firefox
-- [ ] v1.8 — Qui et où : fiches acteurs, pays des entreprises
+- [x] v1.8 — Qui et où : fiches acteurs, pays des entreprises, pause et sites exclus
 - [ ] v2.0 — Synchronisation Nextcloud (mise de côté pour l'instant)
 
 ---
@@ -256,7 +260,7 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.7)
+## What it does (v1.8)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
@@ -301,6 +305,8 @@ The interface is in **French or English**, following the browser language.
 ### The journal (off by default)
 
 Turned on from the **"My journal"** page, it keeps in the browser, per site and per day, the number of visits, the score and the players present. Never a full address, nothing in private browsing, kept for 30, 90 or 365 days, deleted in one click. The page shows **who follows you most** ("Google present on 71% of sites visited"), the least and most respectful sites, and how each one changed. The journal exports to JSON or CSV and imports back (JSON).
+
+**Who and where (v1.8).** Clicking a player opens its page: the sites where it saw you. Each player carries the country of its headquarters, from a hand-maintained table (about 250 companies): the page counts players by country and the share based outside the EU ("43% of the players met are based outside the EU, 29% in the United States"). Headquarters do not say where data is stored, but which law applies to the company (the US Cloud Act, for example). A page's report shows these countries too. A card lists the **players new this week**, absent from the whole journal before. You can **pause the journal** (one hour, or until midnight) and **exclude a site**: it is no longer recorded, and anything recorded for it is erased.
 
 Everything is calculated locally. No data leaves your browser. No remote servers, no telemetry, no accounts.
 
@@ -398,6 +404,7 @@ src/
     classify.js           # Request classification (rules, owners, CNAME)
     replay.js             # Replay of a capture or HAR file
     explain.js            # "Why this score": every point tied to a domain
+    where.js              # Who and where: players' headquarters country
     export.js             # Markdown export
     journal.js            # Journal: per site and day merge, summary, export/import
     rules.js              # Thresholds, colours, penalties (single source)
@@ -416,6 +423,7 @@ src/
 _locales/                 # fr and en translations (same keys, checked by tests)
   lists/
     trackers.json         # Generated list (do not edit by hand)
+    countries.json        # Companies' headquarters country (hand-maintained)
 lists/
   overrides.json          # Manual corrections and additions
   sources/ddg-tds.json    # DuckDuckGo snapshot
@@ -460,7 +468,7 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1.5 — Local journal (opt-in), "who follows you most", JSON/CSV export
 - [x] v1.6 — Consent: the refusal test, trackers "after refusal"
 - [x] v1.7 — Behaviour: observed fingerprinting, CNAME on Firefox
-- [ ] v1.8 — Who and where: player pages, company countries
+- [x] v1.8 — Who and where: player pages, company countries, pause and excluded sites
 - [ ] v2.0 — Nextcloud sync (set aside for now)
 
 ---

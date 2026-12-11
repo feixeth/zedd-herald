@@ -19,6 +19,11 @@
       <button type="button" class="btn primary" @click="setSetting('journal', true)">{{ t('journal_enable') }}</button>
     </section>
 
+    <p v-if="loaded && settings.journal && paused" class="paused no-print" role="status">
+      <span>{{ t('pause_banner', pauseLabel) }}</span>
+      <button type="button" class="btn" @click="resume">{{ t('pause_resume') }}</button>
+    </p>
+
     <template v-if="loaded && (settings.journal || hasData)">
       <div class="filters no-print" role="group" :aria-label="t('period_label')">
         <button v-for="p in PERIODS" :key="p.key" type="button" class="seg" :aria-pressed="period === p.key" @click="period = p.key">
@@ -38,6 +43,9 @@
           </div>
           <div class="tile"><div class="tile-value">{{ formatPercent(summary.shares.major) }}</div><div class="tile-label">{{ t('stat_major') }}</div></div>
           <div class="tile"><div class="tile-value">{{ formatPercent(summary.shares.before) }}</div><div class="tile-label">{{ t('stat_before') }}</div></div>
+          <div v-if="where.outsideEu !== null" class="tile" :title="t('stat_outside_eu_hint', formatPercent(where.us), where.known)">
+            <div class="tile-value">{{ formatPercent(where.outsideEu) }}</div><div class="tile-label">{{ t('stat_outside_eu') }}</div>
+          </div>
           <div v-if="summary.refusedSites" class="tile" :title="tn('stat_refusal_hint', summary.refusedSites)">
             <div class="tile-value">{{ formatPercent(summary.shares.refusalIgnored) }}</div><div class="tile-label">{{ t('stat_refusal') }}</div>
           </div>
@@ -48,13 +56,48 @@
           <p class="hint">{{ t('actors_hint') }}</p>
           <p v-if="!summary.actors.length" class="empty">{{ t('actors_none') }}</p>
           <ol v-else class="bars">
-            <li
-              v-for="a in summary.actors.slice(0, 12)" :key="a.name" class="bar-row" tabindex="0"
-              :title="t('actor_share', a.name, a.sites, summary.sites)" :aria-label="t('actor_share', a.name, a.sites, summary.sites)"
-            >
-              <span class="bar-name">{{ a.name }}</span>
-              <span class="bar-track" aria-hidden="true"><span class="bar-fill" :style="{ width: `${Math.max(a.share * 100, 1.5)}%` }"></span></span>
-              <span class="bar-value">{{ formatPercent(a.share) }}</span>
+            <li v-for="a in visibleActors" :key="a.name" class="actor">
+              <button
+                type="button" class="bar-row" :aria-expanded="selectedActor === a.name"
+                :title="t('actor_share', a.name, a.sites, summary.sites)" @click="selectedActor = selectedActor === a.name ? null : a.name"
+              >
+                <span class="bar-name">{{ a.name }}<small class="bar-country">{{ countryName(countryOf(a.name)) }}</small></span>
+                <span class="bar-track" aria-hidden="true"><span class="bar-fill" :style="{ width: `${Math.max(a.share * 100, 1.5)}%` }"></span></span>
+                <span class="bar-value">{{ formatPercent(a.share) }}</span>
+              </button>
+              <div v-if="selectedActor === a.name" class="actor-card">
+                <p class="actor-line">{{ t('actor_share', a.name, a.sites, summary.sites) }} · {{ t('actor_country', countryName(countryOf(a.name))) }}</p>
+                <ul class="actor-sites">
+                  <li v-for="d in a.domains" :key="d"><button type="button" class="chip-btn" @click="select(d)">{{ d }}</button></li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+          <button v-if="summary.actors.length > ACTORS_SHOWN" type="button" class="link-btn no-print" @click="showAllActors = !showAllActors">
+            {{ showAllActors ? t('actors_less') : t('actors_all', summary.actors.length) }}
+          </button>
+        </section>
+
+        <section v-if="freshActors" class="card">
+          <h2>{{ t('new_actors_title') }}</h2>
+          <p class="hint">{{ t('new_actors_hint') }}</p>
+          <p v-if="!freshActors.length" class="empty small">{{ t('new_actors_none') }}</p>
+          <ul v-else class="fresh">
+            <li v-for="a in freshActors" :key="a.name" :title="t('new_actor_detail', formatDay(a.first), a.domains.join(', '))">
+              <strong>{{ a.name }}</strong>
+              <small>{{ countryName(countryOf(a.name)) }} · {{ tn('new_actor_sites', a.domains.length) }}</small>
+            </li>
+          </ul>
+        </section>
+
+        <section v-if="countries.length" class="card">
+          <h2>{{ t('countries_title') }}</h2>
+          <p class="hint">{{ t('countries_hint') }}</p>
+          <ol class="bars">
+            <li v-for="c in countries" :key="c.country ?? 'unknown'" class="bar-row static" :title="c.actors.join(', ')">
+              <span class="bar-name">{{ countryName(c.country) }}<small v-if="c.country && !EU_EEA.has(c.country)" class="bar-country">{{ t('country_outside_eu') }}</small></span>
+              <span class="bar-track" aria-hidden="true"><span class="bar-fill" :class="{ unknown: !c.country }" :style="{ width: `${Math.max(c.count / summary.actors.length * 100, 1.5)}%` }"></span></span>
+              <span class="bar-value">{{ c.count }}</span>
             </li>
           </ol>
         </section>
@@ -106,6 +149,9 @@
                     </tr>
                   </tbody>
                 </table>
+                <button type="button" class="btn small danger no-print" @click="exclude(s.domain)">
+                  {{ confirmExclude === s.domain ? t('exclude_confirm') : t('exclude_site') }}
+                </button>
               </div>
             </li>
           </ul>
@@ -125,6 +171,30 @@
           <option v-for="d in RETENTION_CHOICES" :key="d" :value="d">{{ t('retention_days', d) }}</option>
         </select>
       </label>
+      <div class="row wrap">
+        <span>{{ t('pause_label') }}</span>
+        <template v-if="paused">
+          <span class="muted">{{ t('pause_until', pauseLabel) }}</span>
+          <button type="button" class="btn small" @click="resume">{{ t('pause_resume') }}</button>
+        </template>
+        <template v-else>
+          <button v-for="c in PAUSE_CHOICES" :key="c" type="button" class="btn small" :disabled="!settings.journal" @click="pause(c)">{{ t(`pause_${c}`) }}</button>
+        </template>
+      </div>
+      <p class="hint">{{ t('pause_hint') }}</p>
+      <div class="row wrap">
+        <span>{{ t('excluded_label') }}</span>
+        <span v-if="!settings.excluded.length" class="muted">{{ t('excluded_none') }}</span>
+        <span v-for="d in settings.excluded" :key="d" class="chip-btn static">
+          {{ d }}
+          <button type="button" class="unx" :aria-label="t('excluded_remove', d)" :title="t('excluded_remove', d)" @click="unexclude(d)">×</button>
+        </span>
+      </div>
+      <form class="row wrap" @submit.prevent="addExcluded">
+        <input v-model="excludeInput" class="text" type="text" :placeholder="t('excluded_placeholder')" :aria-label="t('excluded_placeholder')" spellcheck="false" autocomplete="off" />
+        <button type="submit" class="btn small">{{ t('excluded_add') }}</button>
+      </form>
+      <p class="hint">{{ t('excluded_hint') }}</p>
       <p class="hint">{{ t('settings_language') }}</p>
       <div class="actions">
         <button type="button" class="btn" :disabled="!hasData" @click="exportJson">{{ t('export_json') }}</button>
@@ -148,10 +218,12 @@ import { ref, computed, onMounted, nextTick } from 'vue'
 import browser from 'webextension-polyfill'
 import {
   DAY_PREFIX, DEFAULT_SETTINGS, RETENTION_CHOICES, dayKey, shiftDay, daysFromStorage, summarize,
-  staleKeys, toJsonExport, toCsv, parseImport, mergeImport
+  staleKeys, toJsonExport, toCsv, parseImport, mergeImport,
+  PAUSE_CHOICES, NEW_ACTORS_DAYS, pauseEnd, isPaused, normalizeExcluded, removeDomain, newActors
 } from '../core/journal.js'
 import { scoreColor } from '../core/rules.js'
-import { t, tn, formatDay, formatPercent } from '../i18n.js'
+import { t, tn, formatDay, formatPercent, formatTime, countryName } from '../i18n.js'
+import { EU_EEA, countryOf, byCountry, countryShares } from '../core/where.js'
 
 // Firefox refuse d'écrire dans storage les objets réactifs de Vue (Proxy non clonable).
 const plain = value => JSON.parse(JSON.stringify(value))
@@ -168,6 +240,13 @@ const selected = ref(null)
 const message = ref('')
 const confirmPurge = ref(false)
 const sitesSection = ref(null)
+const selectedActor = ref(null)
+const showAllActors = ref(false)
+const ACTORS_SHOWN = 12
+const confirmExclude = ref(null)
+const excludeInput = ref('')
+const now = ref(Date.now())
+setInterval(() => { now.value = Date.now() }, 30000)
 
 document.title = `ZeddHerald · ${t('journal_title')}`
 
@@ -177,6 +256,22 @@ const summary = computed(() => {
   const p = PERIODS.find(x => x.key === period.value)
   const from = p.days ? shiftDay(today, p.days - 1) : '0000-00-00'
   return summarize(days.value, from, today)
+})
+const visibleActors = computed(() => showAllActors.value ? summary.value.actors : summary.value.actors.slice(0, ACTORS_SHOWN))
+const actorNames = computed(() => summary.value.actors.map(a => a.name))
+const countries = computed(() => byCountry(actorNames.value))
+const where = computed(() => countryShares(actorNames.value))
+const paused = computed(() => isPaused(settings.value, now.value))
+const pauseLabel = computed(() => {
+  const end = settings.value.pausedUntil
+  return dayKey(end - 1) === dayKey(now.value) ? formatTime(end) : t('pause_midnight')
+})
+// Acteurs vus pour la première fois ces 7 derniers jours ; null si le journal est trop récent.
+const freshActors = computed(() => {
+  const today = dayKey(now.value)
+  const from = shiftDay(today, NEW_ACTORS_DAYS - 1)
+  const first = Object.keys(days.value).sort()[0]
+  return first && first < from ? newActors(days.value, from, today) : null
 })
 const filteredSites = computed(() => {
   const q = filter.value.trim().toLowerCase()
@@ -194,6 +289,61 @@ async function setSetting(key, value) {
   settings.value = { ...settings.value, [key]: value }
   await browser.storage.local.set({ settings: plain(settings.value) })
   if (key === 'retentionDays') await prune()
+}
+
+async function saveSettings(next) {
+  settings.value = { ...DEFAULT_SETTINGS, ...next }
+  await browser.storage.local.set({ settings: plain(settings.value) })
+}
+
+async function pause(choice) {
+  const at = Date.now()
+  now.value = at
+  await saveSettings({ ...settings.value, pausedFrom: at, pausedUntil: pauseEnd(choice, at) })
+}
+
+async function resume() {
+  now.value = Date.now()
+  await saveSettings({ ...settings.value, pausedUntil: 0 })
+}
+
+// Exclure un site : il n'est plus noté, et ce qui était déjà noté est effacé.
+async function excludeDomain(domain) {
+  if (!settings.value.excluded.includes(domain)) {
+    await saveSettings({ ...settings.value, excluded: [...settings.value.excluded, domain].sort() })
+  }
+  const changed = removeDomain(days.value, domain)
+  const set = {}
+  const remove = []
+  for (const [day, v] of Object.entries(changed)) {
+    if (v) set[DAY_PREFIX + day] = v
+    else remove.push(DAY_PREFIX + day)
+  }
+  if (Object.keys(set).length) await browser.storage.local.set(plain(set))
+  if (remove.length) await browser.storage.local.remove(remove)
+  message.value = t('excluded_done', domain)
+}
+
+async function exclude(domain) {
+  if (confirmExclude.value !== domain) {
+    confirmExclude.value = domain
+    setTimeout(() => { if (confirmExclude.value === domain) confirmExclude.value = null }, 5000)
+    return
+  }
+  confirmExclude.value = null
+  selected.value = null
+  await excludeDomain(domain)
+}
+
+async function addExcluded() {
+  const d = normalizeExcluded(excludeInput.value)
+  if (!d) { message.value = t('excluded_invalid'); return }
+  excludeInput.value = ''
+  await excludeDomain(d)
+}
+
+async function unexclude(domain) {
+  await saveSettings({ ...settings.value, excluded: settings.value.excluded.filter(d => d !== domain) })
 }
 
 async function prune() {
@@ -226,6 +376,8 @@ async function importFile(event) {
   try {
     if (file.size > 50 * 1024 * 1024) throw Object.assign(new Error('too big'), { code: 'journal_invalid' })
     const imported = parseImport(JSON.parse(await file.text()))
+    // Les sites exclus ne reviennent pas par un import.
+    for (const entries of Object.values(imported)) for (const d of settings.value.excluded) delete entries[d]
     const oldest = shiftDay(dayKey(Date.now()), settings.value.retentionDays - 1)
     let skipped = 0
     for (const day of Object.keys(imported)) {
@@ -291,8 +443,21 @@ h2 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: 
 .tile-unit { font-size: 12px; color: var(--zh-muted); font-weight: 400; }
 .tile-label { font-size: 11px; color: var(--zh-muted); margin-top: 4px; line-height: 1.35; }
 .bars { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.bar-row { display: grid; grid-template-columns: minmax(110px, 200px) 1fr 44px; align-items: center; gap: 10px; border-radius: 4px; }
+.bar-row {
+  width: 100%; display: grid; grid-template-columns: minmax(110px, 220px) 1fr 44px; align-items: center; gap: 10px;
+  border-radius: 4px; background: none; border: 0; padding: 2px 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.bar-row.static { cursor: default; }
+.bar-row[aria-expanded="true"] .bar-name { font-weight: 700; }
 .bar-name { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-country { font-size: 10px; color: var(--zh-dim); margin-left: 6px; }
+.bar-fill.unknown { background: var(--zh-dim); }
+.actor-card { margin: 4px 0 8px; padding: 8px 10px; border-radius: 6px; background: var(--zh-bg); }
+.actor-line { font-size: 11px; color: var(--zh-muted); margin-bottom: 6px; }
+.actor-sites { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+.chip-btn { font: inherit; font-size: 11px; color: var(--zh-text); background: var(--zh-panel); border: 1px solid #334155; border-radius: 10px; padding: 2px 8px; cursor: pointer; }
+.chip-btn:hover { border-color: var(--zh-link); }
+.link-btn { font: inherit; font-size: 11px; color: var(--zh-link); background: none; border: 0; padding: 6px 0 0; cursor: pointer; }
 .bar-track { height: 10px; background: var(--zh-bg); border-radius: 0 4px 4px 0; overflow: hidden; display: block; }
 .bar-track.small { height: 8px; }
 .bar-fill { display: block; height: 100%; background: var(--zh-link); border-radius: 0 4px 4px 0; }
@@ -331,6 +496,19 @@ select { font: inherit; font-size: 12px; color: var(--zh-text); background: var(
 .btn:disabled { opacity: 0.45; cursor: default; }
 .btn.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
 .btn.danger { color: #fca5a5; border-color: #7f1d1d; }
+.btn.small { font-size: 11px; padding: 4px 10px; }
+.evolution .btn.small { margin-top: 8px; }
+.row.wrap { flex-wrap: wrap; }
+.muted { color: var(--zh-muted); font-size: 12px; }
+.text { font: inherit; font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border: 1px solid #334155; border-radius: 6px; padding: 5px 8px; min-width: 200px; }
+.chip-btn.static { cursor: default; display: inline-flex; align-items: center; gap: 4px; }
+.unx { font: inherit; font-size: 13px; line-height: 1; color: var(--zh-muted); background: none; border: 0; cursor: pointer; padding: 0 2px; }
+.unx:hover { color: var(--zh-text); }
+.paused { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.35); font-size: 13px; }
+.fresh { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.fresh li { background: var(--zh-bg); border-radius: 8px; padding: 6px 10px; font-size: 12px; display: flex; flex-direction: column; gap: 2px; }
+.fresh small { font-size: 10px; color: var(--zh-dim); }
+.empty.small { font-size: 12px; margin-top: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .notice { font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
 .foot { margin-top: 28px; text-align: center; font-size: 11px; color: var(--zh-dim); }

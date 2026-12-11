@@ -10,7 +10,8 @@ import trackerList from '../src/lists/trackers.json'
 import { analyzeCapture } from '../src/core/replay.js'
 import {
   dayKey, shiftDay, snapshot, mergeVisit, staleKeys, daysFromStorage, summarize,
-  toCsv, toJsonExport, parseImport, mergeImport
+  toCsv, toJsonExport, parseImport, mergeImport,
+  DEFAULT_SETTINGS, isRecorded, isPaused, pauseEnd, normalizeExcluded, removeDomain, newActors
 } from '../src/core/journal.js'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
@@ -70,7 +71,7 @@ describe('synthèse', () => {
     expect(s.sites).toBe(3)
     expect(s.visits).toBe(7)
     expect(s.averageScore).toBe(73) // (30 + 90 + 100) / 3
-    expect(s.actors[0]).toEqual({ name: 'Google', sites: 2, share: 2 / 3 })
+    expect(s.actors[0]).toMatchObject({ name: 'Google', sites: 2, share: 2 / 3 })
     expect(s.shares.major).toBeCloseTo(1 / 3)
     expect(s.shares.before).toBeCloseTo(1 / 3)
     expect(s.worst.map(x => x.domain)).toEqual(['a.fr'])
@@ -119,5 +120,61 @@ describe('export et import', () => {
     expect(Object.keys(more).sort()).toEqual(['2026-12-05', '2026-12-06'])
     expect(more['2026-12-05']['a.fr']).toEqual(DAYS['2026-12-05']['a.fr'])
     expect(more['2026-12-05']['c.fr'].n).toBe(5)
+  })
+})
+
+describe('pause, exclusion et nouveaux acteurs (v1.8)', () => {
+  const base = { ...DEFAULT_SETTINGS, journal: true }
+
+  it('ne note rien pendant une pause, ni une visite commencée pendant la pause', () => {
+    const s = { ...base, pausedFrom: 1000, pausedUntil: 5000 }
+    expect(isRecorded(s, 'a.fr', 500, 2000)).toBe(false) // maintenant en pause
+    expect(isRecorded(s, 'a.fr', 2000, 6000)).toBe(false) // ouverte pendant la pause
+    expect(isRecorded(s, 'a.fr', 500, 6000)).toBe(true) // ouverte avant, pause finie
+    expect(isRecorded(s, 'a.fr', 5000, 6000)).toBe(true)
+    expect(isRecorded({ ...s, journal: false }, 'a.fr', 9000, 9000)).toBe(false)
+    expect(isPaused(s, 4999)).toBe(true)
+    expect(isPaused({ ...s, pausedUntil: 0 }, 2000)).toBe(false)
+  })
+
+  it('calcule la fin de pause : une heure ou minuit local', () => {
+    const at = new Date(2026, 11, 11, 15, 20).getTime()
+    expect(pauseEnd('hour', at)).toBe(at + 3600000)
+    expect(pauseEnd('day', at)).toBe(new Date(2026, 11, 12, 0, 0).getTime())
+  })
+
+  it('exclut un site et normalise la saisie', () => {
+    expect(isRecorded({ ...base, excluded: ['banque.fr'] }, 'banque.fr', 1, 1)).toBe(false)
+    expect(isRecorded({ ...base, excluded: ['banque.fr'] }, 'autre.fr', 1, 1)).toBe(true)
+    expect(normalizeExcluded(' https://www.Banque.fr/compte?x=1 ')).toBe('banque.fr')
+    expect(normalizeExcluded('sous.domaine.fr:8080')).toBe('sous.domaine.fr')
+    expect(normalizeExcluded('localhost')).toBeNull()
+    expect(normalizeExcluded('pas un domaine')).toBeNull()
+    expect(normalizeExcluded('')).toBeNull()
+  })
+
+  it('retire un site de tous les jours, en signalant les jours devenus vides', () => {
+    const days = {
+      '2026-12-09': { 'banque.fr': { n: 1 }, 'a.fr': { n: 2 } },
+      '2026-12-10': { 'banque.fr': { n: 3 } },
+      '2026-12-11': { 'a.fr': { n: 1 } }
+    }
+    expect(removeDomain(days, 'banque.fr')).toEqual({ '2026-12-09': { 'a.fr': { n: 2 } }, '2026-12-10': null })
+    expect(days['2026-12-10']).toEqual({ 'banque.fr': { n: 3 } }) // pas de mutation
+  })
+
+  it('trouve les acteurs vus pour la première fois dans la période', () => {
+    const days = {
+      '2026-11-30': { 'a.fr': { a: ['Google', 'Criteo'] } },
+      '2026-12-08': { 'b.fr': { a: ['Google', 'TikTok'] }, 'c.fr': { a: ['TikTok', 'Yandex'] } },
+      '2026-12-09': { 'd.fr': { a: ['Yandex', 'Criteo'] } }
+    }
+    expect(newActors(days, '2026-12-05', '2026-12-11')).toEqual([
+      { name: 'TikTok', first: '2026-12-08', domains: ['b.fr', 'c.fr'] },
+      { name: 'Yandex', first: '2026-12-08', domains: ['c.fr', 'd.fr'] }
+    ])
+    // Journal commencé dans la période : rien n'est « nouveau ».
+    expect(newActors(days, '2026-11-30', '2026-12-11')).toEqual([])
+    expect(newActors({}, '2026-12-05', '2026-12-11')).toEqual([])
   })
 })

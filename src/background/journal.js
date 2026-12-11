@@ -6,7 +6,7 @@
 // que l'utilisateur ne l'a pas activé, ni pour les fenêtres de navigation privée.
 
 import browser from 'webextension-polyfill'
-import { DAY_PREFIX, DEFAULT_SETTINGS, dayKey, snapshot, mergeVisit, staleKeys } from '../core/journal.js'
+import { DAY_PREFIX, DEFAULT_SETTINGS, dayKey, snapshot, mergeVisit, staleKeys, isRecorded } from '../core/journal.js'
 
 const FLUSH_DELAY_MS = 2000
 
@@ -19,6 +19,8 @@ browser.storage.onChanged.addListener((changes, area) => {
   if (area !== 'local' || !changes.settings) return
   settings = { ...DEFAULT_SETTINGS, ...changes.settings.newValue }
   if (!settings.journal) pending.clear()
+  // Site exclu : ses écritures en attente sont abandonnées.
+  for (const [key, p] of pending) if (settings.excluded?.includes(p.domain)) pending.delete(key)
 })
 
 const pending = new Map()
@@ -28,7 +30,8 @@ let lastPrune = null
 
 /** À appeler à chaque changement d'état d'un onglet. Modifie `state.journaled`. */
 export function noteVisit(state) {
-  if (!settings.journal || !state || state.incognito || !state.startedAt) return
+  if (!state || state.incognito || !state.startedAt) return
+  if (!isRecorded(settings, state.domain, state.startedAt, Date.now())) return
   const day = dayKey(state.startedAt)
   const key = `${day}|${state.domain}`
   const p = pending.get(key) ?? { day, domain: state.domain, newVisits: 0 }

@@ -393,7 +393,7 @@
     "message": "Qui vous suit le plus"
   },
   "actors_hint": {
-    "message": "Part des sites visités où chaque acteur était présent (trackers, fingerprinting, tag managers)."
+    "message": "Part des sites visités où chaque acteur était présent (trackers, fingerprinting, tag managers). Cliquez sur un acteur pour voir les sites où il était présent."
   },
   "actor_share": {
     "message": "$1 : présent sur $2 des $3 sites visités"
@@ -595,5 +595,110 @@
   },
   "item_unattributed": {
     "message": "script non identifié"
+  },
+  "country_unknown": {
+    "message": "pays inconnu"
+  },
+  "country_outside_eu": {
+    "message": "hors UE"
+  },
+  "seats_label": {
+    "message": "Sièges des acteurs :"
+  },
+  "seats_hint": {
+    "message": "Pays du siège social des entreprises présentes sur la page, d'après une table tenue à la main. Le siège ne dit pas où sont stockées les données, mais quel droit s'applique à l'entreprise (par exemple le Cloud Act américain)."
+  },
+  "stat_outside_eu": {
+    "message": "Acteurs établis hors UE"
+  },
+  "stat_outside_eu_hint": {
+    "message": "Dont États-Unis : $1. Calculé sur $2 acteurs au pays connu."
+  },
+  "countries_title": {
+    "message": "Pays des acteurs"
+  },
+  "countries_hint": {
+    "message": "Nombre d'acteurs rencontrés par pays de siège social. Le siège indique le droit qui s'applique à l'entreprise, pas le lieu de stockage des données."
+  },
+  "actor_country": {
+    "message": "siège : $1"
+  },
+  "actors_all": {
+    "message": "Voir les $1 acteurs"
+  },
+  "actors_less": {
+    "message": "Voir moins"
+  },
+  "pause_banner": {
+    "message": "Journal en pause jusqu’à $1 : les visites ne sont pas notées."
+  },
+  "pause_resume": {
+    "message": "Reprendre"
+  },
+  "pause_label": {
+    "message": "Pause :"
+  },
+  "pause_until": {
+    "message": "jusqu’à $1"
+  },
+  "pause_hour": {
+    "message": "1 heure"
+  },
+  "pause_day": {
+    "message": "Jusqu’à demain"
+  },
+  "pause_midnight": {
+    "message": "minuit"
+  },
+  "pause_hint": {
+    "message": "Pendant une pause, rien n’est noté, même les pages ouvertes pendant la pause et restées ouvertes ensuite."
+  },
+  "excluded_label": {
+    "message": "Sites exclus :"
+  },
+  "excluded_none": {
+    "message": "aucun"
+  },
+  "excluded_remove": {
+    "message": "Ne plus exclure $1"
+  },
+  "excluded_placeholder": {
+    "message": "ex. : mabanque.fr"
+  },
+  "excluded_add": {
+    "message": "Exclure"
+  },
+  "excluded_hint": {
+    "message": "Un site exclu n’est jamais noté, et ce qui avait déjà été noté pour lui est effacé. L’analyse dans la popup continue."
+  },
+  "excluded_invalid": {
+    "message": "Nom de domaine non reconnu (ex. : mabanque.fr)."
+  },
+  "excluded_done": {
+    "message": "$1 est exclu du journal ; ses données ont été effacées."
+  },
+  "exclude_site": {
+    "message": "Exclure ce site du journal"
+  },
+  "exclude_confirm": {
+    "message": "Confirmer : exclure et effacer ses données"
+  },
+  "new_actors_title": {
+    "message": "Nouveaux ces 7 derniers jours"
+  },
+  "new_actors_hint": {
+    "message": "Acteurs rencontrés pour la première fois cette semaine, absents de tout le journal avant."
+  },
+  "new_actors_none": {
+    "message": "Aucun nouvel acteur cette semaine."
+  },
+  "new_actor_detail": {
+    "message": "Vu pour la première fois le $1, sur : $2"
+  },
+  "new_actor_sites_one": {
+    "message": "sur $1 site"
+  },
+  "new_actor_sites_other": {
+    "message": "sur $1 sites"
   }
 }

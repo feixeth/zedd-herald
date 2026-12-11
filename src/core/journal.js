@@ -19,7 +19,10 @@ import { countBeforeInteraction, consentSummary } from './explain.js'
 
 export const DAY_PREFIX = 'j:'
 export const RETENTION_CHOICES = [30, 90, 365]
-export const DEFAULT_SETTINGS = { journal: false, retentionDays: 90 }
+// excluded : sites jamais notés · pausedFrom/pausedUntil : pause en cours (ms)
+export const DEFAULT_SETTINGS = { journal: false, retentionDays: 90, excluded: [], pausedFrom: 0, pausedUntil: 0 }
+export const PAUSE_CHOICES = ['hour', 'day']
+export const NEW_ACTORS_DAYS = 7
 export const EXPORT_FORMAT = 'zeddherald-journal'
 export const EXPORT_VERSION = 1
 export const CATEGORIES = ['advertising_major', 'advertising', 'social', 'analytics', 'marketing', 'other']
@@ -107,6 +110,71 @@ export function daysFromStorage(all) {
   return days
 }
 
+/** Fin d'une pause : dans une heure, ou à minuit (heure locale). */
+export function pauseEnd(choice, now) {
+  if (choice === 'hour') return now + 3600000
+  const d = new Date(now)
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime()
+}
+
+export function isPaused(settings, now) {
+  return now < (settings.pausedUntil || 0)
+}
+
+/**
+ * Une visite est-elle notée ? Journal activé, site non exclu, et ni la visite
+ * ni le moment présent dans une pause.
+ */
+export function isRecorded(settings, domain, startedAt, now) {
+  if (!settings.journal || isPaused(settings, now)) return false
+  if (startedAt >= (settings.pausedFrom || 0) && startedAt < (settings.pausedUntil || 0)) return false
+  return !(settings.excluded ?? []).includes(domain)
+}
+
+/** Domaine accepté dans la liste d'exclusion (minuscules, sans www.), ou null. */
+export function normalizeExcluded(input) {
+  const d = String(input ?? '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/[/:?#].*$/, '').replace(/^www\./, '')
+  return d.length <= 253 && d.includes('.') && DOMAIN_RE.test(d) ? d : null
+}
+
+/**
+ * Retire un site du journal. Retourne les jours modifiés : { jour: contenu }
+ * avec null pour un jour devenu vide (clé à supprimer).
+ */
+export function removeDomain(days, domain) {
+  const changed = {}
+  for (const [day, entries] of Object.entries(days)) {
+    if (!entries[domain]) continue
+    const rest = { ...entries }
+    delete rest[domain]
+    changed[day] = Object.keys(rest).length ? rest : null
+  }
+  return changed
+}
+
+/**
+ * Acteurs vus pour la première fois dans [from, to] : [{ name, first, domains }].
+ * Vide si le journal ne remonte pas avant `from` (tout serait « nouveau »).
+ */
+export function newActors(days, from, to) {
+  const keys = Object.keys(days).filter(d => d <= to).sort()
+  if (!keys.length || keys[0] >= from) return []
+  const seen = new Set()
+  const fresh = new Map()
+  for (const day of keys) {
+    for (const [domain, e] of Object.entries(days[day])) {
+      for (const a of e.a ?? []) {
+        if (day < from) { seen.add(a); continue }
+        if (seen.has(a)) continue
+        const f = fresh.get(a) ?? { name: a, first: day, domains: [] }
+        if (!f.domains.includes(domain)) f.domains.push(domain)
+        fresh.set(a, f)
+      }
+    }
+  }
+  return [...fresh.values()].sort((x, y) => y.domains.length - x.domains.length || x.first.localeCompare(y.first) || x.name.localeCompare(y.name))
+}
+
 /**
  * Synthèse sur une période [from, to] (jours inclus).
  * Les parts sont calculées sur les sites distincts, pas sur les visites.
@@ -131,10 +199,17 @@ export function summarize(days, from, to) {
   const list = [...sites.values()]
   const count = list.length
   const share = n => (count ? n / count : 0)
+  // Fiche acteur : sites où il était présent, les plus visités d'abord.
   const actorSites = new Map()
-  for (const s of list) for (const a of s.actors) actorSites.set(a, (actorSites.get(a) ?? 0) + 1)
+  const byVisits = [...list].sort((x, y) => y.visits - x.visits || x.domain.localeCompare(y.domain))
+  for (const s of byVisits) {
+    for (const a of s.actors) {
+      if (!actorSites.has(a)) actorSites.set(a, [])
+      actorSites.get(a).push(s.domain)
+    }
+  }
   const actors = [...actorSites.entries()]
-    .map(([name, n]) => ({ name, sites: n, share: share(n) }))
+    .map(([name, domains]) => ({ name, sites: domains.length, share: share(domains.length), domains }))
     .sort((x, y) => y.sites - x.sites || x.name.localeCompare(y.name))
   const refused = list.filter(s => s.flags.d)
   const byScore = [...list].sort((x, y) => x.score - y.score || x.domain.localeCompare(y.domain))

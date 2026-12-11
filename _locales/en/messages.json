@@ -393,7 +393,7 @@
     "message": "Who follows you most"
   },
   "actors_hint": {
-    "message": "Share of visited sites where each player was present (trackers, fingerprinting, tag managers)."
+    "message": "Share of visited sites where each player was present (trackers, fingerprinting, tag managers). Click a player to see the sites where it was present."
   },
   "actor_share": {
     "message": "$1: present on $2 of $3 sites visited"
@@ -595,5 +595,110 @@
   },
   "item_unattributed": {
     "message": "unidentified script"
+  },
+  "country_unknown": {
+    "message": "unknown country"
+  },
+  "country_outside_eu": {
+    "message": "outside EU"
+  },
+  "seats_label": {
+    "message": "Players based in:"
+  },
+  "seats_hint": {
+    "message": "Headquarters country of the companies on this page, from a hand-maintained table. Headquarters do not say where data is stored, but which law applies to the company (for example the US Cloud Act)."
+  },
+  "stat_outside_eu": {
+    "message": "Players based outside the EU"
+  },
+  "stat_outside_eu_hint": {
+    "message": "Of which United States: $1. Computed on $2 players with a known country."
+  },
+  "countries_title": {
+    "message": "Players’ countries"
+  },
+  "countries_hint": {
+    "message": "Number of players met, by headquarters country. Headquarters indicate the law that applies to the company, not where data is stored."
+  },
+  "actor_country": {
+    "message": "based in: $1"
+  },
+  "actors_all": {
+    "message": "Show all $1 players"
+  },
+  "actors_less": {
+    "message": "Show fewer"
+  },
+  "pause_banner": {
+    "message": "Journal paused until $1: visits are not recorded."
+  },
+  "pause_resume": {
+    "message": "Resume"
+  },
+  "pause_label": {
+    "message": "Pause:"
+  },
+  "pause_until": {
+    "message": "until $1"
+  },
+  "pause_hour": {
+    "message": "1 hour"
+  },
+  "pause_day": {
+    "message": "Until tomorrow"
+  },
+  "pause_midnight": {
+    "message": "midnight"
+  },
+  "pause_hint": {
+    "message": "During a pause nothing is recorded, including pages opened during the pause and still open afterwards."
+  },
+  "excluded_label": {
+    "message": "Excluded sites:"
+  },
+  "excluded_none": {
+    "message": "none"
+  },
+  "excluded_remove": {
+    "message": "Stop excluding $1"
+  },
+  "excluded_placeholder": {
+    "message": "e.g. mybank.com"
+  },
+  "excluded_add": {
+    "message": "Exclude"
+  },
+  "excluded_hint": {
+    "message": "An excluded site is never recorded, and anything already recorded for it is erased. The popup analysis carries on."
+  },
+  "excluded_invalid": {
+    "message": "Domain name not recognized (e.g. mybank.com)."
+  },
+  "excluded_done": {
+    "message": "$1 is excluded from the journal; its data has been erased."
+  },
+  "exclude_site": {
+    "message": "Exclude this site from the journal"
+  },
+  "exclude_confirm": {
+    "message": "Confirm: exclude and erase its data"
+  },
+  "new_actors_title": {
+    "message": "New in the last 7 days"
+  },
+  "new_actors_hint": {
+    "message": "Players met for the first time this week, absent from the whole journal before."
+  },
+  "new_actors_none": {
+    "message": "No new player this week."
+  },
+  "new_actor_detail": {
+    "message": "First seen on $1, on: $2"
+  },
+  "new_actor_sites_one": {
+    "message": "on $1 site"
+  },
+  "new_actor_sites_other": {
+    "message": "on $1 sites"
   }
 }

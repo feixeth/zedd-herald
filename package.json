@@ -1,7 +1,7 @@
 {
   "name": "zeddherald",
-  "version": "1.8.0",
-  "description": "Journal de confidentialité personnel : un miroir, pas un bloqueur.",
+  "version": "1.9.0",
+  "description": "Journal de confidentialit\u00e9 personnel : un miroir, pas un bloqueur.",
   "license": "Apache-2.0",
   "private": true,
   "type": "module",
@@ -16,14 +16,16 @@
     "build": "npm run build:chrome && npm run build:firefox",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "node --test --test-reporter=spec tests/e2e/scenarios.mjs",
     "lint": "eslint .",
     "lint:firefox": "web-ext lint --source-dir dist/firefox",
-    "package": "npm run build && web-ext build --source-dir dist/chrome --artifacts-dir artifacts --filename zeddherald-{version}-chrome.zip --overwrite-dest && web-ext build --source-dir dist/firefox --artifacts-dir artifacts --filename zeddherald-{version}-firefox.zip --overwrite-dest",
+    "package": "npm run build && web-ext build --source-dir dist/chrome --artifacts-dir artifacts --filename zeddherald-{version}-chrome.zip --overwrite-dest && web-ext build --source-dir dist/firefox --artifacts-dir artifacts --filename zeddherald-{version}-firefox.zip --overwrite-dest && node scripts/package-source.mjs",
     "check": "npm run lint && npm test && npm run build && npm run lint:firefox",
     "lists:build": "node scripts/build-lists.mjs",
     "lists:fetch": "node scripts/fetch-lists.mjs",
     "capture": "node scripts/capture/capture-sites.mjs",
-    "capture:har": "node scripts/capture/har-to-fixture.mjs"
+    "capture:har": "node scripts/capture/har-to-fixture.mjs",
+    "store:assets": "node scripts/store-assets.mjs"
   },
   "dependencies": {
     "tldts": "^7.6.6",
@@ -36,7 +38,7 @@
     "eslint": "^9.39.5",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
-    "puppeteer-core": "^24.43.1",
+    "puppeteer-core": "^26.1.0",
     "vite": "^6.4.6",
     "vitest": "^4.1.12",
     "web-ext": "^10.9.0"

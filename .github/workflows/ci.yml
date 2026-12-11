@@ -29,3 +29,21 @@ jobs:
           name: zeddherald-${{ github.sha }}
           path: artifacts/*.zip
           retention-days: 14
+
+  # Tests de bout en bout : l'extension compilée dans un vrai Chrome et un vrai Firefox.
+  e2e:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Navigateurs de test
+        run: |
+          echo "ZH_CHROME=$(npx @puppeteer/browsers install chrome@stable --path "$HOME/.cache/zh-browsers" --format '{{path}}' | tail -1)" >> "$GITHUB_ENV"
+          echo "ZH_FIREFOX=$(npx @puppeteer/browsers install firefox@stable --path "$HOME/.cache/zh-browsers" --format '{{path}}' | tail -1)" >> "$GITHUB_ENV"
+      - run: npm run test:e2e

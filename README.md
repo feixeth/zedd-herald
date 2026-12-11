@@ -16,7 +16,7 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.8)
+## Ce que ça fait (v1.9)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
@@ -56,7 +56,7 @@ Les trackers **chargés avant votre première interaction** (premier clic ou pre
 
 Le **rapport complet** d'un onglet s'ouvre depuis la popup : il se copie en Markdown (ticket, mail, note) ou s'imprime en PDF. Une page **« Analyser un fichier HAR »** produit le même rapport à partir d'un export de l'onglet Réseau, hors ligne.
 
-L'interface est en **français ou en anglais**, selon la langue du navigateur.
+L'interface est en **français ou en anglais**, selon la langue du navigateur, en **thème clair ou sombre** (comme le système, ou au choix dans « Mon journal »). À l'installation, une **page d'accueil** explique en trente secondes ce que l'extension fait et ne fait pas. Les règles du score sont publiques : [Méthodologie](docs/methodologie.html).
 
 ### Le journal (désactivé par défaut)
 
@@ -128,8 +128,12 @@ Développement :
 npm run dev:chrome     # rebuild automatique
 npm test               # tests unitaires (Vitest)
 npm run check          # lint + tests + build + web-ext lint
-npm run package        # zips Chrome et Firefox dans artifacts/
+npm run test:e2e       # bout en bout, Chrome et Firefox (après npm run build)
+npm run package        # zips Chrome et Firefox + archive des sources dans artifacts/
+npm run store:assets   # captures et vignette des stores dans store/images/
 ```
+
+Les tests de bout en bout chargent l'extension compilée dans un vrai Chrome et un vrai Firefox : analyse, refus de cookies, empreinte observée, journal, thèmes et contrastes. Ils cherchent Chrome for Testing dans le cache de puppeteer et Firefox installé, ou les chemins `ZH_CHROME` et `ZH_FIREFOX`. La CI les lance à chaque push. La publication sur les stores est décrite dans [`store/README.md`](store/README.md).
 
 Listes et banc de régression :
 
@@ -175,7 +179,8 @@ src/
   popup/                  # Popup
   report/                 # Rapport complet d'un onglet, analyse de fichier HAR
   journal/                # Page « Mon journal » (aussi page d'options)
-  i18n.js, theme.css
+  welcome/                # Page d'accueil, ouverte à l'installation
+  i18n.js, theme.css, theme.js   # Traductions, couleurs des thèmes clair et sombre
 _locales/                 # Traductions fr et en (mêmes clés, vérifié par les tests)
   lists/
     trackers.json         # Liste générée (ne pas éditer à la main)
@@ -185,8 +190,11 @@ lists/
   sources/ddg-tds.json    # Snapshot DuckDuckGo
 scripts/                  # Construction des listes, captures
 tests/                    # Vitest + banc de régression (fixtures/sites)
-docs/
+  e2e/                    # Bout en bout, Chrome et Firefox (node --test, puppeteer)
+store/                    # Fiches des stores (textes fr/en, captures, procédure)
+docs/                     # Livrées aussi dans l'extension
   politique-confidentialite.html
+  methodologie.html       # Règles du score (vérifiées par les tests)
 manifest.chrome.json
 manifest.firefox.json
 vite.config.js
@@ -225,6 +233,7 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1.6 — Consentement : test du refus, trackers « après refus »
 - [x] v1.7 — Comportement : fingerprinting observé, CNAME sous Firefox
 - [x] v1.8 — Qui et où : fiches acteurs, pays des entreprises, pause et sites exclus
+- [x] v1.9 — Pro : accueil, thème clair, méthodologie publique, tests de bout en bout en CI, fiches des stores
 - [ ] v2.0 — Synchronisation Nextcloud (mise de côté pour l'instant)
 
 ---
@@ -260,7 +269,7 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.8)
+## What it does (v1.9)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
@@ -300,7 +309,7 @@ Trackers **loaded before your first interaction** (first click or keystroke on t
 
 A tab's **full report** opens from the popup: copy it as Markdown (ticket, email, note) or print it to PDF. An **"Analyse a HAR file"** page produces the same report from a Network tab export, offline.
 
-The interface is in **French or English**, following the browser language.
+The interface is in **French or English**, following the browser language, in a **light or dark theme** (following the system, or chosen in "My journal"). On install, a **welcome page** explains in thirty seconds what the extension does and does not do. The scoring rules are public: [Methodology](docs/methodologie.html) (in French).
 
 ### The journal (off by default)
 
@@ -372,8 +381,12 @@ Development:
 npm run dev:chrome     # auto rebuild
 npm test               # unit tests (Vitest)
 npm run check          # lint + tests + build + web-ext lint
-npm run package        # Chrome and Firefox zips in artifacts/
+npm run test:e2e       # end to end, Chrome and Firefox (after npm run build)
+npm run package        # Chrome and Firefox zips + source archive in artifacts/
+npm run store:assets   # store screenshots and tile in store/images/
 ```
+
+End-to-end tests load the built extension in a real Chrome and a real Firefox: analysis, cookie refusal, observed fingerprinting, journal, themes and contrast. They look for Chrome for Testing in the puppeteer cache and the installed Firefox, or the `ZH_CHROME` and `ZH_FIREFOX` paths. CI runs them on every push. Store publishing is described in [`store/README.md`](store/README.md) (in French).
 
 Lists and regression bench:
 
@@ -419,7 +432,8 @@ src/
   popup/                  # Popup
   report/                 # Full tab report, HAR file analysis
   journal/                # "My journal" page (also the options page)
-  i18n.js, theme.css
+  welcome/                # Welcome page, opened on install
+  i18n.js, theme.css, theme.js   # Translations, light and dark theme colours
 _locales/                 # fr and en translations (same keys, checked by tests)
   lists/
     trackers.json         # Generated list (do not edit by hand)
@@ -429,8 +443,11 @@ lists/
   sources/ddg-tds.json    # DuckDuckGo snapshot
 scripts/                  # List building, captures
 tests/                    # Vitest + regression bench (fixtures/sites)
-docs/
+  e2e/                    # End to end, Chrome and Firefox (node --test, puppeteer)
+store/                    # Store listings (fr/en texts, screenshots, procedure)
+docs/                     # Also shipped inside the extension
   politique-confidentialite.html
+  methodologie.html       # Scoring rules (checked by the tests)
 manifest.chrome.json
 manifest.firefox.json
 vite.config.js
@@ -469,6 +486,7 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1.6 — Consent: the refusal test, trackers "after refusal"
 - [x] v1.7 — Behaviour: observed fingerprinting, CNAME on Firefox
 - [x] v1.8 — Who and where: player pages, company countries, pause and excluded sites
+- [x] v1.9 — Pro: welcome page, light theme, public methodology, end-to-end tests in CI, store listings
 - [ ] v2.0 — Nextcloud sync (set aside for now)
 
 ---

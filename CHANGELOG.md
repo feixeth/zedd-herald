@@ -2,6 +2,26 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.9.0] — 2026-12
+
+Version « pro » : prête à être publiée et à être relue par d'autres.
+
+### Ajouté
+- **Page d'accueil** à l'installation : ce que l'extension fait et ne fait pas, comment commencer, activation du journal en un clic, liens vers la méthodologie et la politique de confidentialité.
+- **Thème clair** : suit le système, ou se choisit dans « Mon journal » (système, clair, sombre). Toutes les couleurs passent par des variables de thème ; l'impression reste claire.
+- **Page Méthodologie** (`docs/methodologie.html`) : ce qui est observé, chaque pénalité, les niveaux, ce qui est signalé sans pénalité, les listes, les limites, l'historique des règles. Un test vérifie qu'elle donne exactement les valeurs du code. Elle est livrée avec l'extension, comme la politique de confidentialité.
+- **Tests de bout en bout** dans le dépôt (`tests/e2e/`, `npm run test:e2e`) et dans la CI : l'extension compilée dans Chrome et Firefox, de l'installation au journal, avec un audit des contrastes de chaque page dans les deux thèmes.
+- **Fiches des stores** (`store/`) : procédure Chrome Web Store, addons.mozilla.org et Edge, textes FR/EN, justification des permissions, captures 1280×800 et vignette générées par `npm run store:assets`, archive des sources pour Firefox dans `npm run package`.
+- **Mise à jour mensuelle des listes** : un workflow ouvre chaque mois une pull request avec la nouvelle liste DuckDuckGo et son effet sur les scores.
+
+### Corrigé
+- Contrastes : textes secondaires, rouge des pénalités et badge CMP relevés au niveau WCAG AA (4,5:1) dans les deux thèmes ; les lignes sans pénalité et les domaines neutres ne sont plus atténués par une opacité qui rendait leur texte peu lisible.
+- Les règles d'URL des listes s'appliquaient mal à une adresse avec un port explicite (`site.net:8443/…`) : le port est ignoré.
+
+### Technique
+- `puppeteer-core` 26 en dépendance de développement (tests de bout en bout, captures).
+- 123 tests unitaires, 12 tests de bout en bout (6 par navigateur).
+
 ## [1.8.0] — 2026-12
 
 Version « qui et où » : qui vous a vu, sur quels sites, et de quel pays il relève.

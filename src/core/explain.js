@@ -26,6 +26,7 @@ function spreadFixed(items, points) {
 }
 
 function toEntry(state, { item, points, capped, included, uncounted }) {
+  if (item.kinds) item = { ...item, observed: item.kinds }
   const domain = typeof item === 'string' ? item : item.domain
   const e = { domain, points }
   if (item.owner) e.owner = item.owner
@@ -35,6 +36,10 @@ function toEntry(state, { item, points, capped, included, uncounted }) {
   if (included) e.included = true
   if (uncounted) e.uncounted = true
   if (item.afterRefusal) e.afterRefusal = true
+  if (item.observed) e.observed = [...item.observed]
+  if (item.firstParty) e.firstParty = true
+  if (item.unattributed) e.unattributed = true
+  else if (item.neutral) e.securityProbable = true
   if (typeof item === 'string' && state.cookiesAfterRefusal?.includes(item)) e.cookieAfterRefusal = true
   const before = loadedBeforeInteraction(state, item)
   if (before != null) e.beforeInteraction = before
@@ -70,7 +75,16 @@ export function explainScore(state) {
     ])
   }
   lines.push({ key: 'https', points: b.https, rule: { type: 'fixed', points: PENALTIES.https }, items: [] })
-  add('fingerprinting', { type: 'fixed', points: PENALTIES.fingerprinting }, spreadFixed(r.fingerprinters, b.fingerprinting))
+  const observed = state.observed ?? []
+  const listed = r.fingerprinters.map(f => {
+    const o = observed.find(x => x.domain === f.domain)
+    return o ? { ...f, kinds: o.kinds } : f
+  })
+  const extra = observed.filter(o => !o.neutral && !r.fingerprinters.some(f => f.domain === o.domain))
+  add('fingerprinting', { type: 'fixed', points: PENALTIES.fingerprinting }, [
+    ...spreadFixed([...listed, ...extra], b.fingerprinting),
+    ...observed.filter(o => o.neutral).map(item => ({ item, points: 0, uncounted: true }))
+  ])
   const degressive = [
     ['advMajor', g.advertising_major], ['advertising', g.advertising], ['social', g.social],
     ['analytics', g.analytics], ['marketing', g.marketing], ['other', g.other]

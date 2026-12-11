@@ -72,5 +72,6 @@ export function classifyRequest(hostname, url, list) {
 
 /** Sous-domaine du site qui pointe (CNAME) vers un tracker connu : cible ou null. */
 export function cnameTarget(hostname, list) {
-  return list.cnames?.[hostname] ?? null
+  // dynamicCnames : résolutions DNS faites pendant la navigation (Firefox).
+  return list.cnames?.[hostname] ?? list.dynamicCnames?.get?.(hostname) ?? null
 }

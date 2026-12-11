@@ -150,7 +150,7 @@
     "message": "HTTPS encrypts traffic between your browser and the site. Without it, your data travels in clear text over the network."
   },
   "info_fingerprinting": {
-    "message": "Fingerprinting identifies your browser without cookies, from its technical characteristics (GPU, fonts, resolution, etc.). It is also used against fraud and bots: the fingerprint is taken all the same."
+    "message": "Fingerprinting identifies your browser without cookies, from its technical characteristics (GPU, fonts, resolution, etc.). It is also used against fraud and bots: the fingerprint is taken all the same. ZeddHerald also observes the techniques actually used (canvas, graphics card, audio, fonts) and the script using them. A script from a neutral service (CDN, captcha) is flagged without penalty: it is probably a security tool."
   },
   "info_advMajor": {
     "message": "Advertising pixels of the major platforms (Google, Meta, Amazon, Microsoft, TikTok). Heavy penalty: these players cross your data with billions of other profiles."
@@ -565,5 +565,35 @@
   },
   "stat_refusal_hint_other": {
     "message": "Among the $1 sites where you refused cookies"
+  },
+  "item_observed": {
+    "message": "fingerprint observed: $1"
+  },
+  "item_first_party": {
+    "message": "site’s own script"
+  },
+  "item_security_probable": {
+    "message": "likely a security tool"
+  },
+  "behavior_canvas": {
+    "message": "canvas"
+  },
+  "behavior_webgl": {
+    "message": "graphics card (WebGL)"
+  },
+  "behavior_audio": {
+    "message": "audio"
+  },
+  "behavior_fonts": {
+    "message": "installed fonts"
+  },
+  "observed_badge": {
+    "message": "Fingerprinting observed"
+  },
+  "observed_tooltip": {
+    "message": "Scripts on this page read characteristics of your device to build a fingerprint: $1. This was observed on the page, not inferred from a list."
+  },
+  "item_unattributed": {
+    "message": "unidentified script"
   }
 }

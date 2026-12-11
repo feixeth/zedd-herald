@@ -150,7 +150,7 @@
     "message": "Le protocole HTTPS chiffre les échanges entre votre navigateur et le site. Sans HTTPS, vos données transitent en clair sur le réseau."
   },
   "info_fingerprinting": {
-    "message": "Le fingerprinting identifie votre navigateur sans cookie, via ses caractéristiques techniques (GPU, polices, résolution…). Il sert aussi à la lutte anti-fraude et anti-bot : l’empreinte est prise quand même."
+    "message": "Le fingerprinting identifie votre navigateur sans cookie, via ses caractéristiques techniques (GPU, polices, résolution…). Il sert aussi à la lutte anti-fraude et anti-bot : l’empreinte est prise quand même. ZeddHerald observe aussi les techniques réellement utilisées (canvas, carte graphique, audio, polices) et le script qui les emploie. Un script d'un service neutre (CDN, captcha) est signalé sans pénalité : c'est probablement un outil de sécurité."
   },
   "info_advMajor": {
     "message": "Pixels publicitaires des grandes plateformes (Google, Meta, Amazon, Microsoft, TikTok). Pénalité forte : ces acteurs croisent vos données avec des milliards d’autres profils."
@@ -565,5 +565,35 @@
   },
   "stat_refusal_hint_other": {
     "message": "Sur $1 sites où vous avez refusé les cookies"
+  },
+  "item_observed": {
+    "message": "empreinte observée : $1"
+  },
+  "item_first_party": {
+    "message": "script du site"
+  },
+  "item_security_probable": {
+    "message": "outil de sécurité probable"
+  },
+  "behavior_canvas": {
+    "message": "canvas"
+  },
+  "behavior_webgl": {
+    "message": "carte graphique (WebGL)"
+  },
+  "behavior_audio": {
+    "message": "audio"
+  },
+  "behavior_fonts": {
+    "message": "polices installées"
+  },
+  "observed_badge": {
+    "message": "Empreinte observée"
+  },
+  "observed_tooltip": {
+    "message": "Des scripts de cette page ont lu des caractéristiques de votre appareil pour en faire une empreinte : $1. C'est constaté sur la page, pas déduit d'une liste."
+  },
+  "item_unattributed": {
+    "message": "script non identifié"
   }
 }

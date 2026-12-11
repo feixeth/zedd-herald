@@ -4,7 +4,7 @@
 
 import browser from 'webextension-polyfill'
 import trackerList from '../lists/trackers.json'
-import { createPageState, recordRequest, recordResponseHeaders, watchInteraction, recordInteraction, recordConsent, CONSENT_DECISIONS, STATE_VERSION } from '../core/analyzer.js'
+import { createPageState, recordRequest, recordResponseHeaders, watchInteraction, recordInteraction, recordConsent, recordBehavior, CONSENT_DECISIONS, STATE_VERSION } from '../core/analyzer.js'
 import { classifyRequest } from '../core/classify.js'
 import { extractHostname, getRootDomain } from '../core/domain.js'
 import { journalReady, noteVisit, dropPending } from './journal.js'
@@ -115,16 +115,43 @@ browser.tabs.onRemoved.addListener(tabId => {
   })
 })
 
+// ─── CNAME sous Firefox ───────────────────────────────────────────────────────
+// Firefox sait résoudre un nom (browser.dns) : un sous-domaine du site qui pointe
+// vers un tracker est démasqué au-delà de la liste statique. Le navigateur a de
+// toute façon résolu ce nom pour charger la ressource : rien de plus ne sort.
+const IS_FIREFOX = import.meta.env.MODE === 'firefox'
+const dynamicCnames = new Map()
+const resolved = new Set()
+const list = IS_FIREFOX ? { ...trackerList, dynamicCnames } : trackerList
+const DNS_TIMEOUT_MS = 1500
+const MAX_RESOLVED = 5000
+
+async function revealCname(hostname, state) {
+  if (!IS_FIREFOX || !browser.dns?.resolve || resolved.has(hostname)) return
+  if (getRootDomain(hostname) !== state.domain || trackerList.cnames?.[hostname]) return
+  if (resolved.size >= MAX_RESOLVED) { resolved.clear(); dynamicCnames.clear() }
+  resolved.add(hostname)
+  try {
+    const answer = await Promise.race([
+      browser.dns.resolve(hostname, ['canonical_name']),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('dns timeout')), DNS_TIMEOUT_MS))
+    ])
+    const canonical = answer?.canonicalName?.toLowerCase().replace(/\.$/, '')
+    if (canonical && canonical !== hostname && getRootDomain(canonical) !== state.domain) dynamicCnames.set(hostname, canonical)
+  } catch { /* nom introuvable, hors ligne… : rien à démasquer */ }
+}
+
 // ─── Requêtes ─────────────────────────────────────────────────────────────────
 browser.webRequest.onBeforeRequest.addListener(
   details => {
     // La requête du document principal précède le chargement de la nouvelle page :
     // elle n'appartient pas à la page encore affichée (onCommitted repart de zéro).
     if (details.tabId < 0 || details.type === 'main_frame') return
-    enqueue(() => {
+    enqueue(async () => {
       const state = tabStates.get(details.tabId)
       if (!state) return
-      if (recordRequest(state, details.url, trackerList, details.timeStamp)) publish(details.tabId, state)
+      if (IS_FIREFOX) await revealCname(extractHostname(details.url), state)
+      if (recordRequest(state, details.url, list, details.timeStamp)) publish(details.tabId, state)
       else scheduleSave(details.tabId) // compteurs seulement : pas de badge ni de message
     })
   },
@@ -188,6 +215,20 @@ browser.runtime.onMessage.addListener((message, sender) => {
       const choice = { decision: message.decision, ...(cmp && { cmp }) }
       consentChoices.set(state.domain, choice)
       browser.storage.session.set({ [CONSENT_PREFIX + state.domain]: choice }).catch(() => {})
+    })
+    return
+  }
+  // Technique d'empreinte repérée par l'observateur (src/content/behavior.js),
+  // dans la page ou l'un de ses cadres.
+  if (message?.type === 'BEHAVIOR') {
+    const tabId = sender.tab?.id
+    if (tabId == null || typeof message.kind !== 'string') return
+    const src = typeof message.src === 'string' && /^https?:\/\//.test(message.src) ? message.src : ''
+    enqueue(() => {
+      const state = tabStates.get(tabId)
+      // Message tardif d'une page précédente : le cadre principal doit être sur le site.
+      if (!state || (sender.frameId === 0 && getRootDomain(extractHostname(sender.url)) !== state.domain)) return
+      if (recordBehavior(state, message.kind, src, list, sender.url, Number(message.at))) publish(tabId, state)
     })
     return
   }

@@ -12,7 +12,7 @@ import { PENALTIES, degressive, groupTrackers, scoreLabel, penalizedAfterRefusal
 
 export { thirdPartyDomainCount, loadedBeforeInteraction } from './rules.js'
 
-export const STATE_VERSION = 5
+export const STATE_VERSION = 6
 
 export const CONSENT_DECISIONS = ['refuse', 'accept']
 
@@ -62,7 +62,9 @@ export function createPageState(url, list) {
     // Choix dans le bandeau de cookies : { decision, at, source: 'click'|'remembered', cmp? }.
     consent: null,
     // Domaines tiers ayant déposé un cookie après votre refus.
-    cookiesAfterRefusal: []
+    cookiesAfterRefusal: [],
+    // Empreinte observée : { domain, kinds[], owner, at, firstParty?, neutral? } par script.
+    observed: []
   }
   const rep = list.reputation?.[domain]
   if (rep) state.reputation = { domain, penalty: rep.penalty, reason: rep.reason }
@@ -74,7 +76,7 @@ export function calculateScore(state) {
   if (state.reputation) b.reputation = state.reputation.penalty
   if (!state.flags.hasHTTPS) b.https = PENALTIES.https
   if (state.flags.hasThirdPartyCookies) b.cookies = PENALTIES.cookies
-  if (state.requests.fingerprinters.length > 0) b.fingerprinting = PENALTIES.fingerprinting
+  if (state.requests.fingerprinters.length > 0 || state.observed?.some(o => !o.neutral)) b.fingerprinting = PENALTIES.fingerprinting
   b.tagManagers = degressive(state.requests.tagManagers.length, PENALTIES.tagManagers)
 
   const g = groupTrackers(state.requests.trackers)
@@ -159,6 +161,50 @@ export function recordConsent(state, decision, at, cmp = null, source = 'click')
   if (state.consent?.decision === decision) return false
   state.consent = { decision, at, source }
   if (typeof cmp === 'string' && cmp) state.consent.cmp = cmp.slice(0, 40)
+  rescore(state)
+  return true
+}
+
+export const BEHAVIOR_KINDS = ['canvas', 'webgl', 'audio', 'fonts']
+
+/**
+ * Enregistre une technique d'empreinte observée sur la page.
+ * Un script d'un service neutre (CDN, captcha, anti-robot) est signalé sans
+ * pénalité : c'est probablement un outil de sécurité. Sans adresse de script
+ * (pile masquée par le navigateur), un appel dans la page elle-même n'est pas
+ * attribué au site : il est signalé comme non identifié, sans pénalité.
+ * @param {string} kind canvas | webgl | audio | fonts
+ * @param {string} scriptUrl adresse du script à l'origine de l'appel ('' si inconnue)
+ * @param {string} frameUrl adresse du cadre où l'appel a eu lieu (à défaut de script)
+ * @returns {boolean} true si l'état a changé
+ */
+export function recordBehavior(state, kind, scriptUrl, list, frameUrl, at) {
+  if (!BEHAVIOR_KINDS.includes(kind)) return false
+  const url = scriptUrl || frameUrl
+  const hostname = extractHostname(url)
+  if (!hostname) return false
+  const root = getRootDomain(hostname)
+  const unattributed = !scriptUrl && root === state.domain
+  const known = state.observed.find(o => o.domain === root && !!o.unattributed === unattributed)
+  if (known) {
+    if (known.kinds.includes(kind)) return false
+    known.kinds.push(kind)
+    return true
+  }
+  const entry = { domain: root, kinds: [kind], owner: null }
+  if (Number.isFinite(at)) entry.at = at
+  if (unattributed) {
+    entry.unattributed = true
+    entry.neutral = true
+  } else if (root === state.domain) {
+    entry.firstParty = true
+    entry.owner = state.owner
+  } else {
+    const c = classifyRequest(hostname, url, list)
+    entry.owner = c.owner ?? null
+    if (c.type === 'cdn' || c.type === 'cmp') entry.neutral = true
+  }
+  state.observed.push(entry)
   rescore(state)
   return true
 }

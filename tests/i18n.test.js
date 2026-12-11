@@ -40,6 +40,7 @@ describe('traductions', () => {
     const lines = ['reputation', 'consent', 'https', 'fingerprinting', 'advMajor', 'advertising', 'social', 'analytics', 'marketing', 'other', 'tagManagers', 'cookies']
     for (const k of lines) used.add(`line_${k}`).add(`info_${k}`)
     for (const k of ['advertising_major', 'advertising', 'social', 'analytics', 'marketing']) used.add(`chip_${k}`)
+    for (const k of ['canvas', 'webgl', 'audio', 'fonts']) used.add(`behavior_${k}`)
     expect(used.size).toBeGreaterThan(50)
     expect([...used].filter(k => !fr[k])).toEqual([])
   })

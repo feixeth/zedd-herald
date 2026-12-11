@@ -52,10 +52,12 @@ export function snapshot(state) {
   const g = groupTrackers(r.trackers)
   const actors = new Set()
   for (const i of [...r.trackers, ...r.fingerprinters, ...r.tagManagers]) actors.add(i.owner || i.domain)
+  const observed = (state.observed ?? []).filter(o => !o.neutral)
+  for (const o of observed) if (!o.firstParty) actors.add(o.owner || o.domain)
   const c = {}
   for (const k of CATEGORIES) if (g[k].length) c[k] = g[k].length
   const snap = { s: state.score, a: [...actors].sort(), c }
-  if (r.fingerprinters.length) snap.f = 1
+  if (r.fingerprinters.length || observed.length) snap.f = 1
   if (state.flags.hasThirdPartyCookies) snap.k = 1
   if (state.sstWarning || state.cname) snap.h = 1
   const before = countBeforeInteraction(state)

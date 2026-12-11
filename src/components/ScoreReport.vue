@@ -12,7 +12,11 @@
         <div class="score-sub">{{ tn('score_domains', domains) }} · {{ tn('score_requests', state.requests.total) }}</div>
         <div class="score-disclaimer">{{ t('score_disclaimer') }}</div>
 
-        <div v-if="state.sstWarning || state.cname || beforeCount" class="badges">
+        <div v-if="state.sstWarning || state.cname || beforeCount || observedKinds.length" class="badges">
+          <InfoTip v-if="observedKinds.length" :text="t('observed_tooltip', observedKinds.map(k => t(`behavior_${k}`)).join(', '))" class="badge observed">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            {{ t('observed_badge') }}
+          </InfoTip>
           <InfoTip v-if="state.sstWarning" :text="t('sst_tooltip', state.sstWarning)" class="badge warn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
             {{ t('sst_badge') }}
@@ -74,6 +78,11 @@ const props = defineProps({
 const color = computed(() => scoreColor(props.state.score))
 const domains = computed(() => thirdPartyDomainCount(props.state))
 const beforeCount = computed(() => countBeforeInteraction(props.state))
+// Techniques d'empreinte constatées (hors services neutres), dans un ordre fixe.
+const observedKinds = computed(() => {
+  const kinds = new Set((props.state.observed ?? []).filter(o => !o.neutral).flatMap(o => o.kinds))
+  return ['canvas', 'webgl', 'audio', 'fonts'].filter(k => kinds.has(k))
+})
 const lines = computed(() => explainScore(props.state)
   .filter(l => l.key !== 'other' || l.points > 0 || l.items.length > 0))
 const chips = computed(() => {
@@ -98,6 +107,7 @@ const chips = computed(() => {
 .badge { font-size: 12px; font-weight: 500; }
 .badge.warn { color: var(--zh-text); }
 .badge.moment { color: #fcd34d; }
+.badge.observed { color: #fca5a5; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chip { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 10px; text-transform: uppercase; }
 .chip.advertising_major { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
@@ -117,5 +127,5 @@ const chips = computed(() => {
 .cmp-name { flex: 1; font-size: 12px; }
 .cmp-status { font-size: 11px; font-weight: 600; color: #38bdf8; margin-right: 22px; }
 .chip, .cmp-row { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-@media print { .badge.moment { color: #92400e; } }
+@media print { .badge.moment { color: #92400e; } .badge.observed { color: #991b1b; } }
 </style>

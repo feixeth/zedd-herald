@@ -84,6 +84,10 @@ function notes(item) {
   if (item.sameOwner) n.push(t('item_same_owner'))
   if (item.via === 'cname') n.push(t('item_via_cname'))
   if (item.cookieAfterRefusal) n.push(t('item_cookie_after_refusal'))
+  if (item.observed) n.push(t('item_observed', item.observed.map(k => t(`behavior_${k}`)).join(', ')))
+  if (item.firstParty) n.push(t('item_first_party'))
+  if (item.securityProbable) n.push(t('item_security_probable'))
+  if (item.unattributed) n.push(t('item_unattributed'))
   return n.join(' · ')
 }
 
@@ -124,8 +128,8 @@ const ICONS = {
 .panel-info { font-size: 11px; line-height: 1.5; color: var(--zh-muted); }
 .panel-rule { font-size: 11px; line-height: 1.5; color: var(--zh-text); margin-top: 6px; }
 .panel-items { list-style: none; margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
-.panel-item { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 5px; background: var(--zh-bg); }
-.who { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.panel-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 8px; padding: 4px 8px; border-radius: 5px; background: var(--zh-bg); }
+.who { flex: 1 1 150px; display: flex; flex-direction: column; min-width: 0; }
 .domain { font-size: 11px; color: var(--zh-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .owner { font-size: 11px; color: var(--zh-dim); }
 .moment { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--zh-panel); color: var(--zh-muted); white-space: nowrap; }

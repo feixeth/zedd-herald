@@ -7,7 +7,7 @@
   <main class="page">
     <header class="head">
       <h1>
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <BrandMark :height="28" />
         {{ t('welcome_title') }}
       </h1>
       <p class="lead">{{ t('welcome_lead') }}</p>
@@ -57,7 +57,9 @@
     </nav>
     <p v-if="lang !== 'fr'" class="hint">{{ t('welcome_docs_french') }}</p>
 
-    <footer class="foot">{{ t('report_footer', version) }}</footer>
+    <footer class="foot">{{ t('report_footer', version) }}
+      <p class="by"><a href="https://zedd.fr" target="_blank" rel="noopener">{{ t('made_by') }} <BrandMark variant="zedd" :height="11" label="ZEDD" /></a></p>
+    </footer>
   </main>
 </template>
 
@@ -66,6 +68,7 @@ import { ref, onMounted } from 'vue'
 import browser from 'webextension-polyfill'
 import { t, lang } from '../i18n.js'
 import { DEFAULT_SETTINGS } from '../core/journal.js'
+import BrandMark from '../components/BrandMark.vue'
 
 const CARDS = ['mirror', 'local', 'explain']
 const version = browser.runtime.getManifest().version
@@ -88,7 +91,7 @@ onMounted(async () => {
 
 <style scoped>
 .page { max-width: 760px; margin: 0 auto; padding: 40px 16px 48px; }
-.head h1 { display: flex; align-items: center; gap: 10px; font-size: 26px; margin-bottom: 10px; }
+.head h1 { display: flex; align-items: center; gap: 12px; font-size: 26px; margin-bottom: 10px; }
 .lead { font-size: 15px; line-height: 1.6; color: var(--zh-muted); max-width: 60ch; margin-bottom: 20px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
 .cards .card { margin-top: 0; }
@@ -108,4 +111,8 @@ h2 { font-size: 14px; margin-bottom: 6px; }
 .links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 20px; font-size: 13px; }
 .hint { font-size: 11px; color: var(--zh-dim); margin-top: 6px; }
 .foot { margin-top: 32px; text-align: center; font-size: 11px; color: var(--zh-dim); }
+.by { margin-top: 10px; }
+.by a { display: inline-flex; align-items: center; gap: 6px; color: var(--zh-dim); text-decoration: none; font-size: 11px; }
+.by a:hover { color: var(--zh-text); }
+.by a:focus-visible { outline: 2px solid var(--zh-focus); outline-offset: 2px; border-radius: 3px; }
 </style>

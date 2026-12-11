@@ -7,7 +7,7 @@
   <main class="page">
     <header class="head">
       <h1>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <BrandMark :height="24" />
         {{ t('journal_title') }}
       </h1>
       <p class="lead">{{ t('journal_lead') }}</p>
@@ -216,7 +216,9 @@
       <p class="hint"><a :href="welcomeUrl">{{ t('settings_welcome') }}</a> · <a :href="methodUrl" target="_blank" rel="noopener">{{ t('welcome_link_method') }}</a></p>
     </section>
 
-    <footer class="foot">{{ t('report_footer', version) }}</footer>
+    <footer class="foot">{{ t('report_footer', version) }}
+      <p class="by"><a href="https://zedd.fr" target="_blank" rel="noopener">{{ t('made_by') }} <BrandMark variant="zedd" :height="11" label="ZEDD" /></a></p>
+    </footer>
   </main>
 </template>
 
@@ -230,6 +232,7 @@ import {
 } from '../core/journal.js'
 import { scoreVar } from '../core/rules.js'
 import { THEMES } from '../theme.js'
+import BrandMark from '../components/BrandMark.vue'
 import { t, tn, formatDay, formatPercent, formatTime, countryName } from '../i18n.js'
 import { EU_EEA, countryOf, byCountry, countryShares } from '../core/where.js'
 
@@ -521,6 +524,10 @@ select { font: inherit; font-size: 12px; color: var(--zh-text); background: var(
 .empty.small { font-size: 12px; margin-top: 0; }
 .notice { font-size: 12px; color: var(--zh-text); background: var(--zh-bg); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
 .foot { margin-top: 28px; text-align: center; font-size: 11px; color: var(--zh-dim); }
+.by { margin-top: 10px; }
+.by a { display: inline-flex; align-items: center; gap: 6px; color: var(--zh-dim); text-decoration: none; font-size: 11px; }
+.by a:hover { color: var(--zh-text); }
+.by a:focus-visible { outline: 2px solid var(--zh-focus); outline-offset: 2px; border-radius: 3px; }
 @media print {
   .page { padding: 0; max-width: none; }
   .card, .tile { border: 1px solid var(--zh-border); }

@@ -9,7 +9,7 @@
     <template v-if="liveTab != null">
       <header class="head">
         <h1>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <BrandMark :height="24" />
           {{ t('report_title_live') }}<template v-if="state"> · {{ state.domain }}</template>
         </h1>
         <p v-if="state" class="lead">{{ t('report_live_meta', formatDate(shownAt), state.listVersion ?? '—') }} <span class="no-print">· {{ t('report_live_note') }}</span></p>
@@ -21,7 +21,7 @@
     <template v-else>
       <header class="head">
         <h1>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <BrandMark :height="24" />
           {{ t('report_title_har') }}
         </h1>
         <p class="lead no-print">{{ t('report_lead') }}</p>
@@ -63,6 +63,7 @@
       {{ t('attribution_before') }}
       <a href="https://github.com/duckduckgo/tracker-blocklists" target="_blank" rel="noopener">{{ t('attribution_link') }}</a>
       {{ t('attribution_after') }}
+      <p class="by"><a href="https://zedd.fr" target="_blank" rel="noopener">{{ t('made_by') }} <BrandMark variant="zedd" :height="11" label="ZEDD" /></a></p>
     </footer>
   </main>
 </template>
@@ -74,6 +75,7 @@ import trackerList from '../lists/trackers.json'
 import { harToCapture, analyzeCapture } from '../core/replay.js'
 import { toMarkdown } from '../core/export.js'
 import ScoreReport from '../components/ScoreReport.vue'
+import BrandMark from '../components/BrandMark.vue'
 import { t, tn, pick, formatDate, formatTime, countryName } from '../i18n.js'
 
 const MAX_BYTES = 200 * 1024 * 1024
@@ -194,6 +196,10 @@ onMounted(async () => {
 .btn:hover, .btn:focus-visible { border-color: var(--zh-link); }
 .card { border: 1px solid var(--zh-border); border-radius: 10px; overflow: hidden; }
 .foot { margin-top: 28px; text-align: center; font-size: 11px; line-height: 1.6; color: var(--zh-muted); }
+.by { margin-top: 10px; }
+.by a { display: inline-flex; align-items: center; gap: 6px; color: var(--zh-dim); text-decoration: none; font-size: 11px; }
+.by a:hover { color: var(--zh-text); }
+.by a:focus-visible { outline: 2px solid var(--zh-focus); outline-offset: 2px; border-radius: 3px; }
 @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
 @media print {
   .page { padding: 0; max-width: none; }

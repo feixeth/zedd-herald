@@ -7,9 +7,7 @@
   <div class="popup">
     <header class="header">
       <div class="logo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
+        <BrandMark :height="16" />
         <span>ZeddHerald</span>
       </div>
       <div class="domain">{{ state?.domain || '—' }}</div>
@@ -48,6 +46,7 @@
 import { ref, onMounted } from 'vue'
 import browser from 'webextension-polyfill'
 import ScoreReport from '../components/ScoreReport.vue'
+import BrandMark from '../components/BrandMark.vue'
 import { t } from '../i18n.js'
 
 const state = ref(null)
@@ -91,7 +90,7 @@ onMounted(async () => {
 <style scoped>
 .popup { min-height: 200px; max-height: 580px; overflow-y: auto; }
 .header { padding: 12px 16px 10px; border-bottom: 1px solid var(--zh-border); display: flex; align-items: center; justify-content: space-between; }
-.logo { display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--zh-muted); }
+.logo { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 13px; color: var(--zh-text); }
 .domain { font-size: 12px; color: var(--zh-muted); max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .center-state {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;

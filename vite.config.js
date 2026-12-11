@@ -37,12 +37,14 @@ function extensionAssets(mode) {
       }
       rmSync(resolve(outDir, 'src'), { recursive: true, force: true })
 
-      // Script de page : script classique, pas un module. On l'isole dans une
-      // fonction pour qu'aucune constante ne fuie dans la portée globale.
-      const content = resolve(outDir, 'content/interaction.js')
-      const code = readFileSync(content, 'utf8')
-      if (/^\s*(import|export)\b/m.test(code)) throw new Error('content/interaction.js ne doit ni importer ni exporter')
-      writeFileSync(content, `(() => {\n${code}\n})()\n`)
+      // Scripts de page : scripts classiques, pas des modules. On les isole dans
+      // une fonction pour qu'aucune constante ne fuie dans la portée globale.
+      for (const name of ['interaction', 'behavior']) {
+        const content = resolve(outDir, `content/${name}.js`)
+        const code = readFileSync(content, 'utf8')
+        if (/^\s*(import|export)\b/m.test(code)) throw new Error(`content/${name}.js ne doit ni importer ni exporter`)
+        writeFileSync(content, `(() => {\n${code}\n})()\n`)
+      }
 
       cpSync(resolve(__dirname, 'icons'), resolve(outDir, 'icons'), { recursive: true })
       cpSync(resolve(__dirname, '_locales'), resolve(outDir, '_locales'), { recursive: true })
@@ -68,6 +70,7 @@ export default defineConfig(({ mode }) => {
         input: {
           'background/service-worker': resolve(__dirname, 'src/background/service-worker.js'),
           'content/interaction': resolve(__dirname, 'src/content/interaction.js'),
+          'content/behavior': resolve(__dirname, 'src/content/behavior.js'),
           'popup/index': resolve(__dirname, 'src/popup/index.html'),
           'report/index': resolve(__dirname, 'src/report/index.html'),
           'journal/index': resolve(__dirname, 'src/journal/index.html')

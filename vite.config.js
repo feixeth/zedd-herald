@@ -37,6 +37,13 @@ function extensionAssets(mode) {
       }
       rmSync(resolve(outDir, 'src'), { recursive: true, force: true })
 
+      // Script de page : script classique, pas un module. On l'isole dans une
+      // fonction pour qu'aucune constante ne fuie dans la portée globale.
+      const content = resolve(outDir, 'content/interaction.js')
+      const code = readFileSync(content, 'utf8')
+      if (/^\s*(import|export)\b/m.test(code)) throw new Error('content/interaction.js ne doit ni importer ni exporter')
+      writeFileSync(content, `(() => {\n${code}\n})()\n`)
+
       cpSync(resolve(__dirname, 'icons'), resolve(outDir, 'icons'), { recursive: true })
       cpSync(resolve(__dirname, '_locales'), resolve(outDir, '_locales'), { recursive: true })
       console.log(`✓ dist/${mode} (v${pkg.version})`)

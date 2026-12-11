@@ -2,6 +2,22 @@
 
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions selon [SemVer](https://semver.org/lang/fr/).
 
+## [1.6.0] — 2026-12
+
+Version « consentement » : votre refus de cookies est-il respecté ?
+
+### Ajouté
+- **Le test du refus.** Un clic sur « Refuser » ou « Accepter » dans un bandeau de cookies est repéré : boutons de Didomi, OneTrust, Axeptio, Cookiebot, Usercentrics, Sourcepoint, tarteaucitron, CookieYes, TrustArc, Complianz, iubenda, consentmanager, Google Funding Choices, ou à défaut libellé du bouton dans un bandeau (français, anglais, allemand, espagnol, italien). Les bandeaux dans un cadre (Sourcepoint…) sont couverts.
+- **Nouvelle ligne de score « Respect de votre refus » (−15).** Trackers publicitaires, sociaux, marketing ou inconnus contactés après un refus. Chaque tracker concerné porte la mention « après refus » dans toutes les lignes ; la mesure d'audience, l'anti-fraude et les cookies déposés après le refus sont listés sans pénalité.
+- **Encart dans la popup et le rapport** : refus ignoré, respecté en partie, respecté, cookies acceptés, ou astuce « Testez le refus » quand un bandeau est présent.
+- **Choix retenu par site** le temps de la session (`storage.session`, jamais en navigation privée), pour les pages suivantes où le bandeau ne réapparaît pas.
+- Journal : refus et refus ignoré par site, tuile « Sites qui ignorent votre refus », colonnes CSV `refused` et `refusal_ignored`. Export Markdown : section « Consentement ».
+
+### Technique
+- `src/content/consent.js` (logique pure, testée) inclus dans le script de page, qui tourne désormais dans tous les cadres ; le script compilé est isolé dans une fonction.
+- État v5 (`consent`, `cookiesAfterRefusal`, `afterRefusal` par tracker). `privacy-mgmt.com` (Sourcepoint) ajouté aux outils de consentement.
+- 95 tests. Vérifié de bout en bout dans Chrome et Firefox 162.
+
 ## [1.5.0] — 2026-12
 
 Version « journal » : le miroir à l'échelle de votre navigation, sans rien envoyer.

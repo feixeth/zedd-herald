@@ -16,7 +16,7 @@ Ce projet, c'est une façon de mettre des chiffres sur ce que tu ressens intuiti
 
 ---
 
-## Ce que ça fait (v1.5)
+## Ce que ça fait (v1.6)
 
 L'extension analyse chaque page que tu visites en temps réel et attribue un score de confidentialité entre 0 et 100.
 
@@ -48,7 +48,9 @@ Chaque tracker est affiché avec son **propriétaire** (Google, Meta, Criteo…)
 
 **Pourquoi ce score ?** Chaque ligne du détail se déplie : domaines en cause, points coûtés par chacun, règle appliquée (dégressivité, plafond, pénalité unique). Le score n'a pas de part cachée : la somme des lignes redonne exactement les points perdus.
 
-Les trackers **chargés avant votre première interaction** (premier clic ou première frappe sur la page) sont signalés. ZeddHerald ne lit pas votre choix de consentement : c'est un repère honnête, pas un constat d'infraction.
+Les trackers **chargés avant votre première interaction** (premier clic ou première frappe sur la page) sont signalés.
+
+**Le test du refus.** Quand vous cliquez sur « Refuser » (ou « Accepter ») dans un bandeau de cookies, ZeddHerald le repère : boutons des outils courants (Didomi, OneTrust, Axeptio, Cookiebot, Usercentrics, Sourcepoint, tarteaucitron…), sinon libellé du bouton dans un bandeau. Si des trackers publicitaires, sociaux ou marketing sont contactés après votre refus, le site perd 15 points (« Respect de votre refus ») et chaque tracker concerné porte la mention « après refus ». La mesure d'audience et l'anti-fraude sont signalées sans pénalité, parce qu'elles peuvent être exemptées de consentement. Votre choix est retenu par site le temps de la session (en mémoire, jamais en navigation privée) pour les pages suivantes, où le bandeau ne réapparaît pas. C'est un indicateur fondé sur le bouton cliqué, pas un constat d'infraction.
 
 Le **rapport complet** d'un onglet s'ouvre depuis la popup : il se copie en Markdown (ticket, mail, note) ou s'imprime en PDF. Une page **« Analyser un fichier HAR »** produit le même rapport à partir d'un export de l'onglet Réseau, hors ligne.
 
@@ -160,7 +162,8 @@ src/
     sst.js                # Indices de server-side tagging
     domain.js
   content/
-    interaction.js        # Heure du premier clic ou de la première frappe, rien d'autre
+    interaction.js        # Heure du premier clic, clic « Refuser » / « Accepter » dans un bandeau
+    consent.js            # Reconnaissance des boutons de consentement (logique pure)
   components/             # Rapport : ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
   report/                 # Rapport complet d'un onglet, analyse de fichier HAR
@@ -189,6 +192,8 @@ La détection du fingerprinting repose sur une liste de fournisseurs connus et s
 
 Le server-side tagging est partiellement détectable — l'infrastructure TMS est visible, mais les tags effectivement déclenchés côté serveur restent invisibles. Le score peut donc être sous-estimé sur les sites qui utilisent cette architecture.
 
+Le test du refus dépend du bouton cliqué : un bandeau inconnu au libellé inhabituel peut passer inaperçu, et un choix fait lors d'une session précédente (cookie du site) n'est pas connu de ZeddHerald tant que vous ne cliquez pas à nouveau.
+
 Sur Firefox, Enhanced Tracking Protection bloque certaines requêtes avant que l'extension ne les voie. Les scores y sont généralement plus élevés qu'en réalité. Chrome est la référence de calibrage.
 
 Les listes sont statiques et datées (date visible dans la popup). Elles sont mises à jour à chaque version via `npm run lists:fetch && npm run lists:build`, et le banc de régression montre l'effet sur les scores.
@@ -209,7 +214,10 @@ Les onglets ouverts avant l'installation ou la mise à jour de l'extension doive
 - [x] v1.3 — Justesse : Public Suffix List, listes reconstruites et recalibrées, propriétaires, règles par URL, CNAME, banc de régression, analyse de fichiers HAR
 - [x] v1.4 — Lisibilité : « pourquoi ce score », chargé avant interaction, i18n FR/EN, export Markdown et PDF
 - [x] v1.5 — Journal local (opt-in), « qui vous suit le plus », export JSON/CSV
-- [ ] v2.0 — Synchronisation Nextcloud
+- [x] v1.6 — Consentement : test du refus, trackers « après refus »
+- [ ] v1.7 — Comportement : fingerprinting observé, CNAME sous Firefox
+- [ ] v1.8 — Qui et où : fiches acteurs, pays des entreprises
+- [ ] v2.0 — Synchronisation Nextcloud (mise de côté pour l'instant)
 
 ---
 
@@ -244,7 +252,7 @@ This project is a way to put numbers on something you already intuitively feel.
 
 ---
 
-## What it does (v1.5)
+## What it does (v1.6)
 
 The extension analyzes every page you visit in real time and assigns a privacy score between 0 and 100.
 
@@ -276,7 +284,9 @@ Each tracker is shown with its **owner** (Google, Meta, Criteo, etc.), flagged "
 
 **Why this score?** Each line of the breakdown expands: domains involved, points each one costs, rule applied (degressive steps, cap, one-off penalty). The score has no hidden part: the lines add up exactly to the points lost.
 
-Trackers **loaded before your first interaction** (first click or keystroke on the page) are flagged. ZeddHerald does not read your consent choice: it is an honest pointer, not a finding of infringement.
+Trackers **loaded before your first interaction** (first click or keystroke on the page) are flagged.
+
+**The refusal test.** When you click "Reject" (or "Accept") in a cookie banner, ZeddHerald notices it: buttons of common tools (Didomi, OneTrust, Axeptio, Cookiebot, Usercentrics, Sourcepoint, tarteaucitron…), otherwise the button label inside a banner. If advertising, social or marketing trackers are contacted after you refused, the site loses 15 points ("Respect for your refusal") and each tracker involved is marked "after refusal". Audience measurement and anti-fraud tools are flagged without penalty, as they can be exempt from consent. Your choice is kept per site for the session (in memory, never in private browsing) for later pages where the banner does not show again. It is an indicator based on the button you clicked, not a finding of infringement.
 
 A tab's **full report** opens from the popup: copy it as Markdown (ticket, email, note) or print it to PDF. An **"Analyse a HAR file"** page produces the same report from a Network tab export, offline.
 
@@ -388,7 +398,8 @@ src/
     sst.js                # Server-side tagging hints
     domain.js
   content/
-    interaction.js        # Time of the first click or keystroke, nothing else
+    interaction.js        # Time of the first click, "Reject" / "Accept" click in a banner
+    consent.js            # Consent button recognition (pure logic)
   components/             # Report: ScoreReport, PenaltyRow, DomainList, ScoreRing, InfoTip
   popup/                  # Popup
   report/                 # Full tab report, HAR file analysis
@@ -417,6 +428,8 @@ Fingerprinting detection relies on a list of known vendors and a few URL rules r
 
 Server-side tagging is only partially detectable. The TMS infrastructure can be identified, but the actual tags executed server-side remain invisible. Scores may therefore be underestimated on websites using this architecture.
 
+The refusal test depends on the button you click: an unknown banner with an unusual label can go unnoticed, and a choice made in an earlier session (site cookie) is not known to ZeddHerald until you click again.
+
 On Firefox, Enhanced Tracking Protection blocks certain requests before the extension can observe them. Scores are generally higher than reality. Chrome is used as the calibration reference.
 
 Lists are static and dated (date shown in the popup). They are refreshed with each release via `npm run lists:fetch && npm run lists:build`, and the regression bench shows the effect on scores.
@@ -437,7 +450,10 @@ Tabs opened before the extension was installed or updated must be reloaded to be
 - [x] v1.3 — Accuracy: Public Suffix List, rebuilt and recalibrated lists, owners, URL rules, CNAME, regression bench, HAR file analysis
 - [x] v1.4 — Readability: "why this score", loaded before interaction, FR/EN i18n, Markdown and PDF export
 - [x] v1.5 — Local journal (opt-in), "who follows you most", JSON/CSV export
-- [ ] v2.0 — Nextcloud sync
+- [x] v1.6 — Consent: the refusal test, trackers "after refusal"
+- [ ] v1.7 — Behaviour: observed fingerprinting, CNAME on Firefox
+- [ ] v1.8 — Who and where: player pages, company countries
+- [ ] v2.0 — Nextcloud sync (set aside for now)
 
 ---
 

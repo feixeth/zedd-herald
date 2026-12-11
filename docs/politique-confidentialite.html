@@ -143,7 +143,7 @@
 
   <h1>Politique de confidentialité</h1>
   <p class="subtitle">Audit de confidentialité des sites web que vous visitez.</p>
-  <p class="updated">Dernière mise à jour : décembre 2026 (v1.5) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
+  <p class="updated">Dernière mise à jour : décembre 2026 (v1.6) · Développé par <strong>ZEDD</strong> (Grenoble, France)</p>
 
   <div class="highlight-box">
     <p>
@@ -167,7 +167,8 @@
     <li>Aucune donnée n'est envoyée à un serveur distant, ni à ZEDD ni à des tiers</li>
     <li>Aucun service d'analyse ou de télémétrie n'est intégré dans l'extension</li>
     <li>Un fichier HAR déposé dans la page « Analyser un fichier HAR » est lu et analysé localement, dans le navigateur : il n'est ni envoyé, ni conservé</li>
-    <li>Un petit script ajouté aux pages web note uniquement <strong>l'heure</strong> de votre premier clic ou de votre première frappe sur la page, pour distinguer les trackers chargés avant. Il ne lit ni le contenu de la page, ni ce que vous tapez, ni l'endroit où vous cliquez, et se désactive aussitôt après</li>
+    <li>Un petit script ajouté aux pages web note uniquement <strong>l'heure</strong> de votre premier clic ou de votre première frappe sur la page, pour distinguer les trackers chargés avant. Il ne lit ni le contenu de la page, ni ce que vous tapez</li>
+    <li>Ce script repère aussi un clic sur « Refuser » ou « Accepter » dans un bandeau de cookies : il ne lit que l'identifiant et le libellé du bouton cliqué, et les classes des éléments qui l'entourent, pour savoir s'il s'agit d'un bandeau. Seul le choix (refus ou acceptation), son heure et le nom de l'outil reconnu sont transmis à l'extension. Il ne lit pas les cookies du site</li>
     <li>La copie d'un rapport (Markdown) ou son impression se font par le presse-papiers et la boîte d'impression de votre navigateur, à votre demande : rien n'est envoyé</li>
   </ul>
   <p>
@@ -199,7 +200,7 @@
 
   <div class="permission-card">
     <div class="perm-name">Script de page (content script)</div>
-    <p>Écoute le premier clic ou la première frappe sur la page et transmet seulement l'heure de cet événement à l'extension, dans le navigateur. Aucune autre information n'est lue. Il sert à signaler les trackers « chargés avant votre première interaction ».</p>
+    <p>Écoute le premier clic ou la première frappe sur la page et transmet seulement l'heure de cet événement à l'extension, dans le navigateur. Il repère aussi les clics « Refuser » ou « Accepter » dans un bandeau de cookies, y compris quand le bandeau est dans un cadre, et transmet seulement le choix, son heure et le nom de l'outil de consentement. Il sert à signaler les trackers « chargés avant votre première interaction » et ceux contactés « après votre refus ».</p>
   </div>
 
   <h2>4. Partage de données avec des tiers</h2>
@@ -212,7 +213,7 @@
 
   <h2>5. Stockage local</h2>
   <p>
-    Les résultats d'analyse sont conservés uniquement en mémoire (espace de session du navigateur, <code>storage.session</code>) pendant la durée de la session de navigation sur chaque onglet. Ces données disparaissent automatiquement à la fermeture de l'onglet ou du navigateur.
+    Les résultats d'analyse sont conservés uniquement en mémoire (espace de session du navigateur, <code>storage.session</code>) pendant la durée de la session de navigation sur chaque onglet. Ces données disparaissent automatiquement à la fermeture de l'onglet ou du navigateur. Votre choix dans un bandeau de cookies (refus ou acceptation) y est aussi retenu par site, pour les pages suivantes du même site : il disparaît à la fermeture du navigateur et n'est jamais retenu en navigation privée.
   </p>
   <p>
     <strong>Le journal (désactivé par défaut).</strong> Si vous l'activez depuis la page « Mon journal », l'extension enregistre dans votre navigateur (<code>storage.local</code>), pour chaque site et chaque jour : le nom de domaine du site, le nombre de visites, le score, les noms des acteurs présents (par exemple « Google », « Criteo ») et quelques indicateurs (fingerprinting, cookies tiers, collecte cachée, trackers chargés avant interaction).

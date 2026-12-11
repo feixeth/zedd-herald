@@ -40,7 +40,8 @@
 
 <script setup>
 import { ref, computed, useId } from 'vue'
-import { t, pick } from '../i18n.js'
+import { t, pick, countryName } from '../i18n.js'
+import { countryOf } from '../core/where.js'
 
 const props = defineProps({
   line: { type: Object, required: true },
@@ -80,7 +81,11 @@ const rule = computed(() => {
 
 function notes(item) {
   const n = []
-  if (item.owner) n.push(item.owner)
+  if (item.owner) {
+    n.push(item.owner)
+    const country = countryOf(item.owner)
+    if (country) n.push(countryName(country))
+  }
   if (item.sameOwner) n.push(t('item_same_owner'))
   if (item.via === 'cname') n.push(t('item_via_cname'))
   if (item.cookieAfterRefusal) n.push(t('item_cookie_after_refusal'))

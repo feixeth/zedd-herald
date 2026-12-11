@@ -7,6 +7,7 @@
 
 import { explainScore } from './explain.js'
 import { describeConsent } from './consent-text.js'
+import { pageActors, byCountry } from './where.js'
 
 const esc = s => String(s).replace(/[|\\`*_[\]<>]/g, m => `\\${m}`)
 
@@ -39,6 +40,11 @@ export function toMarkdown(state, i18n, { version, at, url }) {
   if (url) out.push(`<${url}>`, '')
   out.push(`**${t('md_score', state.score, state.label)}**`, '')
   out.push(`_${t('md_meta', version, formatDate(at), state.listVersion ?? '—')}_`, '')
+
+  if (i18n.countryName) {
+    const seats = byCountry(pageActors(state))
+    if (seats.length) out.push(`${t('seats_label')} ${seats.map(s => `${i18n.countryName(s.country)} ${s.count}`).join(' · ')}`, '')
+  }
 
   const consent = describeConsent(state, i18n, { live: false })
   if (consent) out.push(`## ${t('md_consent')}`, '', `**${consent.title}** — ${consent.body.join(' ')}`, '')

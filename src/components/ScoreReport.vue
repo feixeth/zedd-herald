@@ -34,6 +34,9 @@
         <div v-if="chips.length" class="chips">
           <span v-for="c in chips" :key="c.key" class="chip" :class="c.key">{{ t(`chip_${c.key}`, c.count) }}</span>
         </div>
+        <div v-if="seats.length" class="seats" :title="t('seats_hint')">
+          {{ t('seats_label') }} {{ seats.map(s => `${countryName(s.country)} ${s.count}`).join(' · ') }}
+        </div>
       </div>
     </div>
 
@@ -62,7 +65,8 @@
 import { computed } from 'vue'
 import { scoreColor, groupTrackers, thirdPartyDomainCount } from '../core/rules.js'
 import { explainScore, countBeforeInteraction } from '../core/explain.js'
-import { t, tn } from '../i18n.js'
+import { t, tn, countryName } from '../i18n.js'
+import { pageActors, byCountry } from '../core/where.js'
 import ScoreRing from './ScoreRing.vue'
 import PenaltyRow from './PenaltyRow.vue'
 import DomainList from './DomainList.vue'
@@ -85,6 +89,8 @@ const observedKinds = computed(() => {
 })
 const lines = computed(() => explainScore(props.state)
   .filter(l => l.key !== 'other' || l.points > 0 || l.items.length > 0))
+// Pays du siège des acteurs de la page (propriétaire, sinon domaine).
+const seats = computed(() => byCountry(pageActors(props.state)))
 const chips = computed(() => {
   const g = groupTrackers(props.state.requests.trackers)
   return ['advertising_major', 'advertising', 'social', 'analytics', 'marketing']
@@ -109,6 +115,7 @@ const chips = computed(() => {
 .badge.moment { color: #fcd34d; }
 .badge.observed { color: #fca5a5; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.seats { font-size: 11px; color: var(--zh-muted); margin-top: 6px; }
 .chip { font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 10px; text-transform: uppercase; }
 .chip.advertising_major { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
 .chip.advertising { background: #7f1d1d; color: #fecaca; }

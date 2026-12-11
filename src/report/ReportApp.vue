@@ -74,7 +74,7 @@ import trackerList from '../lists/trackers.json'
 import { harToCapture, analyzeCapture } from '../core/replay.js'
 import { toMarkdown } from '../core/export.js'
 import ScoreReport from '../components/ScoreReport.vue'
-import { t, tn, pick, formatDate, formatTime } from '../i18n.js'
+import { t, tn, pick, formatDate, formatTime, countryName } from '../i18n.js'
 
 const MAX_BYTES = 200 * 1024 * 1024
 
@@ -134,7 +134,7 @@ const onPick = e => analyze(e.target.files?.[0])
 const onDrop = e => analyze(e.dataTransfer?.files?.[0])
 
 async function copyMarkdown() {
-  const md = toMarkdown(state.value, { t, tn, pick, formatDate, formatTime }, {
+  const md = toMarkdown(state.value, { t, tn, pick, formatDate, formatTime, countryName }, {
     version, at: shownAt.value, url: capture.value?.finalUrl
   })
   try {

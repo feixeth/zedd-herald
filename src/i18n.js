@@ -44,3 +44,11 @@ export function formatPercent(x) {
 export function formatTime(ms) {
   return new Intl.DateTimeFormat(lang, { timeStyle: 'short' }).format(ms)
 }
+
+const regions = typeof Intl.DisplayNames === 'function' ? new Intl.DisplayNames([lang], { type: 'region' }) : null
+
+/** Nom du pays dans la langue de l'interface (code ISO 3166-1). */
+export function countryName(code) {
+  if (!code) return t('country_unknown')
+  try { return regions?.of(code) ?? code } catch { return code }
+}

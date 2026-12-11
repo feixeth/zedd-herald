@@ -13,6 +13,7 @@ Version « pro » : prête à être publiée et à être relue par d'autres.
 - **Tests de bout en bout** dans le dépôt (`tests/e2e/`, `npm run test:e2e`) et dans la CI : l'extension compilée dans Chrome et Firefox, de l'installation au journal, avec un audit des contrastes de chaque page dans les deux thèmes.
 - **Fiches des stores** (`store/`) : procédure Chrome Web Store, addons.mozilla.org et Edge, textes FR/EN, justification des permissions, captures 1280×800 et vignette générées par `npm run store:assets`, archive des sources pour Firefox dans `npm run package`.
 - **Mise à jour mensuelle des listes** : un workflow ouvre chaque mois une pull request avec la nouvelle liste DuckDuckGo et son effet sur les scores.
+- **Logo ZEDD** : le Z de ZEDD devient l'icône de l'extension (tuile sombre, barre bleue, 16 à 128 px, générées par `npm run icons`) et remplace le bouclier dans les en-têtes ; le logo complet signe le pied des pages (« par ZEDD »), des pages de documentation et de la vignette des stores.
 
 ### Corrigé
 - Contrastes : textes secondaires, rouge des pénalités et badge CMP relevés au niveau WCAG AA (4,5:1) dans les deux thèmes ; les lignes sans pénalité et les domaines neutres ne sont plus atténués par une opacité qui rendait leur texte peu lisible.
@@ -20,7 +21,7 @@ Version « pro » : prête à être publiée et à être relue par d'autres.
 
 ### Technique
 - `puppeteer-core` 26 en dépendance de développement (tests de bout en bout, captures).
-- 123 tests unitaires, 12 tests de bout en bout (6 par navigateur).
+- 126 tests unitaires, 12 tests de bout en bout (6 par navigateur).
 
 ## [1.8.0] — 2026-12
 

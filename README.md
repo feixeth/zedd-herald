@@ -131,6 +131,7 @@ npm run check          # lint + tests + build + web-ext lint
 npm run test:e2e       # bout en bout, Chrome et Firefox (après npm run build)
 npm run package        # zips Chrome et Firefox + archive des sources dans artifacts/
 npm run store:assets   # captures et vignette des stores dans store/images/
+npm run icons          # icônes de l'extension à partir du logo (src/brand.js)
 ```
 
 Les tests de bout en bout chargent l'extension compilée dans un vrai Chrome et un vrai Firefox : analyse, refus de cookies, empreinte observée, journal, thèmes et contrastes. Ils cherchent Chrome for Testing dans le cache de puppeteer et Firefox installé, ou les chemins `ZH_CHROME` et `ZH_FIREFOX`. La CI les lance à chaque push. La publication sur les stores est décrite dans [`store/README.md`](store/README.md).
@@ -384,6 +385,7 @@ npm run check          # lint + tests + build + web-ext lint
 npm run test:e2e       # end to end, Chrome and Firefox (after npm run build)
 npm run package        # Chrome and Firefox zips + source archive in artifacts/
 npm run store:assets   # store screenshots and tile in store/images/
+npm run icons          # extension icons from the logo (src/brand.js)
 ```
 
 End-to-end tests load the built extension in a real Chrome and a real Firefox: analysis, cookie refusal, observed fingerprinting, journal, themes and contrast. They look for Chrome for Testing in the puppeteer cache and the installed Firefox, or the `ZH_CHROME` and `ZH_FIREFOX` paths. CI runs them on every push. Store publishing is described in [`store/README.md`](store/README.md) (in French).

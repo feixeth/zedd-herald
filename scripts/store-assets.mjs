@@ -11,6 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { startServer, launch, sleep } from '../tests/e2e/harness.mjs'
+import { Z_MARK, ZEDD_LOGO, brandSvg } from '../src/brand.js'
 
 const OUT = resolve(dirname(fileURLToPath(import.meta.url)), '../store/images')
 mkdirSync(OUT, { recursive: true })
@@ -55,7 +56,7 @@ function frame([title, body], png, light) {
   const muted = light ? '#334155' : '#a3b1c6'
   return `<!doctype html><meta charset="utf-8"><body style="margin:0;width:1280px;height:800px;display:flex;align-items:center;gap:56px;padding:0 72px;box-sizing:border-box;background:${bg};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
 <div style="flex:1 1 0"><div style="display:flex;align-items:center;gap:10px;color:${muted};font-size:20px;font-weight:600;margin-bottom:28px">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>ZeddHerald</div>
+${brandSvg(Z_MARK, { accent: light ? '#2563eb' : '#60a5fa', body: fg, height: 26 })}ZeddHerald</div>
 <h1 style="font-size:46px;line-height:1.12;margin:0 0 22px;color:${fg};letter-spacing:-0.5px">${title}</h1>
 <p style="font-size:22px;line-height:1.5;margin:0;color:${muted}">${body}</p></div>
 <img src="data:image/png;base64,${png}" style="max-height:700px;max-width:640px;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.35)"></body>`
@@ -136,10 +137,11 @@ async function capture(lang) {
 
   // Vignette promotionnelle (Chrome Web Store, 440×280).
   await out.setViewport({ width: 440, height: 280, deviceScaleFactor: 1 })
-  await out.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;width:440px;height:280px;display:flex;flex-direction:column;justify-content:center;padding:0 40px;box-sizing:border-box;background:#0f172a;color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+  await out.setContent(`<!doctype html><meta charset="utf-8"><body style="margin:0;width:440px;height:280px;display:flex;flex-direction:column;justify-content:center;padding:0 40px;box-sizing:border-box;background:#0f172a;color:#f1f5f9;position:relative;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+${brandSvg(Z_MARK, { accent: '#60a5fa', body: '#f8fafc', height: 54 })}
 <div style="font-size:40px;font-weight:800;margin:14px 0 6px;letter-spacing:-0.5px">ZeddHerald</div>
-<div style="font-size:18px;color:#a3b1c6">${t.tagline}</div></body>`)
+<div style="font-size:18px;color:#a3b1c6">${t.tagline}</div>
+<div style="position:absolute;right:28px;bottom:22px;opacity:.9">${brandSvg(ZEDD_LOGO, { accent: '#60a5fa', body: '#a3b1c6', height: 14 })}</div></body>`)
   writeFileSync(resolve(OUT, `${lang}-promo-440x280.png`), await out.screenshot({ type: 'png' }))
   await ctx.close()
 }

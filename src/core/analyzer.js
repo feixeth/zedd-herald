@@ -8,17 +8,19 @@
 import { getRootDomain, extractHostname, isAnalyzableUrl } from './domain.js'
 import { classifyRequest, cnameTarget, ownerOf } from './classify.js'
 import { detectSst } from './sst.js'
-import { PENALTIES, degressive, groupTrackers, scoreLabel } from './rules.js'
+import { PENALTIES, degressive, groupTrackers, scoreLabel, penalizedAfterRefusal } from './rules.js'
 
 export { thirdPartyDomainCount, loadedBeforeInteraction } from './rules.js'
 
-export const STATE_VERSION = 4
+export const STATE_VERSION = 5
+
+export const CONSENT_DECISIONS = ['refuse', 'accept']
 
 function emptyBreakdown() {
   return {
     reputation: 0, https: 0, cookies: 0, fingerprinting: 0,
     tagManagers: 0, advMajor: 0, advertising: 0, social: 0,
-    analytics: 0, marketing: 0, other: 0
+    analytics: 0, marketing: 0, other: 0, consent: 0
   }
 }
 
@@ -56,7 +58,11 @@ export function createPageState(url, list) {
     // Domaine du tracker vers lequel pointe (CNAME) un sous-domaine du site.
     cname: null,
     // null : inconnu (fichier HAR) ; { at: null } : surveillé, pas encore d'interaction.
-    interaction: null
+    interaction: null,
+    // Choix dans le bandeau de cookies : { decision, at, source: 'click'|'remembered', cmp? }.
+    consent: null,
+    // Domaines tiers ayant déposé un cookie après votre refus.
+    cookiesAfterRefusal: []
   }
   const rep = list.reputation?.[domain]
   if (rep) state.reputation = { domain, penalty: rep.penalty, reason: rep.reason }
@@ -78,6 +84,7 @@ export function calculateScore(state) {
   b.analytics   = degressive(g.analytics.length, PENALTIES.analytics)
   b.marketing   = degressive(g.marketing.length, PENALTIES.marketing)
   b.other       = degressive(g.other.length, PENALTIES.other)
+  if (state.requests.trackers.some(penalizedAfterRefusal)) b.consent = PENALTIES.consent
 
   const lost = Object.values(b).reduce((a, n) => a + n, 0)
   return { score: Math.max(0, 100 - lost), breakdown: b }
@@ -123,6 +130,39 @@ export function recordInteraction(state, at) {
   return true
 }
 
+/** Un refus était-il en vigueur à l'instant `at` ? */
+function refusedAt(state, at) {
+  const c = state.consent
+  return c?.decision === 'refuse' && Number.isFinite(at) && at > c.at
+}
+
+function findTracked(state, root) {
+  const r = state.requests
+  for (const items of [r.trackers, r.fingerprinters, r.tagManagers]) {
+    const item = items.find(i => i.domain === root)
+    if (item) return item
+  }
+  return null
+}
+
+/**
+ * Enregistre votre choix dans le bandeau de cookies. Un même choix répété garde
+ * sa première heure ; un changement d'avis remplace le choix précédent.
+ * @param {'refuse'|'accept'} decision
+ * @param {number} at horodatage (ms depuis l'epoch)
+ * @param {string|null} [cmp] outil de consentement reconnu
+ * @param {'click'|'remembered'} [source] clic sur la page, ou choix déjà fait sur ce site
+ * @returns {boolean} true si l'état a changé
+ */
+export function recordConsent(state, decision, at, cmp = null, source = 'click') {
+  if (!CONSENT_DECISIONS.includes(decision) || !Number.isFinite(at)) return false
+  if (state.consent?.decision === decision) return false
+  state.consent = { decision, at, source }
+  if (typeof cmp === 'string' && cmp) state.consent.cmp = cmp.slice(0, 40)
+  rescore(state)
+  return true
+}
+
 /**
  * Enregistre une requête émise par la page. Modifie `state`.
  * Chaque domaine tiers n'est compté qu'une fois par catégorie de tracking ;
@@ -162,7 +202,16 @@ export function recordRequest(state, url, list, at) {
   }
 
   state.requests.thirdParty++
-  if (isTracked(state, root)) return changed
+  if (isTracked(state, root)) {
+    // Déjà vu : seul compte un nouveau contact après votre refus.
+    const known = findTracked(state, root)
+    if (known && !known.afterRefusal && refusedAt(state, at)) {
+      known.afterRefusal = true
+      rescore(state)
+      return true
+    }
+    return changed
+  }
 
   const c = classified ?? classifyRequest(hostname, url, list)
   const r = state.requests
@@ -177,6 +226,7 @@ export function recordRequest(state, url, list, at) {
   if (item.owner && item.owner === state.owner) item.sameOwner = true
   if (target && classified) item.via = 'cname'
   if (Number.isFinite(at)) item.at = at
+  if (c.type !== 'cmp' && c.type !== 'cdn' && refusedAt(state, at)) item.afterRefusal = true
 
   if (c.type === 'cdn') {
     if (has(r.cdns, root)) return changed
@@ -198,12 +248,17 @@ export function recordRequest(state, url, list, at) {
  * (hors CDN et outils de consentement) déclenche la pénalité cookies.
  * @returns {boolean} true si l'état a changé
  */
-export function recordResponseHeaders(state, url, headers) {
+export function recordResponseHeaders(state, url, headers, at) {
   if (!headers?.some(h => h.name?.toLowerCase() === 'set-cookie')) return false
   const root = getRootDomain(extractHostname(url))
   if (!root || root === state.domain) return false
   if (has(state.requests.cdns, root) || has(state.requests.cmps, root)) return false
-  if (state.cookieDomains.includes(root)) return false
+  let changed = false
+  if (refusedAt(state, at) && !state.cookiesAfterRefusal.includes(root)) {
+    state.cookiesAfterRefusal.push(root)
+    changed = true
+  }
+  if (state.cookieDomains.includes(root)) return changed
   state.cookieDomains.push(root)
   state.flags.hasThirdPartyCookies = true
   rescore(state)

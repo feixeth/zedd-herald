@@ -25,11 +25,12 @@
             <span class="domain">{{ item.domain }}</span>
             <span v-if="notes(item)" class="owner">{{ notes(item) }}</span>
           </span>
-          <span v-if="item.beforeInteraction != null" class="moment" :class="{ before: item.beforeInteraction }">
+          <span v-if="item.afterRefusal" class="moment refused">{{ t('item_after_refusal') }}</span>
+          <span v-else-if="item.beforeInteraction != null" class="moment" :class="{ before: item.beforeInteraction }">
             {{ t(item.beforeInteraction ? 'item_before' : 'item_after') }}
           </span>
           <span class="pts" :class="{ zero: item.points === 0 }">
-            {{ item.points > 0 ? `−${item.points}` : t(item.capped ? 'item_capped' : 'item_included') }}
+            {{ item.points > 0 ? `−${item.points}` : t(item.capped ? 'item_capped' : item.uncounted ? 'item_uncounted' : 'item_included') }}
           </span>
         </li>
       </ul>
@@ -50,7 +51,7 @@ const props = defineProps({
 const isOpen = ref(props.expanded)
 const panelId = useId()
 
-const SEVERE = new Set(['reputation', 'https', 'fingerprinting', 'advMajor', 'advertising', 'social', 'cookies'])
+const SEVERE = new Set(['reputation', 'consent', 'https', 'fingerprinting', 'advMajor', 'advertising', 'social', 'cookies'])
 
 const active = computed(() => props.line.points > 0)
 const statusClass = computed(() => {
@@ -82,12 +83,14 @@ function notes(item) {
   if (item.owner) n.push(item.owner)
   if (item.sameOwner) n.push(t('item_same_owner'))
   if (item.via === 'cname') n.push(t('item_via_cname'))
+  if (item.cookieAfterRefusal) n.push(t('item_cookie_after_refusal'))
   return n.join(' · ')
 }
 
 const WARNING = [['path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3' }], ['path', { d: 'M12 9v4' }], ['path', { d: 'M12 17h.01' }]]
 const ICONS = {
   reputation: WARNING,
+  consent: [['path', { d: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z' }], ['path', { d: 'm14.5 9.5-5 5m0-5 5 5' }]],
   https: [['rect', { width: 18, height: 11, x: 3, y: 11, rx: 2, ry: 2 }], ['path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' }]],
   fingerprinting: [['path', { d: 'M3 7V5a2 2 0 0 1 2-2h2' }], ['path', { d: 'M17 3h2a2 2 0 0 1 2 2v2' }], ['path', { d: 'M21 17v2a2 2 0 0 1-2 2h-2' }], ['path', { d: 'M7 21H5a2 2 0 0 1-2-2v-2' }]],
   advMajor: WARNING,
@@ -127,6 +130,8 @@ const ICONS = {
 .owner { font-size: 11px; color: var(--zh-dim); }
 .moment { font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--zh-panel); color: var(--zh-muted); white-space: nowrap; }
 .moment.before { background: #3b2a06; color: #fcd34d; }
+.moment.refused { background: #450a0a; color: #fca5a5; }
+@media print { .moment.refused { color: #991b1b; } .moment.before { color: #92400e; } }
 .pts { font-size: 11px; font-weight: 700; color: #f87171; white-space: nowrap; }
 .pts.zero { font-weight: 400; color: var(--zh-dim); }
 @media (prefers-reduced-motion: reduce) { .penalty-row { transition: none; } }

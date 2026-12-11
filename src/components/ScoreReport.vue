@@ -33,6 +33,8 @@
       </div>
     </div>
 
+    <ConsentCard :state="state" />
+
     <div class="section">
       <h2 class="section-title">{{ t('section_score') }}</h2>
       <p v-if="!wide" class="section-hint">{{ t('section_score_hint') }}</p>
@@ -61,6 +63,7 @@ import ScoreRing from './ScoreRing.vue'
 import PenaltyRow from './PenaltyRow.vue'
 import DomainList from './DomainList.vue'
 import InfoTip from './InfoTip.vue'
+import ConsentCard from './ConsentCard.vue'
 
 const props = defineProps({
   state: { type: Object, required: true },

@@ -12,9 +12,10 @@
 //   a acteurs (propriétaire, sinon domaine du tracker) · c trackers par catégorie
 //   f fingerprinting · k cookies tiers · h collecte cachée (SST ou CNAME)
 //   b trackers chargés avant la première interaction (max)
+//   d cookies refusés dans le bandeau · r refus ignoré (trackers pénalisés contactés après)
 
 import { groupTrackers, LEVELS } from './rules.js'
-import { countBeforeInteraction } from './explain.js'
+import { countBeforeInteraction, consentSummary } from './explain.js'
 
 export const DAY_PREFIX = 'j:'
 export const RETENTION_CHOICES = [30, 90, 365]
@@ -29,6 +30,7 @@ const MAX_DAYS = 3660
 const MAX_DOMAINS_PER_DAY = 5000
 const MAX_ACTORS = 300
 const CLEAN_MIN = LEVELS[0].min
+const FLAGS = ['f', 'k', 'h', 'd', 'r']
 
 const pad = n => String(n).padStart(2, '0')
 
@@ -58,6 +60,11 @@ export function snapshot(state) {
   if (state.sstWarning || state.cname) snap.h = 1
   const before = countBeforeInteraction(state)
   if (before) snap.b = before
+  const consent = consentSummary(state)
+  if (consent?.decision === 'refuse') {
+    snap.d = 1
+    if (consent.ignored) snap.r = 1
+  }
   return snap
 }
 
@@ -76,7 +83,7 @@ export function mergeVisit(day, domain, snap, at, newVisits) {
     c: { ...(prev?.c ?? {}) }
   }
   for (const [k, v] of Object.entries(snap.c)) e.c[k] = Math.max(e.c[k] ?? 0, v)
-  for (const flag of ['f', 'k', 'h']) if (prev?.[flag] || snap[flag]) e[flag] = 1
+  for (const flag of FLAGS) if (prev?.[flag] || snap[flag]) e[flag] = 1
   const b = Math.max(prev?.b ?? 0, snap.b ?? 0)
   if (b) e.b = b
   if (e.n === 0) e.n = 1
@@ -112,7 +119,7 @@ export function summarize(days, from, to) {
       site.score = e.s
       site.worst = Math.min(site.worst, e.m ?? e.s)
       for (const a of e.a ?? []) site.actors.add(a)
-      for (const f of ['f', 'k', 'h']) if (e[f]) site.flags[f] = true
+      for (const f of FLAGS) if (e[f]) site.flags[f] = true
       if (e.c?.advertising_major) site.flags.major = true
       if (e.b) site.flags.before = true
       site.series.push({ day, score: e.s, worst: e.m ?? e.s, visits: e.n })
@@ -127,6 +134,7 @@ export function summarize(days, from, to) {
   const actors = [...actorSites.entries()]
     .map(([name, n]) => ({ name, sites: n, share: share(n) }))
     .sort((x, y) => y.sites - x.sites || x.name.localeCompare(y.name))
+  const refused = list.filter(s => s.flags.d)
   const byScore = [...list].sort((x, y) => x.score - y.score || x.domain.localeCompare(y.domain))
   return {
     from, to,
@@ -136,8 +144,11 @@ export function summarize(days, from, to) {
     shares: {
       major: share(list.filter(s => s.flags.major).length),
       fingerprinting: share(list.filter(s => s.flags.f).length),
-      before: share(list.filter(s => s.flags.before).length)
+      before: share(list.filter(s => s.flags.before).length),
+      // Parmi les sites où vous avez refusé les cookies : null si aucun.
+      refusalIgnored: refused.length ? refused.filter(s => s.flags.r).length / refused.length : null
     },
+    refusedSites: refused.length,
     actors,
     // Séparés au seuil « Clean » : un site ne peut pas figurer dans les deux listes.
     worst: byScore.filter(s => s.score < CLEAN_MIN).slice(0, 5),
@@ -153,7 +164,7 @@ export function toJsonExport(days, exportedAt) {
 }
 
 const CSV_COLUMNS = ['date', 'domain', 'visits', 'score', 'worst_score', ...CATEGORIES.map(c => `trackers_${c}`),
-  'fingerprinting', 'third_party_cookies', 'hidden_collection', 'before_interaction', 'actors']
+  'fingerprinting', 'third_party_cookies', 'hidden_collection', 'before_interaction', 'refused', 'refusal_ignored', 'actors']
 
 function csvCell(v) {
   let s = String(v ?? '')
@@ -169,7 +180,7 @@ export function toCsv(days) {
       const e = days[day][domain]
       rows.push([
         day, domain, e.n, e.s, e.m ?? e.s, ...CATEGORIES.map(c => e.c?.[c] ?? 0),
-        e.f ? 1 : 0, e.k ? 1 : 0, e.h ? 1 : 0, e.b ?? 0, (e.a ?? []).join(' | ')
+        e.f ? 1 : 0, e.k ? 1 : 0, e.h ? 1 : 0, e.b ?? 0, e.d ? 1 : 0, e.r ? 1 : 0, (e.a ?? []).join(' | ')
       ].map(csvCell).join(','))
     }
   }
@@ -187,7 +198,7 @@ function cleanEntry(e, where) {
     out.a = [...new Set(e.a.filter(a => typeof a === 'string' && a.length > 0 && a.length <= 200))].slice(0, MAX_ACTORS).sort()
   }
   for (const k of CATEGORIES) if (intIn(e.c?.[k], 1, 1e4)) out.c[k] = e.c[k]
-  for (const f of ['f', 'k', 'h']) if (e[f]) out[f] = 1
+  for (const f of FLAGS) if (e[f]) out[f] = 1
   if (intIn(e.b, 1, 1e4)) out.b = e.b
   return out
 }

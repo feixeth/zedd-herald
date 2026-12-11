@@ -4,7 +4,8 @@
 
 import browser from 'webextension-polyfill'
 import trackerList from '../lists/trackers.json'
-import { createPageState, recordRequest, recordResponseHeaders, watchInteraction, recordInteraction, STATE_VERSION } from '../core/analyzer.js'
+import { createPageState, recordRequest, recordResponseHeaders, watchInteraction, recordInteraction, recordConsent, CONSENT_DECISIONS, STATE_VERSION } from '../core/analyzer.js'
+import { classifyRequest } from '../core/classify.js'
 import { extractHostname, getRootDomain } from '../core/domain.js'
 import { journalReady, noteVisit, dropPending } from './journal.js'
 import { scoreColor } from '../core/rules.js'
@@ -17,11 +18,19 @@ import { scoreColor } from '../core/rules.js'
 
 const tabStates = new Map()
 const KEY_PREFIX = 'tab:'
+// Choix de consentement par site, pour les pages suivantes où le bandeau ne
+// réapparaît pas. storage.session : en mémoire, effacé à la fermeture du navigateur.
+const consentChoices = new Map()
+const CONSENT_PREFIX = 'consent:'
 const SAVE_DELAY_MS = 250
 
 const hydrated = browser.storage.session.get(null)
   .then(all => {
     for (const [key, state] of Object.entries(all ?? {})) {
+      if (key.startsWith(CONSENT_PREFIX)) {
+        if (CONSENT_DECISIONS.includes(state?.decision)) consentChoices.set(key.slice(CONSENT_PREFIX.length), state)
+        continue
+      }
       if (!key.startsWith(KEY_PREFIX) || state?.v !== STATE_VERSION) continue
       const tabId = Number(key.slice(KEY_PREFIX.length))
       if (!tabStates.has(tabId)) tabStates.set(tabId, state)
@@ -89,6 +98,8 @@ browser.webNavigation.onCommitted.addListener(details => {
       // Si l'onglet est introuvable (préchargement…), on ne journalise pas.
       const tab = await browser.tabs.get(details.tabId).catch(() => null)
       state.incognito = tab ? tab.incognito : true
+      const choice = !state.incognito && consentChoices.get(state.domain)
+      if (choice) recordConsent(state, choice.decision, details.timeStamp, choice.cmp, 'remembered')
       tabStates.set(details.tabId, state)
     } else {
       tabStates.delete(details.tabId)
@@ -131,12 +142,23 @@ browser.webRequest.onHeadersReceived.addListener(
     if (details.tabId < 0 || !details.responseHeaders) return
     enqueue(() => {
       const state = tabStates.get(details.tabId)
-      if (state && recordResponseHeaders(state, details.url, details.responseHeaders)) publish(details.tabId, state)
+      if (state && recordResponseHeaders(state, details.url, details.responseHeaders, details.timeStamp)) publish(details.tabId, state)
     })
   },
   { urls: ['<all_urls>'] },
   headerOptions
 )
+
+// Google Funding Choices sert son bandeau depuis un sous-domaine de google.com.
+const CONSENT_FRAME_HOSTS = ['fundingchoicesmessages.google.com']
+
+function consentFrameAllowed(sender, state) {
+  const hostname = extractHostname(sender.url)
+  const root = getRootDomain(hostname)
+  if (sender.frameId === 0) return root === state.domain
+  if (root === state.domain || CONSENT_FRAME_HOSTS.includes(hostname)) return true
+  return classifyRequest(hostname, sender.url, trackerList).type === 'cmp'
+}
 
 // ─── Messages ─────────────────────────────────────────────────────────────────
 // Popup et page de rapport : GET_STATE. Script de page (src/content) :
@@ -150,6 +172,24 @@ browser.runtime.onMessage.addListener((message, sender) => {
   if (message?.type === 'JOURNAL_DROP_PENDING' && sender.url?.startsWith(browser.runtime.getURL(''))) {
     dropPending()
     return Promise.resolve(true)
+  }
+  // Clic « Refuser » ou « Accepter » dans un bandeau : depuis la page, ou depuis
+  // un cadre du site ou d'un outil de consentement connu.
+  if (message?.type === 'CONSENT_DECISION') {
+    const tabId = sender.tab?.id
+    if (tabId == null || !CONSENT_DECISIONS.includes(message.decision)) return
+    enqueue(() => {
+      const state = tabStates.get(tabId)
+      if (!state || !consentFrameAllowed(sender, state)) return
+      const cmp = typeof message.cmp === 'string' ? message.cmp : null
+      if (!recordConsent(state, message.decision, Number(message.at), cmp)) return
+      publish(tabId, state)
+      if (state.incognito) return
+      const choice = { decision: message.decision, ...(cmp && { cmp }) }
+      consentChoices.set(state.domain, choice)
+      browser.storage.session.set({ [CONSENT_PREFIX + state.domain]: choice }).catch(() => {})
+    })
+    return
   }
   if (message?.type === 'WATCH_INTERACTION' || message?.type === 'FIRST_INTERACTION') {
     const tabId = sender.tab?.id

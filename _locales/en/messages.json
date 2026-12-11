@@ -490,5 +490,80 @@
   },
   "storage_note": {
     "message": "Stored only in this browser. Never a full page address. Nothing in private browsing. Nothing is sent."
+  },
+  "line_consent": {
+    "message": "Respect for your refusal"
+  },
+  "info_consent": {
+    "message": "You refused cookies in the site's banner. Advertising, social, marketing or unknown trackers contacted afterwards do not respect that choice. Audience measurement and anti-fraud tools are listed without penalty: they can be exempt from consent. Some tools (Google Consent Mode) still send cookieless requests after a refusal: that is still collection. The choice is detected from the button you clicked: an indicator, not proof."
+  },
+  "item_after_refusal": {
+    "message": "after refusal"
+  },
+  "item_cookie_after_refusal": {
+    "message": "cookie set after refusal"
+  },
+  "item_uncounted": {
+    "message": "not counted"
+  },
+  "consent_ignored_title": {
+    "message": "Refusal ignored"
+  },
+  "consent_ignored_body_one": {
+    "message": "$1 tracker contacted after you refused at $2."
+  },
+  "consent_ignored_body_other": {
+    "message": "$1 trackers contacted after you refused at $2."
+  },
+  "consent_partial_title": {
+    "message": "Refusal partly respected"
+  },
+  "consent_partial_body_one": {
+    "message": "$1 audience measurement or anti-fraud tool contacted after you refused at $2 (often exempt from consent)."
+  },
+  "consent_partial_body_other": {
+    "message": "$1 audience measurement or anti-fraud tools contacted after you refused at $2 (often exempt from consent)."
+  },
+  "consent_cookies_body_one": {
+    "message": "$1 third-party domain set a cookie after you refused at $2."
+  },
+  "consent_cookies_body_other": {
+    "message": "$1 third-party domains set a cookie after you refused at $2."
+  },
+  "consent_respected_title": {
+    "message": "Refusal respected"
+  },
+  "consent_respected_body": {
+    "message": "No tracker contacted since you refused at $1."
+  },
+  "consent_remembered": {
+    "message": "Choice made earlier on this site during this session."
+  },
+  "consent_via": {
+    "message": "Banner: $1."
+  },
+  "consent_accepted_title": {
+    "message": "Cookies accepted"
+  },
+  "consent_accepted_body": {
+    "message": "You accepted cookies at $1: trackers loaded afterwards have your consent."
+  },
+  "consent_tip_title": {
+    "message": "Test the refusal"
+  },
+  "consent_tip_body": {
+    "message": "A cookie banner is present. Click \"Reject\": ZeddHerald will tell you whether the site respects your choice."
+  },
+  "md_consent": {
+    "message": "Consent"
+  },
+  "stat_refusal": {
+    "message": "Sites ignoring your refusal"
+  },
+  "stat_refusal_hint_one": {
+    "message": "Among the $1 site where you refused cookies"
+  },
+  "stat_refusal_hint_other": {
+    "message": "Among the $1 sites where you refused cookies"
   }
 }

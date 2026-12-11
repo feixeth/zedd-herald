@@ -6,6 +6,7 @@
 // mail, une note). Les textes viennent de `i18n` : la fonction reste pure.
 
 import { explainScore } from './explain.js'
+import { describeConsent } from './consent-text.js'
 
 const esc = s => String(s).replace(/[|\\`*_[\]<>]/g, m => `\\${m}`)
 
@@ -14,15 +15,17 @@ function domainCell(entry, i18n) {
   if (entry.owner) notes.push(entry.owner)
   if (entry.sameOwner) notes.push(i18n.t('item_same_owner'))
   if (entry.via === 'cname') notes.push(i18n.t('item_via_cname'))
-  if (entry.beforeInteraction === true) notes.push(i18n.t('item_before'))
-  if (entry.points === 0) notes.push(i18n.t(entry.capped ? 'item_capped' : 'item_included'))
+  if (entry.cookieAfterRefusal) notes.push(i18n.t('item_cookie_after_refusal'))
+  if (entry.afterRefusal) notes.push(i18n.t('item_after_refusal'))
+  else if (entry.beforeInteraction === true) notes.push(i18n.t('item_before'))
+  if (entry.points === 0) notes.push(i18n.t(entry.capped ? 'item_capped' : entry.uncounted ? 'item_uncounted' : 'item_included'))
   const pts = entry.points > 0 ? ` −${entry.points}` : ''
   return `${esc(entry.domain)}${pts}${notes.length ? ` (${esc(notes.join(', '))})` : ''}`
 }
 
 /**
  * @param {object} state  état d'analyse
- * @param {{t: Function, pick: Function, formatDate: Function}} i18n
+ * @param {{t: Function, tn: Function, pick: Function, formatDate: Function, formatTime: Function}} i18n
  * @param {{version: string, at: number, url?: string}} meta
  */
 export function toMarkdown(state, i18n, { version, at, url }) {
@@ -32,6 +35,9 @@ export function toMarkdown(state, i18n, { version, at, url }) {
   if (url) out.push(`<${url}>`, '')
   out.push(`**${t('md_score', state.score, state.label)}**`, '')
   out.push(`_${t('md_meta', version, formatDate(at), state.listVersion ?? '—')}_`, '')
+
+  const consent = describeConsent(state, i18n, { live: false })
+  if (consent) out.push(`## ${t('md_consent')}`, '', `**${consent.title}** — ${consent.body.join(' ')}`, '')
 
   const lines = explainScore(state).filter(l => l.points > 0)
   if (lines.length) {

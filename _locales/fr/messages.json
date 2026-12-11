@@ -490,5 +490,80 @@
   },
   "storage_note": {
     "message": "Stocké uniquement dans ce navigateur. Jamais d’adresse complète de page. Rien en navigation privée. Rien n’est envoyé."
+  },
+  "line_consent": {
+    "message": "Respect de votre refus"
+  },
+  "info_consent": {
+    "message": "Vous avez refusé les cookies dans le bandeau du site. Les trackers publicitaires, sociaux, marketing ou inconnus contactés ensuite ne respectent pas ce choix. La mesure d'audience et l'anti-fraude sont listées sans pénalité : elles peuvent être exemptées de consentement. Certains outils (Google Consent Mode) envoient encore des requêtes sans cookie après un refus : c'est toujours une collecte. Le choix est repéré d'après le bouton cliqué : un indicateur, pas une preuve."
+  },
+  "item_after_refusal": {
+    "message": "après refus"
+  },
+  "item_cookie_after_refusal": {
+    "message": "cookie déposé après refus"
+  },
+  "item_uncounted": {
+    "message": "non compté"
+  },
+  "consent_ignored_title": {
+    "message": "Refus ignoré"
+  },
+  "consent_ignored_body_one": {
+    "message": "$1 tracker contacté après votre refus de $2."
+  },
+  "consent_ignored_body_other": {
+    "message": "$1 trackers contactés après votre refus de $2."
+  },
+  "consent_partial_title": {
+    "message": "Refus respecté en partie"
+  },
+  "consent_partial_body_one": {
+    "message": "$1 outil de mesure d'audience ou d'anti-fraude contacté après votre refus de $2 (souvent exempté de consentement)."
+  },
+  "consent_partial_body_other": {
+    "message": "$1 outils de mesure d'audience ou d'anti-fraude contactés après votre refus de $2 (souvent exemptés de consentement)."
+  },
+  "consent_cookies_body_one": {
+    "message": "$1 domaine tiers a déposé un cookie après votre refus de $2."
+  },
+  "consent_cookies_body_other": {
+    "message": "$1 domaines tiers ont déposé un cookie après votre refus de $2."
+  },
+  "consent_respected_title": {
+    "message": "Refus respecté"
+  },
+  "consent_respected_body": {
+    "message": "Aucun tracker contacté depuis votre refus de $1."
+  },
+  "consent_remembered": {
+    "message": "Choix fait plus tôt sur ce site pendant cette session."
+  },
+  "consent_via": {
+    "message": "Bandeau : $1."
+  },
+  "consent_accepted_title": {
+    "message": "Cookies acceptés"
+  },
+  "consent_accepted_body": {
+    "message": "Vous avez accepté les cookies à $1 : les trackers chargés ensuite le sont avec votre accord."
+  },
+  "consent_tip_title": {
+    "message": "Testez le refus"
+  },
+  "consent_tip_body": {
+    "message": "Un bandeau de cookies est présent. Cliquez sur « Refuser » : ZeddHerald vous dira si le site respecte votre choix."
+  },
+  "md_consent": {
+    "message": "Consentement"
+  },
+  "stat_refusal": {
+    "message": "Sites qui ignorent votre refus"
+  },
+  "stat_refusal_hint_one": {
+    "message": "Sur $1 site où vous avez refusé les cookies"
+  },
+  "stat_refusal_hint_other": {
+    "message": "Sur $1 sites où vous avez refusé les cookies"
   }
 }

@@ -40,3 +40,7 @@ export function formatDay(day) {
 export function formatPercent(x) {
   return new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 0 }).format(x)
 }
+
+export function formatTime(ms) {
+  return new Intl.DateTimeFormat(lang, { timeStyle: 'short' }).format(ms)
+}

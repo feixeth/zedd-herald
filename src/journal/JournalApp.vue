@@ -38,6 +38,9 @@
           </div>
           <div class="tile"><div class="tile-value">{{ formatPercent(summary.shares.major) }}</div><div class="tile-label">{{ t('stat_major') }}</div></div>
           <div class="tile"><div class="tile-value">{{ formatPercent(summary.shares.before) }}</div><div class="tile-label">{{ t('stat_before') }}</div></div>
+          <div v-if="summary.refusedSites" class="tile" :title="tn('stat_refusal_hint', summary.refusedSites)">
+            <div class="tile-value">{{ formatPercent(summary.shares.refusalIgnored) }}</div><div class="tile-label">{{ t('stat_refusal') }}</div>
+          </div>
         </section>
 
         <section class="card">

@@ -37,7 +37,7 @@ describe('traductions', () => {
     const used = new Set([...code.matchAll(/\bt\(\s*'([a-zA-Z0-9_]+)'/g)].map(m => m[1]))
     for (const m of code.matchAll(/\btn\(\s*'([a-zA-Z0-9_]+)'/g)) used.add(`${m[1]}_one`).add(`${m[1]}_other`)
     // Clés construites dynamiquement (line_${key}, info_${key}…).
-    const lines = ['reputation', 'https', 'fingerprinting', 'advMajor', 'advertising', 'social', 'analytics', 'marketing', 'other', 'tagManagers', 'cookies']
+    const lines = ['reputation', 'consent', 'https', 'fingerprinting', 'advMajor', 'advertising', 'social', 'analytics', 'marketing', 'other', 'tagManagers', 'cookies']
     for (const k of lines) used.add(`line_${k}`).add(`info_${k}`)
     for (const k of ['advertising_major', 'advertising', 'social', 'analytics', 'marketing']) used.add(`chip_${k}`)
     expect(used.size).toBeGreaterThan(50)

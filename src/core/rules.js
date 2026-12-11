@@ -39,7 +39,18 @@ export const PENALTIES = {
   social:         { steps: [], rest: 8, max: 16 },
   analytics:      { steps: [4, 3, 2], rest: 1, max: 12 },
   marketing:      { steps: [4, 3], rest: 2, max: 8 },
-  other:          { steps: [], rest: 3, max: 9 }
+  other:          { steps: [], rest: 3, max: 9 },
+  // Trackers publicitaires, sociaux, marketing ou inconnus contactés après votre refus.
+  consent:        15
+}
+
+// Catégories de trackers dont la présence après un refus est pénalisée.
+// La mesure d'audience peut être exemptée de consentement (CNIL) : signalée sans pénalité.
+export const REFUSAL_PENALIZED = new Set(['advertising_major', 'advertising', 'social', 'marketing', 'other'])
+
+/** Le tracker compte-t-il dans la pénalité « refus ignoré » ? */
+export function penalizedAfterRefusal(item) {
+  return !!item?.afterRefusal && REFUSAL_PENALIZED.has(item.category ?? 'other')
 }
 
 export function degressive(count, { steps, rest, max }) {

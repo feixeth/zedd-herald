@@ -5,7 +5,7 @@
 // « Pourquoi ce score ? » : rattache chaque point perdu à une règle et à un
 // domaine. Logique pure, sans texte : l'interface et l'export la traduisent.
 
-import { PENALTIES, groupTrackers, loadedBeforeInteraction } from './rules.js'
+import { PENALTIES, groupTrackers, loadedBeforeInteraction, penalizedAfterRefusal } from './rules.js'
 
 /**
  * Répartit une pénalité dégressive entre les éléments, dans leur ordre d'arrivée.
@@ -25,7 +25,7 @@ function spreadFixed(items, points) {
   return items.map((item, i) => ({ item, points: i === 0 ? points : 0, included: i > 0 }))
 }
 
-function toEntry(state, { item, points, capped, included }) {
+function toEntry(state, { item, points, capped, included, uncounted }) {
   const domain = typeof item === 'string' ? item : item.domain
   const e = { domain, points }
   if (item.owner) e.owner = item.owner
@@ -33,6 +33,9 @@ function toEntry(state, { item, points, capped, included }) {
   if (item.via) e.via = item.via
   if (capped) e.capped = true
   if (included) e.included = true
+  if (uncounted) e.uncounted = true
+  if (item.afterRefusal) e.afterRefusal = true
+  if (typeof item === 'string' && state.cookiesAfterRefusal?.includes(item)) e.cookieAfterRefusal = true
   const before = loadedBeforeInteraction(state, item)
   if (before != null) e.beforeInteraction = before
   return e
@@ -55,6 +58,17 @@ export function explainScore(state) {
   if (state.reputation) {
     lines.push({ key: 'reputation', points: b.reputation, rule: { type: 'reputation' }, items: [], reason: state.reputation.reason })
   }
+  if (state.consent?.decision === 'refuse') {
+    const tr = [...r.trackers].sort(byTime)
+    const penal = tr.filter(penalizedAfterRefusal)
+    const others = [...tr.filter(i => i.afterRefusal && !penalizedAfterRefusal(i)), ...r.fingerprinters.filter(i => i.afterRefusal)]
+    const seen = new Set([...penal, ...others].map(i => i.domain))
+    const cookies = (state.cookiesAfterRefusal ?? []).filter(d => !seen.has(d))
+    add('consent', { type: 'fixed', points: PENALTIES.consent }, [
+      ...spreadFixed(penal, b.consent ?? 0),
+      ...[...others, ...cookies].map(item => ({ item, points: 0, uncounted: true }))
+    ])
+  }
   lines.push({ key: 'https', points: b.https, rule: { type: 'fixed', points: PENALTIES.https }, items: [] })
   add('fingerprinting', { type: 'fixed', points: PENALTIES.fingerprinting }, spreadFixed(r.fingerprinters, b.fingerprinting))
   const degressive = [
@@ -67,6 +81,27 @@ export function explainScore(state) {
   add('tagManagers', { type: 'degressive', ...PENALTIES.tagManagers }, spreadDegressive(r.tagManagers, PENALTIES.tagManagers))
   add('cookies', { type: 'fixed', points: PENALTIES.cookies }, spreadFixed(state.cookieDomains, b.cookies))
   return lines
+}
+
+const byTime = (x, y) => (x.at ?? 0) - (y.at ?? 0)
+
+/**
+ * Résumé du choix de consentement, ou null s'il n'y en a pas.
+ * ignored : trackers pénalisés contactés après un refus ; contacted : tous les
+ * trackers et fingerprinters contactés après le refus ; cookies : domaines ayant
+ * déposé un cookie après le refus.
+ */
+export function consentSummary(state) {
+  const c = state.consent
+  if (!c) return null
+  const r = state.requests
+  const after = [...r.trackers, ...r.fingerprinters].filter(i => i.afterRefusal)
+  return {
+    decision: c.decision, at: c.at, source: c.source, cmp: c.cmp ?? null,
+    ignored: r.trackers.filter(penalizedAfterRefusal).length,
+    contacted: after.length,
+    cookies: (state.cookiesAfterRefusal ?? []).length
+  }
 }
 
 /** Trackers (toutes catégories pénalisées) chargés avant la première interaction, ou null si inconnu. */
